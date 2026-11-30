@@ -2955,3 +2955,143 @@ def kassekolonner(kolonner, titel='', W=640, farver=None):
                      f'fill="{MUT}" font-size="{FS_HVAD}">{linje}</text>')
     s.append('</svg>')
     return ''.join(s)
+
+
+def kvadratrod(arealer, titel='', W=560, under=None):
+    """Kvadrater tegnet i samme maalestok: arealet staar inde i, siden under.
+
+    En kvadratrod ER sidelaengden i et kvadrat med det areal. Tegner man
+    tre kvadrater ved siden af hinanden i samme maalestok, kan man se, at
+    arealerne laegger sig sammen, mens siderne ikke goer — og saa er
+    faelden √(a+b) = √a + √b afgjort uden et ord.
+
+    arealer  [areal] eller [(areal, farve)]
+    under    [tekst] under hvert kvadrat; udelades -> "√areal = side"
+    """
+    poster = [a if isinstance(a, tuple) else (a, BLA) for a in arealer]
+    sider = [math.sqrt(a) for a, _ in poster]
+    MAKS, GAB, TOP, FS = 112.0, 26, (24 if titel else 6), 12
+    skala = MAKS / max(sider)
+    bredder = [s * skala for s in sider]
+    H = TOP + MAKS + 34
+    # Et lille kvadrat kan have en lang tekst under sig. Kolonnen er derfor
+    # mindst saa bred som sin tekst, ellers stoeder teksterne sammen - det
+    # skete for √(a:b)-figuren, hvor "36 : 4 = 9" laa oven i naboen.
+    tekster = under or [
+        f'√{_dk(a)} = {_dk(si) if si % 1 else int(si)}'
+        for (a, _), si in zip(poster, sider)]
+    assert len(tekster) == len(poster), 'der skal vaere én tekst pr. kvadrat'
+    kolonner = [max(b, len(t) * FS * 0.6) for b, t in zip(bredder, tekster)]
+    b_i_alt = sum(kolonner) + GAB * (len(poster) - 1)
+    assert b_i_alt <= W - 20, (
+        f'kvadraterne med tekst fylder {b_i_alt:.0f} px, der er plads til '
+        f'{W - 20}. Gør teksterne kortere, eller sæt W op.')
+    x = (W - b_i_alt) / 2
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Kvadrater med arealerne '
+         f'{", ".join(str(a) for a, _ in poster)}." {FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="15" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    for i, ((areal, farve), side, b, kol) in enumerate(
+            zip(poster, sider, bredder, kolonner)):
+        x += (kol - b) / 2                      # kvadratet midt i sin kolonne
+        y = TOP + MAKS - b                      # alle staar paa samme linje
+        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{b:.1f}" '
+                 f'height="{b:.1f}" rx="2" fill="{farve}" fill-opacity="0.16" '
+                 f'stroke="{farve}" stroke-width="1.6"/>')
+        s.append(f'<text x="{x + b / 2:.1f}" y="{y + b / 2 + 4:.1f}" '
+                 f'text-anchor="middle" fill="{INK}" font-weight="700" '
+                 f'font-size="13">{_dk(areal)}</text>')
+        # siden markeret langs underkanten
+        s.append(f'<line x1="{x:.1f}" y1="{TOP + MAKS + 7:.1f}" '
+                 f'x2="{x + b:.1f}" y2="{TOP + MAKS + 7:.1f}" '
+                 f'stroke="{farve}" stroke-width="1.4"/>')
+        for ex in (x, x + b):
+            s.append(f'<line x1="{ex:.1f}" y1="{TOP + MAKS + 3:.1f}" '
+                     f'x2="{ex:.1f}" y2="{TOP + MAKS + 11:.1f}" '
+                     f'stroke="{farve}" stroke-width="1.4"/>')
+        s.append(f'<text x="{x + b / 2:.1f}" y="{TOP + MAKS + 26:.1f}" '
+                 f'text-anchor="middle" fill="{INK}" font-size="{FS}">'
+                 f'{tekster[i]}</text>')
+        x += b + (kol - b) / 2 + GAB
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def talmaengder(lag, W=580):
+    """Talmaengderne som kasser inden i hinanden.
+
+    lag  [(symbol, navn, eksempler)] fra den INDERSTE og udad. Rækkefølgen
+         er pointen: hvert tal i en indre kasse ligger ogsaa i alle de
+         ydre. Kassen er den rigtige figur, ikke en liste — at ℕ ligger
+         inde i ℤ er netop det, en liste ikke kan vise.
+    """
+    n = len(lag)
+    HDR, PADB, BUND, IND = 46, 11, 10, 25
+    H = n * HDR + BUND + (n - 1) * PADB + 8
+    toner = ['#eef3fa', '#e3ecf8', '#d7e4f5', '#c9daf1', '#bbd0ed']
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" '
+         f'xmlns="http://www.w3.org/2000/svg" role="img" '
+         f'aria-label="Talmængderne {", ".join(l[1] for l in reversed(lag))} '
+         f'som kasser inden i hinanden." {FONT}>']
+    for i in range(n - 1, -1, -1):              # yderst foerst, saa indre tegnes ovenpaa
+        dybde = n - 1 - i                       # 0 = yderste kasse
+        x = 8 + dybde * IND
+        b = W - 16 - 2 * dybde * IND
+        y = 4 + dybde * HDR
+        h = H - 8 - y - dybde * PADB
+        assert b > 60 and h > HDR - 6, f'kassen {lag[i][1]} er for lille'
+        s.append(f'<rect x="{x}" y="{y}" width="{b}" height="{h:.0f}" '
+                 f'rx="10" fill="{toner[min(dybde, len(toner) - 1)]}" '
+                 f'stroke="{LIN}" stroke-width="1"/>')
+        symbol, navn, eks = lag[i]
+        s.append(f'<text x="{x + 13}" y="{y + 20}" fill="{INK}" '
+                 f'font-weight="700" font-size="13">{symbol}'
+                 f'<tspan font-weight="400" font-size="11.5" dx="7" '
+                 f'fill="{MUT}">{navn}</tspan></text>')
+        s.append(f'<text x="{x + 13}" y="{y + 36}" fill="{INK}" '
+                 f'font-size="11.5">{eks}</text>')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def eksponentbjaelke(dele, hel, titel='', W=520):
+    """Én bjaelke delt i lige store stykker med eksponenter paa.
+
+    Viser, hvorfor a^(1/2) maa betyde kvadratroden: to halve eksponenter
+    laegger sig til én hel, og saa er a^(1/2) · a^(1/2) = a.
+
+    dele  [tekst] — ét maerkat pr. stykke
+    hel   teksten under hele bjaelken
+    """
+    n = len(dele)
+    M, H_B, TOP = 10, 40, (24 if titel else 6)
+    b = (W - 2 * M) / n
+    H = TOP + H_B + 30
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" '
+         f'xmlns="http://www.w3.org/2000/svg" role="img" '
+         f'aria-label="{titel or hel}" {FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="15" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    for i, m in enumerate(dele):
+        x = M + i * b
+        s.append(f'<rect x="{x:.1f}" y="{TOP}" width="{b:.1f}" '
+                 f'height="{H_B}" rx="4" fill="{BLA}" fill-opacity="0.16" '
+                 f'stroke="{BLA}" stroke-width="1.4"/>')
+        s.append(f'<text x="{x + b / 2:.1f}" y="{TOP + H_B / 2 + 5:.1f}" '
+                 f'text-anchor="middle" fill="{INK}" font-weight="700" '
+                 f'font-size="13">{m}</text>')
+    s.append(f'<line x1="{M}" y1="{TOP + H_B + 9}" x2="{W - M}" '
+             f'y2="{TOP + H_B + 9}" stroke="{MUT}" stroke-width="1.2"/>')
+    for ex in (M, W - M):
+        s.append(f'<line x1="{ex}" y1="{TOP + H_B + 5}" x2="{ex}" '
+                 f'y2="{TOP + H_B + 13}" stroke="{MUT}" stroke-width="1.2"/>')
+    s.append(f'<text x="{W / 2:.1f}" y="{TOP + H_B + 26:.1f}" '
+             f'text-anchor="middle" fill="{INK}" font-size="12">{hel}</text>')
+    s.append('</svg>')
+    return ''.join(s)

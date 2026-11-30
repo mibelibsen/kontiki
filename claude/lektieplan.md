@@ -1,6 +1,6 @@
 # Lektieplan · hvornår hvad udgives
 
-Sidst opdateret: 2026-11-06
+Sidst opdateret: 2026-11-30
 
 ## Reglerne
 
@@ -31,9 +31,9 @@ Vercel udgiver selv. Filen er live under et minut senere.
 
 ## Planen
 
-Følger `aarsplan-matematik.html`. **Der laves ikke lektier ud over Manipulation
-endnu** — aftalt 17. august 2026: indholdet skal beskrives, testes og
-dokumenteres bedre først.
+Følger `aarsplan-matematik.html`. Aftalen fra 17. august 2026 om ikke at lave
+lektier ud over Manipulation er overhalet: der er siden lavet lektier til uge
+38, 39, 44 og 49 efter aftale.
 
 | Uge | Periode | Forløb | Fil | Status |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ dokumenteres bedre først.
 | 38 | 14.09 – 18.09 | Ligninger | `lektier-uge38-ligninger.html` | ✅ udgivet 16.09 |
 | 39 | 21.09 – 25.09 | Ligninger (fortsat) | `lektier-uge39-ligninger-fortsat.html` | ✅ udgivet 06.10 |
 | 44 | 26.10 – 30.10 | Lineære funktioner og grafer | `lektier-uge41-funktioner-grafer.html` | ✅ udgivet 06.10, flyttet til uge 44 den 06.11 |
+| 49 | 30.11 – 04.12 | Rødder og talmængder | `kommende/` — kun som PDF indtil videre | PDF bygget 30.11, ikke udgivet |
 
 Uge 33 og 34 er udgivet samtidig, fordi uge 33 allerede var passeret, da lektierne
 blev lavet.

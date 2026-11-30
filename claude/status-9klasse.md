@@ -100,6 +100,46 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 30. november 2026 · rødder og talmængder · uge 49
+
+Årsplanens uge 49, og der fandtes intet materiale til den. Nu er der en
+side, et lektieark og et retteark.
+
+**`roedder-og-talmaengder.html`** — grebet er, at en kvadratrod ikke er et
+tegn, men en **sidelængde**: √a er siden i et kvadrat med arealet a. Når
+det sidder fast, kan reglerne ses i stedet for huskes. Fire regneregler
+med en figur til hver, rødder som potenser, talmængderne og fire fælder.
+Kortet ligger på matematiksiden. Kan printes.
+
+Tre nye funktioner i `figurer.py`:
+
+- **`kvadratrod(arealer, titel, under)`** — kvadrater i samme målestok med
+  arealet inde i og siden under. Den bærer hele siden: √(a·b), √(a:b),
+  forenkling af √50 og fælden √(a+b) ≠ √a + √b er den samme figur med
+  andre tal. Kolonnen er mindst så bred som sin tekst — ellers stødte
+  teksterne sammen, og det gjorde de i første udgave.
+- **`talmaengder(lag)`** — ℕ ℤ ℚ ℝ som kasser inden i hinanden. At ℕ
+  ligger inde i ℤ er netop det, en liste ikke kan vise.
+- **`eksponentbjaelke(dele, hel)`** — to halve eksponenter giver én hel.
+
+**Lektiearket** bygges af `claude/byg_lektier_roedder.py` til
+`lektieark/lektier-2026-11-30-roedder.pdf` (3 sider) og rettearket til
+`facit/facit-lektier-2026-11-30-roedder.pdf`. Fem åbne opgaver, ingen
+afkrydsning. Tegnepladser: kvadrater med arealet på og siden åben, og
+talmængdekasserne tomme. Hvert svar regnes med `math` og `Fraction` i
+scriptet, og en vagt stopper bygningen, hvis et af de regnede svar
+skulle havne på elevarket — listen over forbudte strenge bygges af
+svarene selv, ikke af et gæt.
+
+**Årsplanens materialekolonne er fyldt ud** for uge 35, 36, 38, 39, 44,
+45, 46, 47, 48 og 49 — både på siden og i regnearket. Før stod der kun
+noget ved fire uger.
+
+**Et spørgsmål til brugeren står åbent:** `lektieplan.md` siger, at uge 44
+var *Lineære funktioner og grafer*, men årsplanen siger *Ikke-lineære
+funktioner (fortsat)*. De to kan ikke begge passe. Ikke rettet — det
+kræver at vide, hvad klassen faktisk lavede.
+
 ## Rettet 20. november 2026 · klippearkene kommer nu ud i rigtig størrelse
 
 Arkene *var* A4 og *holdt* målene i filen — men to ting kunne vælte det
