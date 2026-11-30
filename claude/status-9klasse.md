@@ -135,10 +135,13 @@ svarene selv, ikke af et gæt.
 45, 46, 47, 48 og 49 — både på siden og i regnearket. Før stod der kun
 noget ved fire uger.
 
-**Et spørgsmål til brugeren står åbent:** `lektieplan.md` siger, at uge 44
-var *Lineære funktioner og grafer*, men årsplanen siger *Ikke-lineære
-funktioner (fortsat)*. De to kan ikke begge passe. Ikke rettet — det
-kræver at vide, hvad klassen faktisk lavede.
+**Uge 44 ser ud som en modstrid, men er det ikke** — afklaret med
+brugeren 30.11. Årsplanen siger *Ikke-lineære funktioner (fortsat)*, og
+`lektieplan.md` siger *Lineære funktioner og grafer*. De to kolonner
+måler ikke det samme: årsplanen siger, hvilket **forløb** ugen havde, og
+lektieplanen siger, hvilken **lektie** der blev givet. Lektien var lavet
+til uge 41 og blev flyttet til uge 44, mens klassen var gået videre.
+Begge står rigtigt. Ret dem ikke efter hinanden.
 
 ## Rettet 20. november 2026 · klippearkene kommer nu ud i rigtig størrelse
 
