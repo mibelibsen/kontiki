@@ -42,6 +42,19 @@ def rod(n):
     return f'√{n}'
 
 
+def afkort(x, n):
+    """Afkorter i stedet for at runde af.
+
+    Et tal med "…" efter skal fortsaette, som der staar. 1,4142136…
+    er rundet op og lyver dermed om det naeste ciffer; √2 fortsaetter
+    1,41421356…
+    """
+    hel, _, dec = f'{x:.{n + 4}f}'.partition('.')
+    kort = f'{hel},{dec[:n]}'
+    assert f'{x:.{n + 4}f}'.replace('.', ',').startswith(kort), kort
+    return kort
+
+
 # ---------------------------------------------------------------- regnereglerne
 # Hvert eksempel regnes efter paa begge sider af lighedstegnet.
 assert math.isqrt(49) ** 2 == 49
@@ -49,6 +62,9 @@ assert math.sqrt(4) * math.sqrt(9) == math.sqrt(36) == 6
 assert math.sqrt(36) / math.sqrt(4) == math.sqrt(9) == 3
 assert math.isclose(math.sqrt(50), 5 * math.sqrt(2))
 assert math.sqrt(9) * math.sqrt(9) == 9
+assert (5 ** 2) * 2 == 50, 'kvadratet paa 5√2 skal give 50'
+assert abs(7.07 ** 2 - 50) > 0.01, 'afrundingen rammer ved siden af'
+AFRUNDET = 7.07 ** 2
 
 TRIN = [
  ('En rod ganget med sig selv giver tallet',
@@ -81,16 +97,30 @@ TRIN = [
                        f'{rod(9)} = 3'])),
 
  ('Gør roden mindre ved at trække kvadrater ud',
-  'Går tallet ikke op, kan du ofte dele det i et <b>kvadrattal</b> gange '
-  'noget andet. Kvadrattallet går ud af roden som et helt tal, og resten '
-  'bliver stående.<br><br>'
-  'Det er den form, prøven oftest vil have: <b>5√2</b> er et eksakt svar, '
-  '7,07 er en afrunding.',
-  f'{rod(50)} = {rod(25)} · {rod(2)} = 5{rod(2)}',
-  FG.kvadratrod([(50, FG.BLA), (25, FG.ORA), (2, FG.GRO)],
-                under=[f'{rod(50)} ≈ {dk(math.sqrt(50))}',
-                       f'{rod(25)} = 5',
-                       f'{rod(2)} ≈ {dk(math.sqrt(2))}'])),
+  '<b>Først: hvad betyder 5√2?</b> Det betyder <b>5 · √2</b> — fem gange '
+  'kvadratroden af 2. Gangetegnet er udeladt, præcis som i 5x, der betyder '
+  '5 · x. Der står altså ikke 52, og heller ikke 5,2.<br><br>'
+  '<b>Hvorfor skrive det sådan?</b> Fordi √2 = '
+  f'{afkort(math.sqrt(2), 8)}… og decimalerne slutter aldrig. Ethvert '
+  'decimaltal, du skriver, er derfor en afrunding — lidt ved siden af. '
+  '5√2 er derimod <b>præcis</b> rigtigt.<br><br>'
+  '<b>Hvor kommer det fra?</b> Del 50 op i 25 · 2. De 25 går op '
+  '(√25 = 5), de 2 gør ikke. Så trækker du den del ud, der går op, og '
+  'lader resten blive inde i roden.',
+  f'{rod(50)} = {rod(25)} · {rod(2)} = 5 · {rod(2)} = 5{rod(2)}',
+  FG.eksponentbjaelke([rod(2)] * 5,
+                      f'fem stykker af {rod(2)} = 5{rod(2)} ≈ '
+                      f'{dk(math.sqrt(50))}',
+                      titel='5√2 betyder fem gange √2'),
+  f'''<p class="naar"><b>Tjek det efter ved at gange med sig selv.</b>
+Et rodsvar er rigtigt, hvis det giver tallet tilbage:</p>
+<div class="stykke">(5{rod(2)})² = 5² · ({rod(2)})² = 25 · 2 = 50 ✓</div>
+<p class="naar">Prøv det samme med afrundingen: 7,07² = {dk(AFRUNDET, 4)}.
+Tæt på, men ikke 50 — og det er hele grunden til, at prøven hellere vil
+have 5{rod(2)}.</p>
+<div class="figur">{FG.kvadratrod([(50, FG.BLA), (25, FG.ORA), (2, FG.GRO)],
+    under=[f'{rod(50)} ≈ {dk(math.sqrt(50))}', f'{rod(25)} = 5',
+           f'{rod(2)} ≈ {dk(math.sqrt(2))}'])}</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser
@@ -166,11 +196,13 @@ for _navn, _, _, _ok in FAELDER:
 
 # ===================================================================== siden
 trin_html = ''
-for i, (titel, regel, stykke, fig) in enumerate(TRIN, 1):
+for i, trin in enumerate(TRIN, 1):
+    titel, regel, stykke, fig = trin[:4]
+    ekstra = trin[4] if len(trin) > 4 else ''      # staar efter figuren
     trin_html += (f'<section class="regel"><h3><span class="num">{i}</span>'
                   f'{html.escape(titel)}</h3><p>{regel}</p>'
                   f'<div class="stykke">{stykke}</div>'
-                  f'<div class="figur">{fig}</div></section>')
+                  f'<div class="figur">{fig}</div>{ekstra}</section>')
 
 potens_html = ''.join(
     f'<tr><td class="ud">{"√" if n == 2 else f"<sup>{n}</sup>√"}'
