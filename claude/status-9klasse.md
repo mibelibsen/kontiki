@@ -100,6 +100,45 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 1. december 2026 · samfundsfagsrapport om vægttabsmedicin
+
+`vejledning/rapport-vaegttabsmedicin.pdf`, bygget af
+`claude/byg_rapport_vaegttabsmedicin.py`. To normalsider om tilskud til
+Wegovy, med en sociologisk, en politisk og en økonomisk del, og kilde på
+hver påstand. Ligger i `vejledning/`, som er udelukket fra deploy —
+**ikke udgivet**.
+
+Scriptet tæller selv anslagene og stopper, hvis brødteksten ligger mere
+end 3 % fra 4.800. Den endte på 4.936 = 2,06 normalsider. Kildelisten
+tæller ikke med, som normen foreskriver.
+
+**Kilderne er primære, hvor det kunne lade sig gøre:**
+
+- Lægemiddelstyrelsens egen afgørelse af 10.07.2025 (sagsnr. 2025040310):
+  Wegovy får ikke generelt klausuleret tilskud, fordi «prisen ikke står i
+  et rimeligt forhold til lægemidlets behandlingsmæssige værdi».
+  Behandlingspris **82,02 kr. per dag**, og **214.411** personer har
+  indløst recept t.o.m. februar 2025.
+- Regeringsgrundlaget juni 2026, punkt 14 (s. 31), ordret: en
+  **pilotordning** for vægttabsmedicin, begrundet i «afledte effekter …
+  f.eks. effekt på arbejdsudbud».
+- De Økonomiske Råd, forår 2026: betalingsbalancen 12,5 % af BNP i 2025,
+  og medicinalindustrien køler af.
+
+**Et eget regnestykke bekræfter ministeriets skøn:** 18,5 % af 4,7 mio.
+voksne gange årsprisen giver 26 mia. kr. — midt i Indenrigs- og
+Sundhedsministeriets interval på 23,9-27,9 mia. kr. Det er en assert i
+scriptet, ikke en påstand.
+
+**Det, der ikke lykkedes:** ft.dk svarer 403 på automatiske hentninger.
+Forespørgsel F 4 og vedtagelse V 23 er derfor citeret gennem dækningen
+af dem, ikke gennem Folketingets egne sider. At spoofe en browser for at
+komme udenom blev afvist — med rette.
+
+**En nuance, brugeren skal kende:** Enhedslistens citat i rapporten
+handler om receptpligtig medicin generelt, ikke om vægttabsmedicin
+specifikt. Det står der præcist i teksten.
+
 ## Lavet 30. november 2026 · rødder og talmængder · uge 49
 
 Årsplanens uge 49, og der fandtes intet materiale til den. Nu er der en
