@@ -102,6 +102,29 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Afgjort 1. december 2026 · facit i det offentlige repo bliver liggende
+
+Brugeren spurgte, om ungerne kan se resultaterne af samfundsfagstesten.
+**Det kan de ikke.** Afprøvet med den offentlige nøgle, ungerne selv har
+i browseren:
+
+- `skole_test_svar`, `skole_test_facit` og `skole_test_adgang` svarer
+  alle `[]`. Tabellerne er ikke tomme — 19 besvarelser og 60
+  facitrækker — så det er rækkesikkerheden, der filtrerer alt væk.
+- De to views svarer `permission denied`.
+- Alle fire funktioner svarer `forkert kode`, også med afleveringskoden
+  `kontiki26`.
+- **Lærerkoden findes ikke i repoet** — hverken i arbejdsmappen eller i
+  hele git-historikken, og ikke i de to sider.
+- Afleveringssiden har kun `data-q` og `data-v` på svarknapperne. Ingen
+  `data-answer`, ingen point, ingen feedback.
+
+**Men `claude/byg_samfundsfagstest.py` indeholder facit og ligger i det
+offentlige repo.** Det blev rejst i oktober, og brugeren valgte at lade
+det ligge. Rejst igen 1.12. efter at testen var taget — **samme svar:
+lad det ligge. Rejs det ikke en tredje gang.** Bruges de samme
+spørgsmål til en ny prøve, er det en ny beslutning.
+
 ## Udgivet 1. december 2026 · rapportopgaven og eksemplet er live
 
 Begge sider ligger nu under samfundsfag:
