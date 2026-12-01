@@ -1,6 +1,6 @@
 # Arbejdslog · 9. klasse-sitet
 
-Sidst opdateret: 2026-11-18
+Sidst opdateret: 2026-12-01
 
 Læs denne fil først i en ny session, og opdatér den til sidst.
 
@@ -101,6 +101,28 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Rettet 1. december 2026 · bjælkefiguren i regel 1 på rødder-siden er væk
+
+Brugeren sendte et skærmbillede af figuren i **regel 1** på
+`roedder-og-talmaengder.html` og skrev «Fjern denne illustration». Den er
+fjernet — og den var **matematisk forkert**:
+
+- Figuren var en `eksponentbjaelke`: én streg delt i to stykker à `√9`,
+  med teksten «tilsammen 9» under og titlen «To rødder ganget sammen
+  giver tallet».
+- **En bjælke lagt i stykker er en plus-model.** Den læses som
+  √9 + √9 = 3 + 3 = **6**, ikke 9. Reglen handler om gange.
+- Reglen har allerede sin rigtige figur i afsnittet ovenfor, hvor
+  kvadratet viser side gange side. Regel 1 står nu uden figur; siden har
+  8 figurer, så `tjek.py` er stadig tilfreds (kravet er pr. side).
+- `trin_html` i `byg_roedder.py` gør figuren valgfri, så et trin kan stå
+  uden.
+
+**Lært:** bjælken må kun bruges, når det, der lægges sammen, *faktisk*
+lægges sammen. Den anden bjælke på siden — to halve eksponenter, der
+giver én hel — er rigtig, for der er det **eksponenterne**, der lægges
+sammen: ½ + ½ = 1.
 
 ## Afgjort 1. december 2026 · facit i det offentlige repo bliver liggende
 
