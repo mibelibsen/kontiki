@@ -173,28 +173,17 @@ assert 16 ** 2 + 9 ** 2 == 337 and forenkl(337) == (1, 337)
 assert abs(math.hypot(TV_BRED, TV_HOEJ) - TV_DIAG) < 1e-9
 assert abs(TV_DIAG - 139.7) < 1e-9
 
-# 5 · stigen
-S_LANG, S_UD = 5.0, 1.5
-S_HOEJ = math.sqrt(S_LANG ** 2 - S_UD ** 2)                   # √22,75
-S_BROEK = F(91, 4)
-assert S_BROEK == F(25) - F(9, 4) and abs(float(S_BROEK) - 22.75) < 1e-12
-assert abs(math.sqrt(91) / 2 - S_HOEJ) < 1e-12
-
-# 6 · bremselaengden.  b = v² / (2a)  ->  v = √(2ab)
-BREMS_A = 7.0                                                 # m/s² paa toer asfalt
-BR_SPOR = 40
-BR_V = math.sqrt(2 * BREMS_A * BR_SPOR)                       # m/s
-BR_A, BR_B = forenkl(int(2 * BREMS_A * BR_SPOR))              # 4√35
-BR_KMT = BR_V * 3.6
-assert int(2 * BREMS_A * BR_SPOR) == 560 and (BR_A, BR_B) == (4, 35)
-assert abs(BR_A * math.sqrt(BR_B) - BR_V) < 1e-12
-
-BR_FART = [50, 80, 110]
-BR_LAENGDE = [(f / 3.6) ** 2 / (2 * BREMS_A) for f in BR_FART]
-assert abs(BR_LAENGDE[0] - 13.78) < 0.01 and abs(BR_LAENGDE[2] - 66.69) < 0.01
-# dobbelt fart giver fire gange saa lang bremselaengde - tjekkes, fordi det
-# er figurens pointe
-assert abs(BR_LAENGDE[1] / BR_LAENGDE[0] - (80 / 50) ** 2) < 1e-9
+# 5 · stigen.  Tallene er valgt, saa resten UNDER roden kan forenkles.
+# Foerste udgave var 5 m og 1,5 m ud. Den gav √22,75 = √91/2, og 91 =
+# 7 · 13 har ingen kvadrattal i sig: svaret kunne hverken forenkles eller
+# regnes i hovedet. 6 og 2 giver 32 = 16 · 2, altsaa 4√2.
+S_LANG, S_UD = 6.0, 2.0
+S_KVADRAT = int(S_LANG ** 2 - S_UD ** 2)                      # 32
+S_A, S_B = forenkl(S_KVADRAT)                                 # 4√2
+S_HOEJ = math.sqrt(S_KVADRAT)
+assert S_KVADRAT == 32 and (S_A, S_B) == (4, 2)
+assert abs(S_A * math.sqrt(S_B) - S_HOEJ) < 1e-12
+assert S_B > 1, 'roden skal stadig vaere en rod - ellers oeves der ingenting'
 
 
 def _ligning(*linjer):
@@ -267,30 +256,12 @@ OPGAVER = [
   FG.retvinklet(S_UD, S_HOEJ, f'{dk(S_UD)} m', 'højde = ?',
                 f'{dk(S_LANG)} m', titel='Stigen mod muren'),
   _ligning(f'højde² = {dk(S_LANG)}² − {dk(S_UD)}² = '
-           f'{dk(S_LANG ** 2)} − {dk(S_UD ** 2)} = {dk(float(S_BROEK))}',
-           f'højde = {rod(dk(float(S_BROEK)))} = {rod(91)} / 2 '
+           f'{dk(S_LANG ** 2)} − {dk(S_UD ** 2)} = {S_KVADRAT}',
+           f'{S_KVADRAT} = {S_A ** 2} · {S_B}, og {rod(S_A ** 2)} = {S_A}',
+           f'højde = {rod(S_KVADRAT)} = {S_A}{rod(S_B)} '
            f'≈ <b>{dk(S_HOEJ)} m</b>',
            f'Tjek: {dk(S_UD)}² + {dk(S_HOEJ)}² = '
-           f'{dk(S_UD ** 2 + round(S_HOEJ, 2) ** 2, 3)} ≈ {dk(S_LANG ** 2)} ✓',
-           '91 har ingen kvadrattal i sig, så √91 kan ikke forenkles.')),
-
- ('Bremsesporet', 'Fart ud af en længde',
-  f'På tør asfalt bremser en bil med ca. <b>{dk(BREMS_A)} m/s²</b>. '
-  f'Bremselængden er b = v² / (2 · {dk(BREMS_A)}). Politiet måler et '
-  f'bremsespor på <b>{BR_SPOR} m</b>. Hvor hurtigt kørte bilen — i m/s '
-  'og i km/t?',
-  FG.soejler(BR_LAENGDE, [f'{f} km/t' for f in BR_FART],
-             titel='Bremselængde på tør asfalt', ynavn='meter', W=520, H=260),
-  _ligning(f'b = v² / (2a) vendes om: v = {rod("(2 · a · b)")}',
-           f'v = {rod(f"(2 · {dk(BREMS_A)} · {BR_SPOR})")} = {rod(560)}',
-           f'560 = {BR_A ** 2} · {BR_B}, så v = {BR_A}{rod(BR_B)} '
-           f'≈ <b>{dk(BR_V)} m/s</b>',
-           f'{dk(BR_V)} · 3,6 ≈ <b>{dk(BR_KMT, 1)} km/t</b>',
-           f'Læg mærke til søjlerne: fra {BR_FART[0]} til {BR_FART[1]} km/t '
-           f'er farten ganget med {dk(BR_FART[1] / BR_FART[0])}, men '
-           f'bremselængden med {dk((BR_FART[1] / BR_FART[0]) ** 2)}. '
-           'Farten står i anden — derfor skal der en rod til at få den '
-           'tilbage.')),
+           f'{dk(S_UD ** 2 + round(S_HOEJ, 2) ** 2, 3)} ≈ {dk(S_LANG ** 2)} ✓')),
 ]
 
 # -------------------------------------------------------------------- faelder
@@ -630,7 +601,7 @@ KROP = f'''<section class="hero"><span class="pill">Matematik · Uge 49</span>
 <h1>Kvadratrødder</h1>
 <p>En kvadratrod er ikke et tegn — det er en <b>sidelængde</b>. √a er siden
 i et kvadrat med arealet a. Når det sidder fast, kan de fleste regler ses
-i stedet for huskes. Bagefter er der <b>seks opgaver fra virkeligheden</b>
+i stedet for huskes. Bagefter er der <b>fem opgaver fra virkeligheden</b>
 og et <b>øveafsnit</b>, hvor du kan blive ved, til det sidder fast.</p>
 <button class="printbtn" onclick="window.print()">Print siden</button>
 <a class="btnlink ghost" href="#oev">Hop til øveafsnittet</a>
@@ -669,7 +640,7 @@ ingen ∛-knap, så skriv tallet opløftet i (1/3). Det er det samme.</div>
 {faelder_html}
 
 <h2 class="sec">Rødder i virkeligheden</h2>
-<p class="naar">Seks opgaver, hvor roden står et sted, den faktisk bruges.
+<p class="naar">Fem opgaver, hvor roden står et sted, den faktisk bruges.
 Prøv selv først — udregningen ligger foldet sammen under hver opgave.
 Lav udregninger i Word med Geogebra eller Excel og vis din metode.</p>
 {opgave_html}

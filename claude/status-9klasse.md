@@ -122,11 +122,19 @@ virkelige situationer**, og et **interaktivt øveafsnit**.
   Lektiearkets opgave D handler også om talmængder; PDF'en er delt ud og er
   ikke rørt.
 
-- **Seks opgaver fra virkeligheden**, hver med figur og en foldet udregning
+- **Fem opgaver fra virkeligheden**, hver med figur og en foldet udregning
   («Vis udregningen»): terrassen på 20 m², podiet der ikke går op i hele
-  fliser, A4-arket (hvor √2 faktisk kommer fra), 55"-fjernsynet i 16:9,
-  stigen mod muren, og bremsesporet på 40 m. Hvert tal er regnet i
-  byggescriptet med assert på begge sider af lighedstegnet.
+  fliser, A4-arket (hvor √2 faktisk kommer fra), 55"-fjernsynet i 16:9 og
+  stigen mod muren. Hvert tal er regnet i byggescriptet med assert på
+  begge sider af lighedstegnet.
+
+  **Rettet samme dag:** opgave 6 om bremsesporet er taget ud, og stigen har
+  fået nye tal. Den stod først med 5 m stige og 1,5 m ud, og det gav
+  √22,75 = √91/2. 91 = 7 · 13 har ingen kvadrattal i sig, så svaret kunne
+  hverken forenkles eller regnes i hovedet — en blindgyde midt i et afsnit,
+  der handler om at forenkle. 6 m og 2 m giver 32 = 16 · 2, altså 4√2, som
+  er præcis det, regel 4 øver. Der er nu et assert på, at tallet under roden
+  stadig er større end 1: ellers er der ingen rod at øve på.
 
 - **Tre trænere i et øveafsnit.** Kvadrattallene (24 opgaver), forenkl
   roden (41) og rigtigt/forkert (17 påstande). De trækker en ny opgave
