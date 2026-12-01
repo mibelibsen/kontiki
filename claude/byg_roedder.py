@@ -74,8 +74,12 @@ TRIN = [
   'en rod ud, så gang svaret med sig selv. Kommer tallet tilbage, er det '
   'rigtigt.',
   f'{rod(9)} · {rod(9)} = 9',
-  FG.eksponentbjaelke([rod(9), rod(9)], 'tilsammen 9',
-                      titel='To rødder ganget sammen giver tallet')),
+  # Ingen figur her. Bjaelken, der stod, delte en streg i to stykker à
+  # √9 og skrev "tilsammen 9" under. Men en bjaelke lagt i stykker er en
+  # PLUS-model: den laeses som √9 + √9, og det er 6, ikke 9. Reglen
+  # handler om gange, og den har sin figur i afsnittet ovenfor, hvor
+  # kvadratet viser side gange side.
+  ''),
 
  ('Roden af et gangestykke må deles op',
   '<b>Reglen:</b> √(a · b) = √a · √b.<br><br>'
@@ -199,10 +203,10 @@ trin_html = ''
 for i, trin in enumerate(TRIN, 1):
     titel, regel, stykke, fig = trin[:4]
     ekstra = trin[4] if len(trin) > 4 else ''      # staar efter figuren
+    figur = f'<div class="figur">{fig}</div>' if fig else ''
     trin_html += (f'<section class="regel"><h3><span class="num">{i}</span>'
                   f'{html.escape(titel)}</h3><p>{regel}</p>'
-                  f'<div class="stykke">{stykke}</div>'
-                  f'<div class="figur">{fig}</div>{ekstra}</section>')
+                  f'<div class="stykke">{stykke}</div>{figur}{ekstra}</section>')
 
 potens_html = ''.join(
     f'<tr><td class="ud">{"√" if n == 2 else f"<sup>{n}</sup>√"}'
