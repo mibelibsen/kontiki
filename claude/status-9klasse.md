@@ -127,11 +127,16 @@ grundskole som længste uddannelse. `anslag()` klipper nu figurer og
 billedtekster ud, før den tæller, så en figur ikke pudser normalsiderne
 op.
 
-**To uoverensstemmelser i brugerens tekst, som han skal tage stilling
-til:** fristen står som kl. 20.00 i kravtabellen, og tidsplanen sagde
-kl. 8 (jeg har fjernet klokkeslættet i tidsplanen, så der kun står ét
-sted). Og opgaven kræver 4.000 anslag, mens eksempelrapporten er på
-4.936 — eksemplet er altså 23 % længere end det, ungerne må aflevere.
+**Begge uoverensstemmelser er lukket (1.12.):** fristen er **kl. 20.00**
+— bekræftet af brugeren — og står nu kun ét sted, både på siden og i
+hans dokument. Og **normalsiden er 2.000 anslag i denne opgave**, ikke
+2.400: kravet er 4.000, og eksempelrapporten er skåret fra 4.936 til
+**4.103** for at overholde sit eget krav. Et eksempel, der er længere
+end det, ungerne må aflevere, underminerer opgaven.
+
+`NORMALSIDE` i byggescriptet er sat til 2.000, så footeren i PDF'en
+siger det samme som opgaven. Alle ni kilder, alle tal og alle tre dele
+er stadig med — der er kun skåret i formuleringerne.
 
 ## Lavet 1. december 2026 · samfundsfagsrapport om vægttabsmedicin
 
