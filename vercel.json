@@ -178,6 +178,16 @@
       "source": "/u/jonas",
       "destination": "https://docs.google.com/forms/d/e/1FAIpQLSeil7H53IR4oMVBeeW_beW7SPovIeN3qLaz5UJNLJfwxSbwyg/viewform?usp=pp_url&entry.2113885872=Jonas",
       "permanent": false
+    },
+    {
+      "source": "/roedder-og-talmaengder.html",
+      "destination": "/roedder.html",
+      "permanent": false
+    },
+    {
+      "source": "/roedder",
+      "destination": "/roedder.html",
+      "permanent": false
     }
   ]
 }

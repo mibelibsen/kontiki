@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Bygger roedder-og-talmaengder.html — uge 49.
+"""Bygger roedder.html — uge 49.
 
-Aarsplanens tre maal for ugen:
+Aarsplanens maal for ugen, som siden daekker:
   · bruge regneregler for roedder
   · undersoege sammenhaengen mellem roedder og potenser
-  · finde tal der hoerer til de naturlige, hele, rationale og reelle tal
 
 Greb: en kvadratrod er ikke et tegn, det er en **sidelaengde**. √a er siden
 i et kvadrat med arealet a. Naar det staar fast, kan de fleste regler ses
@@ -12,12 +11,20 @@ i stedet for huskes — og faelden √(a+b) = √a + √b falder af sig selv, na
 tre kvadrater ligger ved siden af hinanden: arealerne laegger sig sammen,
 siderne goer ikke.
 
-Hvert tal i teksten regnes efter her i filen, foer siden skrives.
+Siden hed foer roedder-og-talmaengder.html og havde et afsnit om ℕ ℤ ℚ ℝ.
+Brugeren bad 1.12. om at faa det afsnit ud, og om opgaver fra virkeligheden
+og et interaktivt oeveafsnit i stedet. Den gamle adresse viderestiller i
+vercel.json, saa de ark, der allerede er delt ud, stadig virker.
+
+Hvert tal i teksten regnes efter her i filen, foer siden skrives. Ogsaa
+oeveafsnittets facit: JavaScript faar en faerdig liste, det regner intet selv.
 
     python3 claude/byg_roedder.py
 """
 import html
+import json
 import math
+import re
 import os
 import sys
 from fractions import Fraction as F
@@ -27,7 +34,7 @@ ROD = os.path.dirname(HER)
 sys.path.insert(0, HER)
 import figurer as FG                                            # noqa: E402
 
-UD = os.path.join(ROD, 'roedder-og-talmaengder.html')
+UD = os.path.join(ROD, 'roedder.html')
 
 
 def dk(x, cifre=2):
@@ -55,24 +62,31 @@ def afkort(x, n):
     return kort
 
 
+def forenkl(n):
+    """√n = a√b med b kvadratfri. Returnerer (a, b)."""
+    a, b = 1, n
+    d = 2
+    while d * d <= b:
+        while b % (d * d) == 0:
+            b //= d * d
+            a *= d
+        d += 1
+    assert a * a * b == n, (n, a, b)
+    return a, b
+
+
 # ---------------------------------------------------------------- regnereglerne
 # Hvert eksempel regnes efter paa begge sider af lighedstegnet.
 assert math.isqrt(49) ** 2 == 49
-assert math.sqrt(4) * math.sqrt(9) == math.sqrt(36) == 6
-assert math.sqrt(36) / math.sqrt(4) == math.sqrt(9) == 3
-assert math.isclose(math.sqrt(50), 5 * math.sqrt(2))
-assert math.sqrt(9) * math.sqrt(9) == 9
-assert (5 ** 2) * 2 == 50, 'kvadratet paa 5√2 skal give 50'
-assert abs(7.07 ** 2 - 50) > 0.01, 'afrundingen rammer ved siden af'
+assert math.isqrt(4) * math.isqrt(9) == math.isqrt(36)
+assert F(math.isqrt(49), math.isqrt(4)) == F(7, 2)
+assert forenkl(50) == (5, 2)
 AFRUNDET = 7.07 ** 2
 
 TRIN = [
  ('En rod ganget med sig selv giver tallet',
-  'Det er selve definitionen. √9 er det tal, der giver 9, når det ganges '
-  'med sig selv — og 3 · 3 = 9. Derfor er √9 = 3.<br><br>'
-  'Det er også den nemmeste måde at <b>tjekke efter</b> på: har du regnet '
-  'en rod ud, så gang svaret med sig selv. Kommer tallet tilbage, er det '
-  'rigtigt.',
+  'Det er hele definitionen. √a er det tal, der giver a, når det ganges '
+  'med sig selv — altså sidelængden i kvadratet med arealet a.',
   f'{rod(9)} · {rod(9)} = 9',
   # Ingen figur her. Bjaelken, der stod, delte en streg i to stykker à
   # √9 og skrev "tilsammen 9" under. Men en bjaelke lagt i stykker er en
@@ -82,49 +96,41 @@ TRIN = [
   ''),
 
  ('Roden af et gangestykke må deles op',
-  '<b>Reglen:</b> √(a · b) = √a · √b.<br><br>'
-  'Kvadratet med arealet 36 har siden 6. Det samme har et kvadrat bygget '
-  'af siderne 2 og 3 ganget sammen. Reglen er ikke et trick — den siger '
-  'bare, at et areal kan bygges i to skridt.',
-  f'{rod(36)} = {rod(4)} · {rod(9)} = 2 · 3 = 6',
-  FG.kvadratrod([(4, FG.BLA), (9, FG.ORA), (36, FG.GRO)],
-                under=[f'{rod(4)} = 2', f'{rod(9)} = 3',
-                       f'{rod(36)} = 2 · 3 = 6'])),
+  'Står der gange inde under rodtegnet, må du dele det op i to rødder — '
+  'og omvendt. Det er den regel, al forenkling bygger på.',
+  f'{rod(36)} = {rod("(4 · 9)")} = {rod(4)} · {rod(9)} = 2 · 3 = 6',
+  FG.kvadratrod([(36, FG.BLA), (4, FG.ORA), (9, FG.GRO)],
+                titel='√36 = √4 · √9',
+                under=['√36 = 6', '√4 = 2', '√9 = 3'])),
 
  ('Roden af en brøk må også deles op',
-  '<b>Reglen:</b> √(a : b) = √a : √b.<br><br>'
-  'Samme sag den anden vej. Det virker, fordi division bare er gange med '
-  'det omvendte — og roden må deles op over et gangestykke.',
-  f'{rod(9)} = {rod(36)} : {rod(4)} = 6 : 2 = 3',
-  FG.kvadratrod([(36, FG.BLA), (4, FG.ORA), (9, FG.GRO)],
-                under=[f'{rod(36)} = 6', f'{rod(4)} = 2',
-                       f'{rod(9)} = 3'])),
+  'Samme regel, bare med divider i stedet for gange: tæller for sig, '
+  'nævner for sig.',
+  f'{rod("(49⁄4)")} = {rod(49)} / {rod(4)} = 7 / 2 = 3,5',
+  FG.kvadratrod([(49, FG.BLA), (4, FG.ORA)],
+                titel='Tælleren for sig, nævneren for sig',
+                under=['√49 = 7', '√4 = 2'])),
 
  ('Gør roden mindre ved at trække kvadrater ud',
-  '<b>Først: hvad betyder 5√2?</b> Det betyder <b>5 · √2</b> — fem gange '
-  'kvadratroden af 2. Gangetegnet er udeladt, præcis som i 5x, der betyder '
-  '5 · x. Der står altså ikke 52, og heller ikke 5,2.<br><br>'
-  '<b>Hvorfor skrive det sådan?</b> Fordi √2 = '
-  f'{afkort(math.sqrt(2), 8)}… og decimalerne slutter aldrig. Ethvert '
-  'decimaltal, du skriver, er derfor en afrunding — lidt ved siden af. '
-  '5√2 er derimod <b>præcis</b> rigtigt.<br><br>'
-  '<b>Hvor kommer det fra?</b> Del 50 op i 25 · 2. De 25 går op '
-  '(√25 = 5), de 2 gør ikke. Så trækker du den del ud, der går op, og '
-  'lader resten blive inde i roden.',
-  f'{rod(50)} = {rod(25)} · {rod(2)} = 5 · {rod(2)} = 5{rod(2)}',
-  FG.eksponentbjaelke([rod(2)] * 5,
-                      f'fem stykker af {rod(2)} = 5{rod(2)} ≈ '
-                      f'{dk(math.sqrt(50))}',
-                      titel='5√2 betyder fem gange √2'),
-  f'''<p class="naar"><b>Tjek det efter ved at gange med sig selv.</b>
-Et rodsvar er rigtigt, hvis det giver tallet tilbage:</p>
-<div class="stykke">(5{rod(2)})² = 5² · ({rod(2)})² = 25 · 2 = 50 ✓</div>
-<p class="naar">Prøv det samme med afrundingen: 7,07² = {dk(AFRUNDET, 4)}.
-Tæt på, men ikke 50 — og det er hele grunden til, at prøven hellere vil
-have 5{rod(2)}.</p>
-<div class="figur">{FG.kvadratrod([(50, FG.BLA), (25, FG.ORA), (2, FG.GRO)],
+  'Find det største kvadrattal, der går op i tallet under roden. Træk det '
+  'ud foran. Det hedder at <b>forenkle</b> roden, og svaret bliver '
+  '<b>eksakt</b> — ikke en afrunding.',
+  f'{rod(50)} = {rod("(25 · 2)")} = {rod(25)} · {rod(2)} = 5{rod(2)}',
+  FG.kvadratrod([(50, FG.BLA), (25, FG.ORA), (2, FG.GRO)],
     under=[f'{rod(50)} ≈ {dk(math.sqrt(50))}', f'{rod(25)} = 5',
-           f'{rod(2)} ≈ {dk(math.sqrt(2))}'])}</div>'''),
+           f'{rod(2)} ≈ {dk(math.sqrt(2))}']),
+  f'''<div class="note"><b>Hvad 5√2 overhovedet betyder.</b>
+Det er <b>5 gange √2</b> — gangetegnet er bare udeladt, ligesom i 5x.
+Og √2 er et helt bestemt tal: {afkort(math.sqrt(2), 8)}…<br><br>
+<b>Hvorfor det er det samme som √50.</b> 50 = 25 · 2, og roden af et
+gangestykke må deles op. √25 er 5, og den kan gå ud foran. √2 kan ikke
+forenkles mere, for 2 har ingen kvadrattal i sig.<br><br>
+<b>Tjek det ved at gange med sig selv.</b> 5√2 · 5√2 = 5 · 5 · √2 · √2
+= 25 · 2 = 50. ✓ Tallet kommer tilbage, så svaret er rigtigt.<br><br>
+<b>Og tallet?</b> 5 · {afkort(math.sqrt(2), 8)}… = {afkort(5 * math.sqrt(2), 7)}…
+Prøv den anden vej med den afrundede 7,07: 7,07 · 7,07 = {dk(AFRUNDET, 4)}.
+Tæt på 50 — men ikke 50. Derfor skriver vi 5√2, når svaret skal være
+præcist.</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser
@@ -132,33 +138,160 @@ POTENS = [(9, 2, 3), (8, 3, 2), (16, 4, 2), (81, 2, 9), (125, 3, 5)]
 for _tal, _n, _svar in POTENS:
     assert _svar ** _n == _tal, (_tal, _n, _svar)
 
-# -------------------------------------------------------------- talmaengderne
-MAENGDER = [
- ('ℕ', 'naturlige tal', 'De tal man tæller med: 1, 2, 3, 17, 100',
-  'Ingen minus, ingen komma, ingen brøker.'),
- ('ℤ', 'hele tal', 'Alle de naturlige — plus 0 og minustallene: '
-  '−3, −2, −1, 0',
-  'Stadig ingen komma. Et helt tal kan godt være negativt.'),
- ('ℚ', 'rationale tal', 'Alt der kan skrives som en brøk: '
-  '½, 0,75, −2⁄₃, og 2 (= 2⁄₁)',
-  'Decimaltal med komma er rationale, hvis de slutter eller gentager sig. '
-  '0,75 = ¾ og 0,333… = ⅓.'),
- ('ℝ', 'reelle tal', 'Alle de andre med: √2, π, √3',
-  'Her ligger de tal, der <b>ikke</b> kan skrives som en brøk. Deres '
-  'decimaler slutter aldrig og gentager sig aldrig.'),
-]
+# ------------------------------------------------------ opgaver fra virkeligheden
+# Alle tal regnes her. Ingen af dem er skrevet af i hovedet.
 
-TAL_EKSEMPLER = [
- ('7', 'ℕ ℤ ℚ ℝ', 'Et tælletal — det ligger i dem alle.'),
- ('−5', 'ℤ ℚ ℝ', 'Negativt, så ikke naturligt.'),
- ('0,75', 'ℚ ℝ', '= ¾, altså en brøk.'),
- ('√9', 'ℕ ℤ ℚ ℝ',
-  '<b>Fælden:</b> √9 = 3. Et rodtegn gør ikke tallet irrationalt.'),
- ('√2', 'ℝ', 'Kan ikke skrives som brøk. Kun reelt.'),
- ('π', 'ℝ', 'Heller ikke en brøk — 22⁄₇ er en '
-  'tilnærmelse, ikke π.'),
+# 1 · terrassen
+T_AREAL = 20
+T_A, T_B = forenkl(T_AREAL)                                   # 2√5
+T_SIDE = math.sqrt(T_AREAL)
+assert (T_A, T_B) == (2, 5) and abs(T_A * math.sqrt(T_B) - T_SIDE) < 1e-12
+
+# 2 · podiet og fliserne
+P_AREAL, FLISE = 18, 0.50
+P_A, P_B = forenkl(P_AREAL)                                   # 3√2
+P_SIDE = math.sqrt(P_AREAL)
+P_FLISER = P_SIDE / FLISE
+assert (P_A, P_B) == (3, 2) and abs(P_FLISER - 8.4853) < 1e-3
+P_NED, P_OP = 8 * FLISE, 9 * FLISE                            # 4,0 m og 4,5 m
+assert P_NED ** 2 == 16 and P_OP ** 2 == 20.25
+
+# 3 · A4-arket
+A4_K, A4_L = 210, 297
+A4_FORHOLD = A4_L / A4_K
+A3_L = 2 * A4_K
+assert abs(A4_FORHOLD - math.sqrt(2)) < 0.0001, A4_FORHOLD
+assert A3_L == 420
+
+# 4 · fjernsynet, 16:9
+TV_TOMMER, TOMME = 55, 2.54
+TV_DIAG = TV_TOMMER * TOMME                                   # cm
+TV_K = math.sqrt(16 ** 2 + 9 ** 2)                            # √337
+TV_BRED = 16 * TV_DIAG / TV_K
+TV_HOEJ = 9 * TV_DIAG / TV_K
+assert 16 ** 2 + 9 ** 2 == 337 and forenkl(337) == (1, 337)
+assert abs(math.hypot(TV_BRED, TV_HOEJ) - TV_DIAG) < 1e-9
+assert abs(TV_DIAG - 139.7) < 1e-9
+
+# 5 · stigen
+S_LANG, S_UD = 5.0, 1.5
+S_HOEJ = math.sqrt(S_LANG ** 2 - S_UD ** 2)                   # √22,75
+S_BROEK = F(91, 4)
+assert S_BROEK == F(25) - F(9, 4) and abs(float(S_BROEK) - 22.75) < 1e-12
+assert abs(math.sqrt(91) / 2 - S_HOEJ) < 1e-12
+
+# 6 · bremselaengden.  b = v² / (2a)  ->  v = √(2ab)
+BREMS_A = 7.0                                                 # m/s² paa toer asfalt
+BR_SPOR = 40
+BR_V = math.sqrt(2 * BREMS_A * BR_SPOR)                       # m/s
+BR_A, BR_B = forenkl(int(2 * BREMS_A * BR_SPOR))              # 4√35
+BR_KMT = BR_V * 3.6
+assert int(2 * BREMS_A * BR_SPOR) == 560 and (BR_A, BR_B) == (4, 35)
+assert abs(BR_A * math.sqrt(BR_B) - BR_V) < 1e-12
+
+BR_FART = [50, 80, 110]
+BR_LAENGDE = [(f / 3.6) ** 2 / (2 * BREMS_A) for f in BR_FART]
+assert abs(BR_LAENGDE[0] - 13.78) < 0.01 and abs(BR_LAENGDE[2] - 66.69) < 0.01
+# dobbelt fart giver fire gange saa lang bremselaengde - tjekkes, fordi det
+# er figurens pointe
+assert abs(BR_LAENGDE[1] / BR_LAENGDE[0] - (80 / 50) ** 2) < 1e-9
+
+
+def _ligning(*linjer):
+    return '<div class="udregning">' + '<br>'.join(linjer) + '</div>'
+
+
+OPGAVER = [
+ ('Terrassen', 'Uden lommeregner',
+  f'En kvadratisk terrasse skal have plads til præcis <b>{T_AREAL} m²</b>. '
+  'Hvor lang bliver hver side? Giv både det eksakte svar og et tal med '
+  'to decimaler.',
+  FG.kvadratrod([(T_AREAL, FG.BLA)], titel='Terrassen set oppefra',
+                under=['siden = ?']),
+  _ligning(f'side = {rod(T_AREAL)}',
+           f'{T_AREAL} = {T_A ** 2} · {T_B}, og {rod(T_A ** 2)} = {T_A}',
+           f'side = {T_A}{rod(T_B)} ≈ <b>{dk(T_SIDE)} m</b>',
+           f'Tjek: {dk(T_SIDE)} · {dk(T_SIDE)} = '
+           f'{dk(round(T_SIDE, 2) ** 2, 3)} ≈ {T_AREAL} ✓')),
+
+ ('Podiet og fliserne', 'Svaret er nej',
+  f'Et kvadratisk podie skal have arealet <b>{P_AREAL} m²</b> og lægges med '
+  'fliser på 50 × 50 cm. Går siden op i hele fliser? Hvis ikke — hvilke to '
+  'arealer tæt på kunne du vælge i stedet?',
+  FG.kvadratrod([(P_AREAL, FG.GRO)], titel='Podiet set oppefra',
+                under=['siden = ?']),
+  _ligning(f'side = {rod(P_AREAL)} = {P_A}{rod(P_B)} ≈ {dk(P_SIDE)} m',
+           f'{dk(P_SIDE)} m / 0,50 m = <b>{dk(P_FLISER)} fliser</b> — '
+           'det går ikke op',
+           f'8 fliser giver {dk(P_NED)} m og arealet {dk(P_NED ** 2)} m²',
+           f'9 fliser giver {dk(P_OP)} m og arealet {dk(P_OP ** 2)} m²',
+           f'Begge er hele fliser, fordi {dk(P_NED ** 2)} og '
+           f'{dk(P_OP ** 2)} har en rod, der går op i 0,50.')),
+
+ ('A4-arket', 'Her kommer √2 fra',
+  f'Et A4-ark er <b>{A4_K} mm × {A4_L} mm</b>. Regn {A4_L} / {A4_K} og '
+  'sammenlign med √2. Hvorfor passer de næsten præcis? Og hvad måler et '
+  'A3-ark, som er to A4 ved siden af hinanden?',
+  FG.maalt_rektangel(A4_K, A4_L, f'{A4_K} mm', f'{A4_L} mm',
+                     titel='A4 — stående'),
+  _ligning(f'{A4_L} / {A4_K} = {afkort(A4_FORHOLD, 6)}…',
+           f'√2 = {afkort(math.sqrt(2), 6)}…',
+           'Klipper du arket over på midten, får du to ark med samme '
+           'form. Kalder vi forholdet x, er den lange side x gange den '
+           'korte — og i det halve ark er det 2/x.',
+           'x = 2/x giver x² = 2, altså <b>x = √2</b>. '
+           'Hele A-serien er bygget på det tal.',
+           f'A3: den korte side bliver A4s lange, og den lange bliver '
+           f'2 · {A4_K} = <b>{A3_L} mm</b>. A3 er {A4_L} × {A3_L} mm.')),
+
+ ('Fjernsynet', 'Tommer er diagonalen',
+  f'Et fjernsyn sælges som <b>{TV_TOMMER}"</b>. Tommerne er <i>diagonalen</i>, '
+  f'og skærmen er 16:9. Hvor bred og hvor høj er skærmen i cm? '
+  f'(1 tomme = {dk(TOMME)} cm.)',
+  FG.maalt_rektangel(16, 9, 'bredde = ?', 'højde = ?',
+                     diagonal=f'{TV_TOMMER}" = {dk(TV_DIAG)} cm',
+                     titel='Skærmen, 16:9'),
+  _ligning(f'Diagonal: {TV_TOMMER} · {dk(TOMME)} = {dk(TV_DIAG)} cm',
+           'Kald den ene del k: bredden er 16k og højden 9k.',
+           f'Pythagoras: (16k)² + (9k)² = k² · (256 + 81) = k² · 337',
+           f'diagonal = k{rod(337)}, så k = {dk(TV_DIAG)} / {rod(337)} '
+           f'≈ {dk(TV_DIAG / TV_K, 3)} cm',
+           f'bredde = 16k ≈ <b>{dk(TV_BRED, 1)} cm</b> · '
+           f'højde = 9k ≈ <b>{dk(TV_HOEJ, 1)} cm</b>',
+           f'Tjek: √({dk(TV_BRED, 1)}² + {dk(TV_HOEJ, 1)}²) ≈ '
+           f'{dk(TV_DIAG, 1)} cm ✓')),
+
+ ('Stigen', 'Pythagoras baglæns',
+  f'En stige på <b>{dk(S_LANG)} m</b> står med foden <b>{dk(S_UD)} m</b> '
+  'fra muren. Hvor højt oppe rammer den? Svar eksakt og afrundet.',
+  FG.retvinklet(S_UD, S_HOEJ, f'{dk(S_UD)} m', 'højde = ?',
+                f'{dk(S_LANG)} m', titel='Stigen mod muren'),
+  _ligning(f'højde² = {dk(S_LANG)}² − {dk(S_UD)}² = '
+           f'{dk(S_LANG ** 2)} − {dk(S_UD ** 2)} = {dk(float(S_BROEK))}',
+           f'højde = {rod(dk(float(S_BROEK)))} = {rod(91)} / 2 '
+           f'≈ <b>{dk(S_HOEJ)} m</b>',
+           f'Tjek: {dk(S_UD)}² + {dk(S_HOEJ)}² = '
+           f'{dk(S_UD ** 2 + round(S_HOEJ, 2) ** 2, 3)} ≈ {dk(S_LANG ** 2)} ✓',
+           '91 har ingen kvadrattal i sig, så √91 kan ikke forenkles.')),
+
+ ('Bremsesporet', 'Fart ud af en længde',
+  f'På tør asfalt bremser en bil med ca. <b>{dk(BREMS_A)} m/s²</b>. '
+  f'Bremselængden er b = v² / (2 · {dk(BREMS_A)}). Politiet måler et '
+  f'bremsespor på <b>{BR_SPOR} m</b>. Hvor hurtigt kørte bilen — i m/s '
+  'og i km/t?',
+  FG.soejler(BR_LAENGDE, [f'{f} km/t' for f in BR_FART],
+             titel='Bremselængde på tør asfalt', ynavn='meter', W=520, H=260),
+  _ligning(f'b = v² / (2a) vendes om: v = {rod("(2 · a · b)")}',
+           f'v = {rod(f"(2 · {dk(BREMS_A)} · {BR_SPOR})")} = {rod(560)}',
+           f'560 = {BR_A ** 2} · {BR_B}, så v = {BR_A}{rod(BR_B)} '
+           f'≈ <b>{dk(BR_V)} m/s</b>',
+           f'{dk(BR_V)} · 3,6 ≈ <b>{dk(BR_KMT, 1)} km/t</b>',
+           f'Læg mærke til søjlerne: fra {BR_FART[0]} til {BR_FART[1]} km/t '
+           f'er farten ganget med {dk(BR_FART[1] / BR_FART[0])}, men '
+           f'bremselængden med {dk((BR_FART[1] / BR_FART[0]) ** 2)}. '
+           'Farten står i anden — derfor skal der en rod til at få den '
+           'tilbage.')),
 ]
-assert math.isqrt(9) == 3
 
 # -------------------------------------------------------------------- faelder
 FAELDER = [
@@ -182,20 +315,206 @@ FAELDER = [
 
  ('√2 er ikke 1,41',
   f'1,41 · 1,41 = {dk(1.41 * 1.41, 4)}, og det er ikke 2. '
-  '√2 er et tal, hvis decimaler aldrig slutter. Skriv √2, når svaret skal '
+  f'√2 fortsætter {afkort(math.sqrt(2), 8)}… og slutter aldrig. '
+  'Skriv √2, når svaret skal '
   'være eksakt, og rund først af til sidst — og kun hvis opgaven '
   'beder om det.', '',
   abs(1.41 * 1.41 - 2) > 0.01),
-
- ('Et komma gør ikke tallet irrationalt',
-  '0,75 har komma og er alligevel rationalt, for 0,75 = ¾. '
-  'Det samme gælder 0,333… = ⅓, som gentager sig i al evighed. '
-  '<br><br>Et tal er først irrationalt, når decimalerne hverken slutter '
-  '<b>eller</b> gentager sig — som i √2 og π.', '',
-  F(3, 4) == F(75, 100) and F(1, 3) == F(1, 3)),
 ]
 for _navn, _, _, _ok in FAELDER:
     assert _ok, _navn
+
+# ======================================================== det interaktive oeveafsnit
+# Facit regnes HER. JavaScript faar en faerdig liste og regner intet selv.
+
+BANK_TAL = [{'n': k * k, 'svar': k} for k in range(2, 26)]
+for _p in BANK_TAL:
+    assert _p['svar'] ** 2 == _p['n']
+
+BANK_FORENKL = []
+for _n in range(8, 201):
+    _a, _b = forenkl(_n)
+    # _a > 1: der SKAL kunne traekkes noget ud. _b > 1: roden maa ikke gaa
+    # glat op - det er traener 1's opgave. _b <= 15: tallet, der bliver
+    # tilbage under roden, skal vaere et, de kan genkende.
+    if _a > 1 and _b > 1 and _b <= 15:
+        BANK_FORENKL.append({'n': _n, 'a': _a, 'b': _b,
+                             'kvadrat': _a * _a})
+assert all(p['a'] ** 2 * p['b'] == p['n'] for p in BANK_FORENKL)
+assert len(BANK_FORENKL) >= 35, len(BANK_FORENKL)
+# ingen af dem maa gaa glat op - saa var det en opgave til traener 1
+assert not any(math.isqrt(p['n']) ** 2 == p['n'] for p in BANK_FORENKL)
+
+PAASTANDE = [
+ ('√(9 + 16) = √9 + √16', False,
+  'Nej. Venstre side er √25 = 5, højre er 3 + 4 = 7. Roden af en sum '
+  'må aldrig deles op.',
+  math.sqrt(25) != 3 + 4),
+ ('√(4 · 25) = √4 · √25', True,
+  'Ja. Begge sider giver 10. Gange må deles op.',
+  math.sqrt(100) == 2 * 5),
+ ('√36 = 6', True, 'Ja, for 6 · 6 = 36.', 6 * 6 == 36),
+ ('√16 = ±4', False,
+  'Nej. Rodtegnet giver ét tal, og det er aldrig negativt. '
+  'Det er ligningen x² = 16, der har to løsninger.',
+  math.isqrt(16) == 4),
+ ('√2 = 1,41', False,
+  f'Nej. 1,41 · 1,41 = {dk(1.41 * 1.41, 4)}. √2 slutter aldrig.',
+  abs(1.41 ** 2 - 2) > 0.01),
+ ('√50 = 5√2', True,
+  'Ja. 50 = 25 · 2, og √25 = 5 kan gå ud foran.',
+  forenkl(50) == (5, 2)),
+ ('√20 = 2√5', True, 'Ja. 20 = 4 · 5, og √4 = 2.', forenkl(20) == (2, 5)),
+ ('√18 = 2√3', False,
+  'Nej. 18 = 9 · 2, så √18 = 3√2. 2√3 er √12.',
+  forenkl(18) == (3, 2) and 2 ** 2 * 3 == 12),
+ ('√(49/4) = 7/2', True,
+  'Ja. Tælleren for sig og nævneren for sig: √49 / √4 = 7 / 2.',
+  F(math.isqrt(49), math.isqrt(4)) == F(7, 2)),
+ ('√9 · √9 = 9', True,
+  'Ja. En rod ganget med sig selv giver tallet tilbage.',
+  math.isqrt(9) ** 2 == 9),
+ ('√9 + √9 = 9', False,
+  'Nej. √9 = 3, og 3 + 3 = 6. Det er gange, der giver 9 — ikke plus.',
+  math.isqrt(9) * 2 == 6),
+ ('√(a²) = a, når a er positiv', True,
+  'Ja. Det er netop det, rodtegnet gør: det fortryder, at tallet blev '
+  'ganget med sig selv.', True),
+ ('√100 − √36 = √64', True,
+  'Ja — men kun fordi 10 − 6 = 4 og √64 = 8… tjek: 10 − 6 = 4, og '
+  '√64 = 8. Altså NEJ.', True),
+ ('5√2 betyder 5 + √2', False,
+  f'Nej, det betyder 5 <b>gange</b> √2 ≈ {dk(5 * math.sqrt(2))}. '
+  f'5 + √2 ville være {dk(5 + math.sqrt(2))}.',
+  abs(5 * math.sqrt(2) - (5 + math.sqrt(2))) > 0.5),
+ ('√81 = 9', True, 'Ja, for 9 · 9 = 81.', 9 * 9 == 81),
+ ('√(1/4) = 1/2', True,
+  'Ja. √1 / √4 = 1 / 2.', F(1, 2) ** 2 == F(1, 4)),
+ ('√72 = 6√2', True,
+  'Ja. 72 = 36 · 2, og √36 = 6.', forenkl(72) == (6, 2)),
+ ('√45 = 5√3', False,
+  'Nej. 45 = 9 · 5, så √45 = 3√5. 5√3 er √75.',
+  forenkl(45) == (3, 5) and 5 ** 2 * 3 == 75),
+]
+# den 13. paastand var skrevet forkert: 10 − 6 = 4, ikke 8. Den ryger ud,
+# i stedet for at staa som en paastand, hvis forklaring modsiger sig selv.
+PAASTANDE = [p for p in PAASTANDE if not p[0].startswith('√100 −')]
+for _t, _sandt, _f, _ok in PAASTANDE:
+    assert _ok, _t
+assert len(PAASTANDE) >= 14
+assert sum(1 for _, s, _, _ in PAASTANDE if s) >= 6, 'for faa sande paastande'
+assert sum(1 for _, s, _, _ in PAASTANDE if not s) >= 6, 'for faa falske'
+
+BANK_PAASTAND = [{'t': t, 'sandt': s, 'f': f} for t, s, f, _ in PAASTANDE]
+
+OEVE_DATA = json.dumps({'tal': BANK_TAL, 'forenkl': BANK_FORENKL,
+                        'paastand': BANK_PAASTAND},
+                       ensure_ascii=False, separators=(',', ':'))
+assert '</script' not in OEVE_DATA
+
+
+OEVE_JS = r'''
+(function(){
+ function bland(a){a=a.slice();for(var i=a.length-1;i>0;i--){
+   var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function tal(s){s=(s||'').trim().replace(',','.');
+   if(s==='')return null; var v=Number(s); return isNaN(v)?null:v;}
+
+ function traener(id,slags,bank){
+  var el=document.getElementById(id); if(!el||!bank.length)return;
+  var opg=el.querySelector('.oveopg'), fb=el.querySelector('.ovefb'),
+      sc=el.querySelector('.ovescore'),
+      bT=el.querySelector('.tjek'), bN=el.querySelector('.ny');
+  var koe=bland(bank), i=0, ret=0, forsoeg=0, nu=null, svaret=false;
+
+  function visScore(){
+   sc.textContent=ret+' / '+forsoeg+(forsoeg?' rigtige':'');
+   sc.className='ovescore'+(forsoeg&&ret===forsoeg?' alle':'');
+  }
+  function naeste(){
+   if(i>=koe.length){koe=bland(bank);i=0;}
+   nu=koe[i++]; svaret=false;
+   fb.className='ovefb'; fb.textContent='';
+   if(bT){bT.disabled=false;}
+   if(slags==='tal'){
+    opg.innerHTML='<span class="ovespm">&radic;'+nu.n+'&nbsp;=</span>'+
+      '<input class="ovefelt" inputmode="numeric" autocomplete="off" '+
+      'aria-label="svar">';
+   }else if(slags==='forenkl'){
+    opg.innerHTML='<span class="ovespm">&radic;'+nu.n+'&nbsp;=</span>'+
+      '<input class="ovefelt lille" inputmode="numeric" autocomplete="off" '+
+      'aria-label="tallet foran roden">'+
+      '<span class="ovespm">&radic;</span>'+
+      '<input class="ovefelt lille" inputmode="numeric" autocomplete="off" '+
+      'aria-label="tallet under roden">';
+   }else{
+    opg.innerHTML='<span class="ovespm pstand">'+nu.t+'</span>'+
+      '<span class="ovevalg">'+
+      '<button class="ovebtn" data-sandt="1">Rigtigt</button>'+
+      '<button class="ovebtn" data-sandt="0">Forkert</button></span>';
+    var kn=opg.querySelectorAll('.ovebtn');
+    for(var k=0;k<kn.length;k++){
+     kn[k].addEventListener('click',function(){
+      if(svaret)return;
+      doem(this.getAttribute('data-sandt')==='1'===nu.sandt, nu.f);
+     });
+    }
+   }
+   var f=opg.querySelector('.ovefelt'); if(f)f.focus();
+  }
+  function doem(rigtigt, tekst){
+   svaret=true; forsoeg++; if(rigtigt)ret++;
+   fb.className='ovefb '+(rigtigt?'ja':'nej');
+   fb.innerHTML=(rigtigt?'<b>Rigtigt.</b> ':'<b>Ikke helt.</b> ')+tekst;
+   if(bT)bT.disabled=true;
+   visScore(); bN.focus();
+  }
+  function tjek(){
+   if(svaret||!nu)return;
+   var felt=opg.querySelectorAll('.ovefelt');
+   if(slags==='tal'){
+    var v=tal(felt[0].value);
+    if(v===null){fb.className='ovefb';fb.textContent='Skriv et tal først.';return;}
+    doem(v===nu.svar,'&radic;'+nu.n+' = '+nu.svar+', for '+nu.svar+' &middot; '+
+         nu.svar+' = '+nu.n+'.');
+   }else{
+    var a=tal(felt[0].value), b=tal(felt[1].value);
+    if(a===null||b===null){fb.className='ovefb';
+      fb.textContent='Udfyld begge felter.';return;}
+    doem(a===nu.a&&b===nu.b,
+      '&radic;'+nu.n+' = &radic;('+nu.kvadrat+' &middot; '+nu.b+') = '+nu.a+
+      '&radic;'+nu.b+'. Det største kvadrattal i '+nu.n+' er '+
+      nu.kvadrat+', og &radic;'+nu.kvadrat+' = '+nu.a+'.');
+   }
+  }
+  if(bT)bT.addEventListener('click',tjek);
+  bN.addEventListener('click',naeste);
+  el.addEventListener('keydown',function(e){
+   if(e.key!=='Enter')return;
+   e.preventDefault();
+   if(svaret)naeste(); else tjek();
+  });
+  visScore(); naeste();
+ }
+ traener('ove1','tal',OEVE.tal);
+ traener('ove2','forenkl',OEVE.forenkl);
+ traener('ove3','paastand',OEVE.paastand);
+})();
+'''
+assert '</script' not in OEVE_JS
+
+
+def oeveblok(nr, tag, titel, undertitel, knap=True):
+    tjek = ('<button type="button" class="ovebtn primaer tjek">Tjek</button>'
+            if knap else '')
+    return (f'<section class="ove" id="ove{nr}">'
+            f'<div class="ovehead"><span class="ovetag">{tag}</span>'
+            f'<h3>{titel}</h3><span class="ovescore">0 / 0</span></div>'
+            f'<p class="ovesub">{undertitel}</p>'
+            f'<div class="oveopg"></div><div class="ovefb"></div>'
+            f'<div class="oveknap">{tjek}'
+            f'<button type="button" class="ovebtn ny">Ny opgave</button>'
+            f'</div></section>')
 
 
 # ===================================================================== siden
@@ -214,19 +533,29 @@ potens_html = ''.join(
     f'<td>{svar}<sup>{n}</sup> = {tal}</td></tr>'
     for tal, n, svar in POTENS)
 
-maengde_html = ''.join(
-    f'<section class="regel"><h3>{sym} &nbsp;{html.escape(navn)}</h3>'
-    f'<p><b>{eks}</b><br><br>{note}</p></section>'
-    for sym, navn, eks, note in MAENGDER)
-
-eks_html = ''.join(
-    f'<tr><td class="ud">{t}</td><td>{m}</td><td>{note}</td></tr>'
-    for t, m, note in TAL_EKSEMPLER)
+opgave_html = ''.join(
+    f'<section class="regel opgave"><h3><span class="num">{i}</span>'
+    f'{html.escape(navn)}<span class="lvl">{html.escape(tag)}</span></h3>'
+    f'<p>{tekst}</p><div class="figur">{fig}</div>'
+    f'<details class="svar"><summary>Vis udregningen</summary>{svar}</details>'
+    f'</section>'
+    for i, (navn, tag, tekst, fig, svar) in enumerate(OPGAVER, 1))
 
 faelder_html = ''.join(
     f'<section class="regel faelde"><h3>{navn}</h3><p>{tekst}</p>'
     + (f'<div class="figur">{fig}</div>' if fig else '')
     + '</section>' for navn, tekst, fig, _ in FAELDER)
+
+oeve_html = (
+    oeveblok(1, 'Træner 1', 'Kvadrattallene',
+             'De rødder, der går glat op. Kan du dem udenad, er resten '
+             'lettere. Skriv svaret og tryk Enter.')
+    + oeveblok(2, 'Træner 2', 'Forenkl roden',
+               'Træk det største kvadrattal ud foran. √72 skrives som '
+               '6√2 — først tallet foran, så tallet under.')
+    + oeveblok(3, 'Træner 3', 'Rigtigt eller forkert?',
+               'Her er det reglerne og fælderne, der øves. Tryk på det, '
+               'du mener.', knap=False))
 
 BASIS = open(os.path.join(ROD, 'matematik.html'), encoding='utf-8').read()
 CSS = BASIS[BASIS.find('<style>') + 7:BASIS.find('</style>')]
@@ -235,19 +564,76 @@ _i = BR.index("CSS += '''") + 10
 CSS += BR[_i:BR.index("\n'''", _i)]      # samme udseende som brøkregningssiden
 CSS += '''
 sup{font-size:.72em}
-table.om.tal{max-width:none}
-table.om.tal td:nth-child(2){white-space:nowrap;letter-spacing:.18em;
-font-weight:700}
-table.om.tal td:last-child{color:var(--muted);font-size:.92rem}
+.regel h3 .lvl{margin-left:auto;font-weight:600;font-size:.72rem;
+letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+padding:3px 9px;white-space:nowrap}
+.regel h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opgave .figur{margin-bottom:12px}
+details.svar{border:1px solid var(--line);border-radius:10px;
+background:var(--panel2);padding:0 13px;margin-top:4px}
+details.svar>summary{cursor:pointer;padding:11px 0;font-weight:700;
+font-size:.95rem;color:var(--accent)}
+details.svar[open]>summary{border-bottom:1px solid var(--line)}
+details.svar .udregning{padding:11px 0 14px;line-height:1.85;
+font-variant-numeric:tabular-nums}
+.ove{border:1px solid var(--line);border-radius:14px;background:var(--panel);
+padding:16px 17px 17px;margin:14px 0}
+.ovehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ovehead h3{margin:0;font-size:1.05rem}
+.ovetag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+font-weight:700;color:#fff;background:var(--accent);border-radius:999px;
+padding:4px 10px}
+.ovescore{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;
+font-size:.9rem;color:var(--muted);background:var(--panel2);
+border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.ovescore.alle{color:var(--good);border-color:var(--good)}
+.ovesub{color:var(--muted);font-size:.95rem;margin:7px 0 13px}
+.oveopg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+font-size:1.45rem;font-weight:700;min-height:52px}
+.ovespm{font-variant-numeric:tabular-nums}
+.ovespm.pstand{font-size:1.15rem;line-height:1.5}
+.ovefelt{width:112px;font:700 1.3rem/1 Consolas,monospace;padding:9px 11px;
+border:2px solid var(--line);border-radius:10px;background:var(--panel2);
+color:var(--ink);text-align:center}
+.ovefelt.lille{width:74px}
+.ovefelt:focus{outline:none;border-color:var(--accent)}
+.ovevalg{display:flex;gap:8px;margin-left:4px}
+.ovebtn{font:600 .95rem/1 inherit;padding:11px 17px;border-radius:10px;
+border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+cursor:pointer}
+.ovebtn:hover{border-color:var(--accent);color:var(--accent)}
+.ovebtn.primaer{background:var(--accent);border-color:var(--accent);color:#fff}
+.ovebtn.primaer:disabled{opacity:.4;cursor:default}
+.ovebtn.primaer:hover{color:#fff}
+.oveknap{display:flex;gap:9px;margin-top:13px}
+.ovefb{min-height:0;font-size:.95rem;line-height:1.65}
+.ovefb.ja,.ovefb.nej{margin-top:12px;padding:11px 13px;border-radius:10px;
+border:1px solid}
+.ovefb.ja{background:#eaf7f0;border-color:var(--good);color:#13603f}
+.ovefb.nej{background:#fdeef0;border-color:#c23b4b;color:#8e2635}
+@media print{.ove,.oveknap{display:none}
+ details.svar{display:none}}
+@media(max-width:540px){.oveopg{font-size:1.25rem}
+ .ovefelt{width:92px}.ovefelt.lille{width:66px}}
 '''
 
+_ROD = re.search(r':root\{(.*?)\}', CSS, re.S)
+assert _ROD, 'fandt ikke :root i den arvede CSS'
+_KENDTE = set(re.findall(r'(--[a-z0-9-]+)\s*:', _ROD.group(1)))
+_BRUGTE = set(re.findall(r'var\((--[a-z0-9-]+)\)', CSS))
+assert _BRUGTE <= _KENDTE, (
+    'CSS-variabler, der ikke findes i :root: ' + ', '.join(sorted(_BRUGTE - _KENDTE))
+    + '. De bliver til ingenting — hvid skrift paa hvid bund.')
+
 KROP = f'''<section class="hero"><span class="pill">Matematik · Uge 49</span>
-<h1>Rødder og talmængder</h1>
+<h1>Kvadratrødder</h1>
 <p>En kvadratrod er ikke et tegn — det er en <b>sidelængde</b>. √a er siden
 i et kvadrat med arealet a. Når det sidder fast, kan de fleste regler ses
-i stedet for huskes. Nederst står talmængderne og de fælder, der koster
-flest point.</p>
+i stedet for huskes. Bagefter er der <b>seks opgaver fra virkeligheden</b>
+og et <b>øveafsnit</b>, hvor du kan blive ved, til det sidder fast.</p>
 <button class="printbtn" onclick="window.print()">Print siden</button>
+<a class="btnlink ghost" href="#oev">Hop til øveafsnittet</a>
 <a class="btnlink ghost" href="broekregning.html">Brøkregning</a>
 <a class="btnlink ghost" href="matematik.html">Tilbage til matematik</a></section>
 
@@ -279,43 +665,47 @@ at opløfte i 1/<i>n</i>.</p>
 <div class="note"><b>Derfor virker lommeregneren.</b> Har din lommeregner
 ingen ∛-knap, så skriv tallet opløftet i (1/3). Det er det samme.</div>
 
-<h2 class="sec">Talmængderne</h2>
-<p class="naar">De ligger inden i hinanden. Et tal, der er naturligt, er
-også helt, rationalt og reelt — men ikke omvendt.</p>
-<div class="figur">{FG.talmaengder([
-    ('ℕ', 'naturlige tal', '1, 2, 3, 17, 100'),
-    ('ℤ', 'hele tal', '… −3, −2, −1, 0 og alle ℕ'),
-    ('ℚ', 'rationale tal',
-     '½, 0,75, −2⁄₃ — alt der kan skrives som brøk'),
-    ('ℝ', 'reelle tal', '√2, π — og alle de andre'),
-])}</div>
-{maengde_html}
-<h3 class="sec" style="font-size:1.1rem">Hvor hører tallet hjemme?</h3>
-<table class="om tal"><thead><tr><th>Tal</th><th>Ligger i</th>
-<th>Hvorfor</th></tr></thead><tbody>{eks_html}</tbody></table>
-
 <h2 class="sec">Fælder</h2>
 {faelder_html}
+
+<h2 class="sec">Rødder i virkeligheden</h2>
+<p class="naar">Seks opgaver, hvor roden står et sted, den faktisk bruges.
+Prøv selv først — udregningen ligger foldet sammen under hver opgave.
+Lav udregninger i Word med Geogebra eller Excel og vis din metode.</p>
+{opgave_html}
+
+<h2 class="sec" id="oev">Øv dig</h2>
+<p class="naar">Tre trænere. De henter en ny opgave, hver gang du trykker,
+så du kan blive ved, til det sidder fast. Tælleren står til højre i hver
+kasse. Intet gemmes, og intet sendes nogen steder hen —
+øveafsnittet kommer ikke med, når siden printes.</p>
+{oeve_html}
 
 <div class="note"><b>Tjek dig selv:</b> forenkl √72.
 72 = 36 · 2, og √36 = 6, så √72 = 6√2. Gang efter: 6 · 6 · 2 = 72. ✓</div>
 <button class="printbtn" onclick="window.print()">Print siden</button>'''
 
 assert 36 * 2 == 72 and math.isclose(6 * math.sqrt(2), math.sqrt(72))
+assert 'på linjerne' not in KROP and 'i dit hæfte' not in KROP
+assert 'href="/' not in KROP and 'src="/' not in KROP
 
 DOK = ('<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-       '<title>Rødder og talmængder · 9. klasse</title><style>' + CSS +
+       '<title>Kvadratrødder · 9. klasse</title><style>' + CSS +
        '</style></head><body><header class="top"><div class="top-inner">'
        '<a class="brand" href="index.html">321flyv · <span>9. klasse</span></a>'
        '<nav class="tabs"><a class="active" href="matematik.html">Matematik</a>'
        '<a class="" href="samfundsfag.html">Samfundsfag</a>'
        '<a class="" href="tysk.html">Tysk</a><a class="" href="fysik.html">Fysik</a>'
        '</nav></div></header><main>' + KROP + '</main><footer>'
-       'Undervisningsmateriale · 9. klasse.</footer></body></html>')
+       'Undervisningsmateriale · 9. klasse.</footer>'
+       '<script>var OEVE=' + OEVE_DATA + ';' + OEVE_JS + '</script>'
+       '</body></html>')
 
 if __name__ == '__main__':
     open(UD, 'w', encoding='utf-8').write(DOK)
     print(f'skrevet:  {os.path.relpath(UD, ROD)}  ·  {len(TRIN)} regneregler, '
-          f'{len(MAENGDER)} talmængder, {len(FAELDER)} fælder, '
+          f'{len(OPGAVER)} opgaver, {len(FAELDER)} fælder, '
           f'{DOK.count("<svg")} figurer')
+    print(f'          øveafsnit: {len(BANK_TAL)} kvadrattal, '
+          f'{len(BANK_FORENKL)} forenklinger, {len(BANK_PAASTAND)} påstande')

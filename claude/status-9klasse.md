@@ -102,6 +102,62 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Omlagt 1. december 2026 · rødder-siden blev til `roedder.html`
+
+Brugeren bad om fire ting: figuren i regel 1 væk (den var allerede væk —
+browseren viste en cachet kopi), **talmængderne væk**, **opgaver med
+virkelige situationer**, og et **interaktivt øveafsnit**.
+
+- **Siden hedder nu `roedder.html`** og har titlen «Kvadratrødder».
+  `vercel.json` viderestiller `/roedder-og-talmaengder.html` og den korte
+  `/roedder` til den, så det lektieark, der allerede er delt ud 30.11. og
+  henviser til den gamle adresse, bliver ved at virke.
+
+- **Talmængderne er ude.** Afsnittet med ℕ ℤ ℚ ℝ, kassefiguren og tabellen
+  «Hvor hører tallet hjemme?» er fjernet, og det samme er fælden om kommaet,
+  som kun handlede om rationale tal. **Årsplanens tredje læringsmål for uge
+  49 — «finde tal der hører til de naturlige, hele, rationale og reelle tal»
+  — har dermed ikke længere noget materiale.** Målet står stadig i både
+  siden og regnearket. Det skal enten have sin egen side eller ud af planen.
+  Lektiearkets opgave D handler også om talmængder; PDF'en er delt ud og er
+  ikke rørt.
+
+- **Seks opgaver fra virkeligheden**, hver med figur og en foldet udregning
+  («Vis udregningen»): terrassen på 20 m², podiet der ikke går op i hele
+  fliser, A4-arket (hvor √2 faktisk kommer fra), 55"-fjernsynet i 16:9,
+  stigen mod muren, og bremsesporet på 40 m. Hvert tal er regnet i
+  byggescriptet med assert på begge sider af lighedstegnet.
+
+- **Tre trænere i et øveafsnit.** Kvadrattallene (24 opgaver), forenkl
+  roden (41) og rigtigt/forkert (17 påstande). De trækker en ny opgave
+  hver gang, tæller rigtige, og giver forklaringen med det samme.
+  **Facit regnes i Python og sendes med som en færdig liste — JavaScript
+  regner intet selv.** Afsnittet bruger med vilje IKKE klassen `quiz`: så
+  ville `tjek.py` kræve hele quizmotorens kontrakt med navneoverlay og
+  localStorage, og en træner med nye opgaver hver gang passer ikke ind i en
+  fast resultattabel. Intet gemmes, og øveafsnittet skjules ved print.
+
+- **To nye figurer i `figurer.py`:** `maalt_rektangel()` (rektangel i
+  målestok med mål langs bund og venstre side og eventuel diagonal) og
+  `retvinklet()` (retvinklet trekant i målestok). Begge er også dem, der
+  skal bruges til Pythagoras i uge 1 og trigonometri i uge 2-3.
+
+**Tre fejl, skærmbillederne fangede, og koden ikke kunne:**
+
+1. **Knapper og mærkater stod hvide på hvidt.** Jeg skrev `var(--blue)`;
+   sitets variabel hedder `--accent`. En ukendt CSS-variabel bliver til
+   ingenting uden en lyd. Der er nu en vagt i byggescriptet: hver
+   `var(--x)` i siden skal findes i `:root`.
+2. **Mærkaten på trekantens hypotenuse pegede ind i trekanten** i stedet
+   for ud og lagde sig oven i «højde = ?». Normalvektoren havde forkert
+   fortegn.
+3. **Diagonalens mærkat lå oven i selve diagonalen.** Nu med større afstand
+   og en hvid kant bag teksten (`paint-order="stroke"`).
+
+**Lært:** en figur kan være rigtigt beregnet og stadig ulæselig. Afstanden
+fra en streg til dens mærkat skal regnes — og fortegnet på en normalvektor
+skal tjekkes mod en tegning, ikke mod intuitionen.
+
 ## Rettet 1. december 2026 · bjælkefiguren i regel 1 på rødder-siden er væk
 
 Brugeren sendte et skærmbillede af figuren i **regel 1** på

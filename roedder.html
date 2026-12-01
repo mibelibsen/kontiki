@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kvadratrødder · 9. klasse</title><style>
+:root{--bg:#fff;--panel:#fff;--panel2:#f4f6fb;--ink:#1a2233;--muted:#586074;--line:#d3dae7;--accent:#1f6fd6;--accent-soft:#eaf2fd;--good:#1a8f5e;--warn:#b5710a;--shadow:0 1px 3px rgba(20,30,60,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a,nav.tabs span{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid transparent;text-decoration:none;color:var(--muted)}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+nav.tabs a.active{background:var(--accent);color:#fff}
+nav.tabs span.soon{color:#9aa6ba;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 90px}
+.hero{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0;color:var(--muted);max-width:70ch}
+.pill{display:inline-block;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:12px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card.soon{opacity:.6}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:12px}
+.tag.klar{background:#eaf7f0;color:var(--good);border:1px solid #bfe6d2}
+.tag.kommer{background:#f4f6fb;color:var(--muted);border:1px solid var(--line)}
+h2.sec{font-size:1.5rem;margin:28px 0 6px;display:flex;align-items:center;gap:12px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--accent);color:#fff;flex:0 0 auto}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:16px 0}
+.btnlink{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;margin:6px 0}
+.btnlink.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnlink.ghost:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:.85rem;text-align:center}
+.plan{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+.plan th,.plan td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.plan th{background:var(--panel2);font-weight:700;position:sticky;top:60px}
+.plan tr.block td{background:var(--accent);color:#fff;font-weight:800;font-size:1rem}
+.plan tr.break td{background:#fff7e9;color:var(--warn);font-weight:600;font-style:italic}
+.plan td.uge{white-space:nowrap;font-weight:700;color:var(--accent);width:52px}
+.plan td.per{white-space:nowrap;color:var(--muted);width:110px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:2px 0}
+.mat{color:var(--muted);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.mini th,.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left}.mini th{background:var(--panel2)}
+@media print{header.top,nav.tabs,.btnlink{display:none!important}.hero,.card,.note{box-shadow:none}.plan th{position:static}.plan tr.block td{background:#fff!important;color:#000;border:1px solid #000}body{color:#000}}
+
+/* Telefon: en bred tabel ruller selv i stedet for at skubbe hele
+   siden sidelaens, og en figur i en graphwrap kan krympe. */
+@media(max-width:600px){table{display:block;overflow-x:auto}
+.graphwrap svg{flex:1 1 auto;max-width:100%;height:auto}}
+
+/* Knapper. Tre ting, maalt paa 360-1280 px:
+   1. En raekke knapper stod 6-7 px forskudt. De er inline-flex med hver sin
+      polstring og staar derfor paa hver sin tekstlinje. vertical-align
+      stiller dem paa samme linje, og samme margen giver samme mellemrum.
+   2. En finger skal kunne ramme. 44 px er det maal, baade Apple og Google
+      bruger; flere knapper var 37.
+   3. Menuen i toppen braekkede over to linjer paa en telefon, og den faste
+      header aad 150 px af skaermen hele tiden. Den ruller nu vandret paa
+      én linje i stedet. */
+@media(min-width:601px){
+/* Samme kasse til alle tre, saa de staar paa linje: .btn var 46 px, den med
+   ramme 48, og printbtn 44 - derfor stod de forskudt. */
+.hero .btn,.hero .btnlink,.hero .printbtn{vertical-align:top;height:48px;
+padding:0 20px;box-sizing:border-box;display:inline-flex;align-items:center;
+justify-content:center;margin:12px 8px 0 0}}
+.btn,.btnlink,.printbtn,.vaelg a{min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:600px){
+.top-inner{gap:10px;padding:10px 16px}
+header.top .jump{width:100%;margin-left:0;gap:4px}
+header.top .jump a{padding:5px 9px;font-size:.8rem;min-height:40px}}
+
+.frac{display:inline-block;vertical-align:middle;text-align:center;
+line-height:1.16;font-size:.92em;margin:0 .18em}
+.frac>span{display:block;padding:0 .32em;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:.05em}
+.frac>span:last-child{padding-top:.05em}
+.figur{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+padding:14px;margin:12px 0;text-align:center}
+.figur svg{max-width:100%;height:auto;display:block;margin:6px auto}
+.regel{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;
+margin:14px 0;box-shadow:var(--shadow)}
+.regel.faelde{border-left-color:var(--warn)}
+.regel h3{margin:0 0 8px;font-size:1.15rem;display:flex;align-items:center;gap:11px}
+.regel .num{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+font-weight:800;font-size:.9rem;background:var(--accent);color:#fff;flex:0 0 auto}
+.regel p{margin:0;color:var(--muted);font-size:.97rem;max-width:74ch}
+.stykke{background:var(--accent-soft);border:1px solid var(--line);
+border-radius:10px;padding:14px 18px;margin:12px 0;font-size:1.22rem;
+text-align:center;color:#111;overflow-x:auto}
+table.om{width:100%;border-collapse:collapse;margin:12px 0;font-size:1rem;max-width:460px}
+table.om th,table.om td{border:1px solid var(--line);padding:9px 14px;text-align:left}
+table.om th{background:var(--panel2)}
+table.om td.ud{font-weight:700}
+table.om.fn{max-width:none;font-size:.95rem}
+table.om.fn td:last-child{color:var(--muted);font-size:.9rem}
+table.om.fn td{vertical-align:top}
+table.om.fn td:first-child{white-space:nowrap;min-width:7.5em}
+p.naar{color:var(--muted);max-width:74ch;margin:10px 0}
+.regel p.naar{margin:14px 0 6px}
+.note{background:var(--panel2);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;
+margin:14px 0;color:var(--muted);max-width:76ch}
+.note b{color:var(--ink)}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;color:var(--ink);
+font-family:inherit;margin:6px 8px 0 0}
+.printbtn:hover{border-color:var(--accent);color:var(--accent)}
+@media print{header.top,.printbtn,.btnlink{display:none!important}
+.regel,.figur{box-shadow:none;break-inside:avoid}body{font-size:11pt}
+main{padding:0}@page{size:A4;margin:14mm}}
+sup{font-size:.72em}
+.regel h3 .lvl{margin-left:auto;font-weight:600;font-size:.72rem;
+letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+padding:3px 9px;white-space:nowrap}
+.regel h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opgave .figur{margin-bottom:12px}
+details.svar{border:1px solid var(--line);border-radius:10px;
+background:var(--panel2);padding:0 13px;margin-top:4px}
+details.svar>summary{cursor:pointer;padding:11px 0;font-weight:700;
+font-size:.95rem;color:var(--accent)}
+details.svar[open]>summary{border-bottom:1px solid var(--line)}
+details.svar .udregning{padding:11px 0 14px;line-height:1.85;
+font-variant-numeric:tabular-nums}
+.ove{border:1px solid var(--line);border-radius:14px;background:var(--panel);
+padding:16px 17px 17px;margin:14px 0}
+.ovehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ovehead h3{margin:0;font-size:1.05rem}
+.ovetag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+font-weight:700;color:#fff;background:var(--accent);border-radius:999px;
+padding:4px 10px}
+.ovescore{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;
+font-size:.9rem;color:var(--muted);background:var(--panel2);
+border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.ovescore.alle{color:var(--good);border-color:var(--good)}
+.ovesub{color:var(--muted);font-size:.95rem;margin:7px 0 13px}
+.oveopg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+font-size:1.45rem;font-weight:700;min-height:52px}
+.ovespm{font-variant-numeric:tabular-nums}
+.ovespm.pstand{font-size:1.15rem;line-height:1.5}
+.ovefelt{width:112px;font:700 1.3rem/1 Consolas,monospace;padding:9px 11px;
+border:2px solid var(--line);border-radius:10px;background:var(--panel2);
+color:var(--ink);text-align:center}
+.ovefelt.lille{width:74px}
+.ovefelt:focus{outline:none;border-color:var(--accent)}
+.ovevalg{display:flex;gap:8px;margin-left:4px}
+.ovebtn{font:600 .95rem/1 inherit;padding:11px 17px;border-radius:10px;
+border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+cursor:pointer}
+.ovebtn:hover{border-color:var(--accent);color:var(--accent)}
+.ovebtn.primaer{background:var(--accent);border-color:var(--accent);color:#fff}
+.ovebtn.primaer:disabled{opacity:.4;cursor:default}
+.ovebtn.primaer:hover{color:#fff}
+.oveknap{display:flex;gap:9px;margin-top:13px}
+.ovefb{min-height:0;font-size:.95rem;line-height:1.65}
+.ovefb.ja,.ovefb.nej{margin-top:12px;padding:11px 13px;border-radius:10px;
+border:1px solid}
+.ovefb.ja{background:#eaf7f0;border-color:var(--good);color:#13603f}
+.ovefb.nej{background:#fdeef0;border-color:#c23b4b;color:#8e2635}
+@media print{.ove,.oveknap{display:none}
+ details.svar{display:none}}
+@media(max-width:540px){.oveopg{font-size:1.25rem}
+ .ovefelt{width:92px}.ovefelt.lille{width:66px}}
+</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html">321flyv · <span>9. klasse</span></a><nav class="tabs"><a class="active" href="matematik.html">Matematik</a><a class="" href="samfundsfag.html">Samfundsfag</a><a class="" href="tysk.html">Tysk</a><a class="" href="fysik.html">Fysik</a></nav></div></header><main><section class="hero"><span class="pill">Matematik · Uge 49</span>
+<h1>Kvadratrødder</h1>
+<p>En kvadratrod er ikke et tegn — det er en <b>sidelængde</b>. √a er siden
+i et kvadrat med arealet a. Når det sidder fast, kan de fleste regler ses
+i stedet for huskes. Bagefter er der <b>seks opgaver fra virkeligheden</b>
+og et <b>øveafsnit</b>, hvor du kan blive ved, til det sidder fast.</p>
+<button class="printbtn" onclick="window.print()">Print siden</button>
+<a class="btnlink ghost" href="#oev">Hop til øveafsnittet</a>
+<a class="btnlink ghost" href="broekregning.html">Brøkregning</a>
+<a class="btnlink ghost" href="matematik.html">Tilbage til matematik</a></section>
+
+<h2 class="sec">Hvad er en kvadratrod?</h2>
+<p class="naar">Et kvadrat med arealet 49 har siden 7, fordi 7 · 7 = 49.
+Den side <i>er</i> kvadratroden. Derfor skriver vi √49 = 7.</p>
+<div class="figur"><svg viewBox="0 0 560 152" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 49." font-family="Consolas, monospace" font-size="11"><rect x="224.0" y="6.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="280.0" y="66.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">49</text><line x1="224.0" y1="125.0" x2="336.0" y2="125.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="224.0" y1="121.0" x2="224.0" y2="129.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="336.0" y1="121.0" x2="336.0" y2="129.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="280.0" y="144.0" text-anchor="middle" fill="#1a2233" font-size="12">√49 = 7</text></svg></div>
+<div class="note"><b>At tage kvadratroden er det modsatte af at gange et
+tal med sig selv.</b> Lige som minus er det modsatte af plus.<br><br>
+Derfor kan du altid tjekke et rodsvar ved at gange det med sig selv.
+Kommer tallet tilbage, er svaret rigtigt.</div>
+
+<h2 class="sec">Regnereglerne, én ad gangen</h2>
+<section class="regel"><h3><span class="num">1</span>En rod ganget med sig selv giver tallet</h3><p>Det er hele definitionen. √a er det tal, der giver a, når det ganges med sig selv — altså sidelængden i kvadratet med arealet a.</p><div class="stykke">√9 · √9 = 9</div></section><section class="regel"><h3><span class="num">2</span>Roden af et gangestykke må deles op</h3><p>Står der gange inde under rodtegnet, må du dele det op i to rødder — og omvendt. Det er den regel, al forenkling bygger på.</p><div class="stykke">√36 = √(4 · 9) = √4 · √9 = 2 · 3 = 6</div><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 36, 4, 9." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">√36 = √4 · √9</text><rect x="148.4" y="24.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="204.4" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">36</text><line x1="148.4" y1="143.0" x2="260.4" y2="143.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="148.4" y1="139.0" x2="148.4" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="260.4" y1="139.0" x2="260.4" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="204.4" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√36 = 6</text><rect x="289.3" y="98.7" width="37.3" height="37.3" rx="2" fill="#b5710a" fill-opacity="0.16" stroke="#b5710a" stroke-width="1.6"/><text x="308.0" y="121.3" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">4</text><line x1="289.3" y1="143.0" x2="326.7" y2="143.0" stroke="#b5710a" stroke-width="1.4"/><line x1="289.3" y1="139.0" x2="289.3" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><line x1="326.7" y1="139.0" x2="326.7" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><text x="308.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√4 = 2</text><rect x="355.6" y="80.0" width="56.0" height="56.0" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="383.6" y="112.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">9</text><line x1="355.6" y1="143.0" x2="411.6" y2="143.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="355.6" y1="139.0" x2="355.6" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="411.6" y1="139.0" x2="411.6" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="383.6" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√9 = 3</text></svg></div></section><section class="regel"><h3><span class="num">3</span>Roden af en brøk må også deles op</h3><p>Samme regel, bare med divider i stedet for gange: tæller for sig, nævner for sig.</p><div class="stykke">√(49⁄4) = √49 / √4 = 7 / 2 = 3,5</div><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 49, 4." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Tælleren for sig, nævneren for sig</text><rect x="189.4" y="24.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="245.4" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">49</text><line x1="189.4" y1="143.0" x2="301.4" y2="143.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="189.4" y1="139.0" x2="189.4" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="301.4" y1="139.0" x2="301.4" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="245.4" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√49 = 7</text><rect x="333.0" y="104.0" width="32.0" height="32.0" rx="2" fill="#b5710a" fill-opacity="0.16" stroke="#b5710a" stroke-width="1.6"/><text x="349.0" y="124.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">4</text><line x1="333.0" y1="143.0" x2="365.0" y2="143.0" stroke="#b5710a" stroke-width="1.4"/><line x1="333.0" y1="139.0" x2="333.0" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><line x1="365.0" y1="139.0" x2="365.0" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><text x="349.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√4 = 2</text></svg></div></section><section class="regel"><h3><span class="num">4</span>Gør roden mindre ved at trække kvadrater ud</h3><p>Find det største kvadrattal, der går op i tallet under roden. Træk det ud foran. Det hedder at <b>forenkle</b> roden, og svaret bliver <b>eksakt</b> — ikke en afrunding.</p><div class="stykke">√50 = √(25 · 2) = √25 · √2 = 5√2</div><div class="figur"><svg viewBox="0 0 560 152" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 50, 25, 2." font-family="Consolas, monospace" font-size="11"><rect x="126.0" y="6.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="182.0" y="66.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">50</text><line x1="126.0" y1="125.0" x2="238.0" y2="125.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="126.0" y1="121.0" x2="126.0" y2="129.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="238.0" y1="121.0" x2="238.0" y2="129.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="182.0" y="144.0" text-anchor="middle" fill="#1a2233" font-size="12">√50 ≈ 7,07</text><rect x="264.0" y="38.8" width="79.2" height="79.2" rx="2" fill="#b5710a" fill-opacity="0.16" stroke="#b5710a" stroke-width="1.6"/><text x="303.6" y="82.4" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">25</text><line x1="264.0" y1="125.0" x2="343.2" y2="125.0" stroke="#b5710a" stroke-width="1.4"/><line x1="264.0" y1="121.0" x2="264.0" y2="129.0" stroke="#b5710a" stroke-width="1.4"/><line x1="343.2" y1="121.0" x2="343.2" y2="129.0" stroke="#b5710a" stroke-width="1.4"/><text x="303.6" y="144.0" text-anchor="middle" fill="#1a2233" font-size="12">√25 = 5</text><rect x="390.4" y="95.6" width="22.4" height="22.4" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="401.6" y="110.8" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">2</text><line x1="390.4" y1="125.0" x2="412.8" y2="125.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="390.4" y1="121.0" x2="390.4" y2="129.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="412.8" y1="121.0" x2="412.8" y2="129.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="401.6" y="144.0" text-anchor="middle" fill="#1a2233" font-size="12">√2 ≈ 1,41</text></svg></div><div class="note"><b>Hvad 5√2 overhovedet betyder.</b>
+Det er <b>5 gange √2</b> — gangetegnet er bare udeladt, ligesom i 5x.
+Og √2 er et helt bestemt tal: 1,41421356…<br><br>
+<b>Hvorfor det er det samme som √50.</b> 50 = 25 · 2, og roden af et
+gangestykke må deles op. √25 er 5, og den kan gå ud foran. √2 kan ikke
+forenkles mere, for 2 har ingen kvadrattal i sig.<br><br>
+<b>Tjek det ved at gange med sig selv.</b> 5√2 · 5√2 = 5 · 5 · √2 · √2
+= 25 · 2 = 50. ✓ Tallet kommer tilbage, så svaret er rigtigt.<br><br>
+<b>Og tallet?</b> 5 · 1,41421356… = 7,0710678…
+Prøv den anden vej med den afrundede 7,07: 7,07 · 7,07 = 49,9849.
+Tæt på 50 — men ikke 50. Derfor skriver vi 5√2, når svaret skal være
+præcist.</div></section>
+
+<h2 class="sec">Rødder og potenser er det samme</h2>
+<p class="naar">√9 · √9 = 9. Skriver vi √9 som en potens 9<sup>x</sup>, så
+er 9<sup>x</sup> · 9<sup>x</sup> = 9<sup>2x</sup>, og det skal give
+9<sup>1</sup>. Altså er 2x = 1, og x = ½.</p>
+<div class="figur"><svg viewBox="0 0 520 94" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To halve eksponenter giver én hel" font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">To halve eksponenter giver én hel</text><rect x="10.0" y="24" width="250.0" height="40" rx="4" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.4"/><text x="135.0" y="49.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">9<tspan dy="-5" font-size="9">1/2</tspan></text><rect x="260.0" y="24" width="250.0" height="40" rx="4" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.4"/><text x="385.0" y="49.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">9<tspan dy="-5" font-size="9">1/2</tspan></text><line x1="10" y1="73" x2="510" y2="73" stroke="#586074" stroke-width="1.2"/><line x1="10" y1="69" x2="10" y2="77" stroke="#586074" stroke-width="1.2"/><line x1="510" y1="69" x2="510" y2="77" stroke="#586074" stroke-width="1.2"/><text x="260.0" y="90.0" text-anchor="middle" fill="#1a2233" font-size="12">tilsammen 9 til første = 9</text></svg></div>
+<p class="naar">Det gælder hele vejen: den <i>n</i>-te rod er det samme som
+at opløfte i 1/<i>n</i>.</p>
+<table class="om"><thead><tr><th>Rod</th><th>Som potens</th><th>Svar</th>
+<th>Tjek</th></tr></thead><tbody><tr><td class="ud">√9</td><td>9<sup>1/2</sup></td><td>3</td><td>3<sup>2</sup> = 9</td></tr><tr><td class="ud"><sup>3</sup>√8</td><td>8<sup>1/3</sup></td><td>2</td><td>2<sup>3</sup> = 8</td></tr><tr><td class="ud"><sup>4</sup>√16</td><td>16<sup>1/4</sup></td><td>2</td><td>2<sup>4</sup> = 16</td></tr><tr><td class="ud">√81</td><td>81<sup>1/2</sup></td><td>9</td><td>9<sup>2</sup> = 81</td></tr><tr><td class="ud"><sup>3</sup>√125</td><td>125<sup>1/3</sup></td><td>5</td><td>5<sup>3</sup> = 125</td></tr></tbody></table>
+<div class="note"><b>Derfor virker lommeregneren.</b> Har din lommeregner
+ingen ∛-knap, så skriv tallet opløftet i (1/3). Det er det samme.</div>
+
+<h2 class="sec">Fælder</h2>
+<section class="regel faelde"><h3>Roden af en sum må IKKE deles op</h3><p>√9 + √16 = 3 + 4 = 7, men √(9 + 16) = √25 = 5. De to ting er ikke det samme, og det er den fejl, der koster flest point. Se på figuren: <b>arealerne</b> lægges sammen (9 + 16 = 25), men <b>siderne</b> gør ikke (3 + 4 ≠ 5).<br><br>Reglen gælder for gange og dividere — aldrig for plus og minus.</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 9, 16, 25." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Arealerne lægges sammen — siderne gør ikke</text><rect x="119.6" y="68.8" width="67.2" height="67.2" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="153.2" y="106.4" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">9</text><line x1="119.6" y1="143.0" x2="186.8" y2="143.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="119.6" y1="139.0" x2="119.6" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="186.8" y1="139.0" x2="186.8" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="153.2" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√9 = 3</text><rect x="212.8" y="46.4" width="89.6" height="89.6" rx="2" fill="#b5710a" fill-opacity="0.16" stroke="#b5710a" stroke-width="1.6"/><text x="257.6" y="95.2" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">16</text><line x1="212.8" y1="143.0" x2="302.4" y2="143.0" stroke="#b5710a" stroke-width="1.4"/><line x1="212.8" y1="139.0" x2="212.8" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><line x1="302.4" y1="139.0" x2="302.4" y2="147.0" stroke="#b5710a" stroke-width="1.4"/><text x="257.6" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√16 = 4</text><rect x="328.4" y="24.0" width="112.0" height="112.0" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="384.4" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">25</text><line x1="328.4" y1="143.0" x2="440.4" y2="143.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="328.4" y1="139.0" x2="328.4" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="440.4" y1="139.0" x2="440.4" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="384.4" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">√25 = 5</text></svg></div></section><section class="regel faelde"><h3>√16 er 4, ikke ±4</h3><p>Rodtegnet giver <b>ét</b> tal, og det er aldrig negativt. √16 = 4.<br><br>Ligningen x² = 16 har derimod <b>to</b> løsninger: x = 4 og x = −4, for begge giver 16, når de ganges med sig selv. Det er ligningen der har to svar — ikke rodtegnet.</p></section><section class="regel faelde"><h3>√2 er ikke 1,41</h3><p>1,41 · 1,41 = 1,9881, og det er ikke 2. √2 fortsætter 1,41421356… og slutter aldrig. Skriv √2, når svaret skal være eksakt, og rund først af til sidst — og kun hvis opgaven beder om det.</p></section>
+
+<h2 class="sec">Rødder i virkeligheden</h2>
+<p class="naar">Seks opgaver, hvor roden står et sted, den faktisk bruges.
+Prøv selv først — udregningen ligger foldet sammen under hver opgave.
+Lav udregninger i Word med Geogebra eller Excel og vis din metode.</p>
+<section class="regel opgave"><h3><span class="num">1</span>Terrassen<span class="lvl">Uden lommeregner</span></h3><p>En kvadratisk terrasse skal have plads til præcis <b>20 m²</b>. Hvor lang bliver hver side? Giv både det eksakte svar og et tal med to decimaler.</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 20." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Terrassen set oppefra</text><rect x="224.0" y="24.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="280.0" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">20</text><line x1="224.0" y1="143.0" x2="336.0" y2="143.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="224.0" y1="139.0" x2="224.0" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="336.0" y1="139.0" x2="336.0" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="280.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">siden = ?</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">side = √20<br>20 = 4 · 5, og √4 = 2<br>side = 2√5 ≈ <b>4,47 m</b><br>Tjek: 4,47 · 4,47 = 19,981 ≈ 20 ✓</div></details></section><section class="regel opgave"><h3><span class="num">2</span>Podiet og fliserne<span class="lvl">Svaret er nej</span></h3><p>Et kvadratisk podie skal have arealet <b>18 m²</b> og lægges med fliser på 50 × 50 cm. Går siden op i hele fliser? Hvis ikke — hvilke to arealer tæt på kunne du vælge i stedet?</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 18." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Podiet set oppefra</text><rect x="224.0" y="24.0" width="112.0" height="112.0" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="280.0" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">18</text><line x1="224.0" y1="143.0" x2="336.0" y2="143.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="224.0" y1="139.0" x2="224.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="336.0" y1="139.0" x2="336.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="280.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">siden = ?</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">side = √18 = 3√2 ≈ 4,24 m<br>4,24 m / 0,50 m = <b>8,49 fliser</b> — det går ikke op<br>8 fliser giver 4 m og arealet 16 m²<br>9 fliser giver 4,5 m og arealet 20,25 m²<br>Begge er hele fliser, fordi 16 og 20,25 har en rod, der går op i 0,50.</div></details></section><section class="regel opgave"><h3><span class="num">3</span>A4-arket<span class="lvl">Her kommer √2 fra</span></h3><p>Et A4-ark er <b>210 mm × 297 mm</b>. Regn 297 / 210 og sammenlign med √2. Hvorfor passer de næsten præcis? Og hvad måler et A3-ark, som er to A4 ved siden af hinanden?</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rektangel, 210 mm bredt og 297 mm hoejt." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">A4 — stående</text><rect x="207.0" y="24.0" width="106.1" height="150.0" rx="2" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><line x1="207.0" y1="188.0" x2="313.0" y2="188.0" stroke="#586074" stroke-width="1.2"/><line x1="207.0" y1="184.0" x2="207.0" y2="192.0" stroke="#586074" stroke-width="1.2"/><line x1="313.0" y1="184.0" x2="313.0" y2="192.0" stroke="#586074" stroke-width="1.2"/><text x="260.0" y="205.0" text-anchor="middle" fill="#1a2233" font-size="12">210 mm</text><line x1="193.0" y1="24.0" x2="193.0" y2="174.0" stroke="#586074" stroke-width="1.2"/><line x1="189.0" y1="24.0" x2="197.0" y2="24.0" stroke="#586074" stroke-width="1.2"/><line x1="189.0" y1="174.0" x2="197.0" y2="174.0" stroke="#586074" stroke-width="1.2"/><text x="186.0" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">297 mm</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">297 / 210 = 1,414285…<br>√2 = 1,414213…<br>Klipper du arket over på midten, får du to ark med samme form. Kalder vi forholdet x, er den lange side x gange den korte — og i det halve ark er det 2/x.<br>x = 2/x giver x² = 2, altså <b>x = √2</b>. Hele A-serien er bygget på det tal.<br>A3: den korte side bliver A4s lange, og den lange bliver 2 · 210 = <b>420 mm</b>. A3 er 297 × 420 mm.</div></details></section><section class="regel opgave"><h3><span class="num">4</span>Fjernsynet<span class="lvl">Tommer er diagonalen</span></h3><p>Et fjernsyn sælges som <b>55"</b>. Tommerne er <i>diagonalen</i>, og skærmen er 16:9. Hvor bred og hvor høj er skærmen i cm? (1 tomme = 2,54 cm.)</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rektangel, bredde = ? bredt og højde = ? hoejt. Diagonalen er 55" = 139,7 cm." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Skærmen, 16:9</text><rect x="126.7" y="24.0" width="266.7" height="150.0" rx="2" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><line x1="126.7" y1="174.0" x2="393.3" y2="24.0" stroke="#c23b4b" stroke-width="1.6"/><text x="268.3" y="113.8" text-anchor="middle" fill="#c23b4b" font-weight="700" font-size="11.5" stroke="#fff" stroke-width="3.5" paint-order="stroke">55" = 139,7 cm</text><line x1="126.7" y1="188.0" x2="393.3" y2="188.0" stroke="#586074" stroke-width="1.2"/><line x1="126.7" y1="184.0" x2="126.7" y2="192.0" stroke="#586074" stroke-width="1.2"/><line x1="393.3" y1="184.0" x2="393.3" y2="192.0" stroke="#586074" stroke-width="1.2"/><text x="260.0" y="205.0" text-anchor="middle" fill="#1a2233" font-size="12">bredde = ?</text><line x1="112.7" y1="24.0" x2="112.7" y2="174.0" stroke="#586074" stroke-width="1.2"/><line x1="108.7" y1="24.0" x2="116.7" y2="24.0" stroke="#586074" stroke-width="1.2"/><line x1="108.7" y1="174.0" x2="116.7" y2="174.0" stroke="#586074" stroke-width="1.2"/><text x="105.7" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">højde = ?</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">Diagonal: 55 · 2,54 = 139,7 cm<br>Kald den ene del k: bredden er 16k og højden 9k.<br>Pythagoras: (16k)² + (9k)² = k² · (256 + 81) = k² · 337<br>diagonal = k√337, så k = 139,7 / √337 ≈ 7,61 cm<br>bredde = 16k ≈ <b>121,8 cm</b> · højde = 9k ≈ <b>68,5 cm</b><br>Tjek: √(121,8² + 68,5²) ≈ 139,7 cm ✓</div></details></section><section class="regel opgave"><h3><span class="num">5</span>Stigen<span class="lvl">Pythagoras baglæns</span></h3><p>En stige på <b>5 m</b> står med foden <b>1,5 m</b> fra muren. Hvor højt oppe rammer den? Svar eksakt og afrundet.</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retvinklet trekant med kateterne 1,5 m og højde = ? og hypotenusen 5 m." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Stigen mod muren</text><polygon points="236.4,174.0 283.6,174.0 236.4,24.0" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><polyline points="248.2,174.0 248.2,162.2 236.4,162.2" fill="none" stroke="#586074" stroke-width="1.2"/><text x="276.2" y="93.9" text-anchor="middle" fill="#c23b4b" font-weight="700" font-size="12" stroke="#fff" stroke-width="3.5" paint-order="stroke">5 m</text><text x="260.0" y="194.0" text-anchor="middle" fill="#1a2233" font-size="12">1,5 m</text><text x="227.4" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">højde = ?</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">højde² = 5² − 1,5² = 25 − 2,25 = 22,75<br>højde = √22,75 = √91 / 2 ≈ <b>4,77 m</b><br>Tjek: 1,5² + 4,77² = 25,003 ≈ 25 ✓<br>91 har ingen kvadrattal i sig, så √91 kan ikke forenkles.</div></details></section><section class="regel opgave"><h3><span class="num">6</span>Bremsesporet<span class="lvl">Fart ud af en længde</span></h3><p>På tør asfalt bremser en bil med ca. <b>7 m/s²</b>. Bremselængden er b = v² / (2 · 7). Politiet måler et bremsespor på <b>40 m</b>. Hvor hurtigt kørte bilen — i m/s og i km/t?</p><div class="figur"><svg viewBox="0 0 520 260" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Søjlediagram med 3 søjler." font-family="Consolas, monospace" font-size="11"><rect x="0" y="0" width="520" height="260" fill="#fff" stroke="#c9d2e0"/><text x="260.0" y="20" text-anchor="middle" fill="#1a2233" font-size="13" font-weight="bold">Bremselængde på tør asfalt</text><line x1="44" y1="220.0" x2="506" y2="220.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="224.0" text-anchor="end" fill="#586074">0</text><line x1="44" y1="193.7" x2="506" y2="193.7" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="197.7" text-anchor="end" fill="#586074">10</text><line x1="44" y1="167.4" x2="506" y2="167.4" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="171.4" text-anchor="end" fill="#586074">20</text><line x1="44" y1="141.1" x2="506" y2="141.1" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="145.1" text-anchor="end" fill="#586074">30</text><line x1="44" y1="114.9" x2="506" y2="114.9" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="118.9" text-anchor="end" fill="#586074">40</text><line x1="44" y1="88.6" x2="506" y2="88.6" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="92.6" text-anchor="end" fill="#586074">50</text><line x1="44" y1="62.3" x2="506" y2="62.3" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="66.3" text-anchor="end" fill="#586074">60</text><line x1="44" y1="36.0" x2="506" y2="36.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="40.0" text-anchor="end" fill="#586074">70</text><rect x="73.3" y="183.8" width="95.5" height="36.2" rx="2" fill="#1f6fd6"/><text x="121.0" y="178.8" text-anchor="middle" fill="#1a2233" font-weight="700">13,78</text><text x="121.0" y="236" text-anchor="middle" fill="#586074">50 km/t</text><rect x="227.3" y="127.3" width="95.5" height="92.7" rx="2" fill="#1f6fd6"/><text x="275.0" y="122.3" text-anchor="middle" fill="#1a2233" font-weight="700">35,27</text><text x="275.0" y="236" text-anchor="middle" fill="#586074">80 km/t</text><rect x="381.3" y="44.7" width="95.5" height="175.3" rx="2" fill="#1f6fd6"/><text x="429.0" y="39.7" text-anchor="middle" fill="#1a2233" font-weight="700">66,69</text><text x="429.0" y="236" text-anchor="middle" fill="#586074">110 km/t</text><line x1="44" y1="220" x2="506" y2="220" stroke="#1a2233"/><line x1="44" y1="36" x2="44" y2="220" stroke="#1a2233"/><text x="12" y="128.0" text-anchor="middle" fill="#586074" transform="rotate(-90 12 128.0)">meter</text></svg></div><details class="svar"><summary>Vis udregningen</summary><div class="udregning">b = v² / (2a) vendes om: v = √(2 · a · b)<br>v = √(2 · 7 · 40) = √560<br>560 = 16 · 35, så v = 4√35 ≈ <b>23,66 m/s</b><br>23,66 · 3,6 ≈ <b>85,2 km/t</b><br>Læg mærke til søjlerne: fra 50 til 80 km/t er farten ganget med 1,6, men bremselængden med 2,56. Farten står i anden — derfor skal der en rod til at få den tilbage.</div></details></section>
+
+<h2 class="sec" id="oev">Øv dig</h2>
+<p class="naar">Tre trænere. De henter en ny opgave, hver gang du trykker,
+så du kan blive ved, til det sidder fast. Tælleren står til højre i hver
+kasse. Intet gemmes, og intet sendes nogen steder hen —
+øveafsnittet kommer ikke med, når siden printes.</p>
+<section class="ove" id="ove1"><div class="ovehead"><span class="ovetag">Træner 1</span><h3>Kvadrattallene</h3><span class="ovescore">0 / 0</span></div><p class="ovesub">De rødder, der går glat op. Kan du dem udenad, er resten lettere. Skriv svaret og tryk Enter.</p><div class="oveopg"></div><div class="ovefb"></div><div class="oveknap"><button type="button" class="ovebtn primaer tjek">Tjek</button><button type="button" class="ovebtn ny">Ny opgave</button></div></section><section class="ove" id="ove2"><div class="ovehead"><span class="ovetag">Træner 2</span><h3>Forenkl roden</h3><span class="ovescore">0 / 0</span></div><p class="ovesub">Træk det største kvadrattal ud foran. √72 skrives som 6√2 — først tallet foran, så tallet under.</p><div class="oveopg"></div><div class="ovefb"></div><div class="oveknap"><button type="button" class="ovebtn primaer tjek">Tjek</button><button type="button" class="ovebtn ny">Ny opgave</button></div></section><section class="ove" id="ove3"><div class="ovehead"><span class="ovetag">Træner 3</span><h3>Rigtigt eller forkert?</h3><span class="ovescore">0 / 0</span></div><p class="ovesub">Her er det reglerne og fælderne, der øves. Tryk på det, du mener.</p><div class="oveopg"></div><div class="ovefb"></div><div class="oveknap"><button type="button" class="ovebtn ny">Ny opgave</button></div></section>
+
+<div class="note"><b>Tjek dig selv:</b> forenkl √72.
+72 = 36 · 2, og √36 = 6, så √72 = 6√2. Gang efter: 6 · 6 · 2 = 72. ✓</div>
+<button class="printbtn" onclick="window.print()">Print siden</button></main><footer>Undervisningsmateriale · 9. klasse.</footer><script>var OEVE={"tal":[{"n":4,"svar":2},{"n":9,"svar":3},{"n":16,"svar":4},{"n":25,"svar":5},{"n":36,"svar":6},{"n":49,"svar":7},{"n":64,"svar":8},{"n":81,"svar":9},{"n":100,"svar":10},{"n":121,"svar":11},{"n":144,"svar":12},{"n":169,"svar":13},{"n":196,"svar":14},{"n":225,"svar":15},{"n":256,"svar":16},{"n":289,"svar":17},{"n":324,"svar":18},{"n":361,"svar":19},{"n":400,"svar":20},{"n":441,"svar":21},{"n":484,"svar":22},{"n":529,"svar":23},{"n":576,"svar":24},{"n":625,"svar":25}],"forenkl":[{"n":8,"a":2,"b":2,"kvadrat":4},{"n":12,"a":2,"b":3,"kvadrat":4},{"n":18,"a":3,"b":2,"kvadrat":9},{"n":20,"a":2,"b":5,"kvadrat":4},{"n":24,"a":2,"b":6,"kvadrat":4},{"n":27,"a":3,"b":3,"kvadrat":9},{"n":28,"a":2,"b":7,"kvadrat":4},{"n":32,"a":4,"b":2,"kvadrat":16},{"n":40,"a":2,"b":10,"kvadrat":4},{"n":44,"a":2,"b":11,"kvadrat":4},{"n":45,"a":3,"b":5,"kvadrat":9},{"n":48,"a":4,"b":3,"kvadrat":16},{"n":50,"a":5,"b":2,"kvadrat":25},{"n":52,"a":2,"b":13,"kvadrat":4},{"n":54,"a":3,"b":6,"kvadrat":9},{"n":56,"a":2,"b":14,"kvadrat":4},{"n":60,"a":2,"b":15,"kvadrat":4},{"n":63,"a":3,"b":7,"kvadrat":9},{"n":72,"a":6,"b":2,"kvadrat":36},{"n":75,"a":5,"b":3,"kvadrat":25},{"n":80,"a":4,"b":5,"kvadrat":16},{"n":90,"a":3,"b":10,"kvadrat":9},{"n":96,"a":4,"b":6,"kvadrat":16},{"n":98,"a":7,"b":2,"kvadrat":49},{"n":99,"a":3,"b":11,"kvadrat":9},{"n":108,"a":6,"b":3,"kvadrat":36},{"n":112,"a":4,"b":7,"kvadrat":16},{"n":117,"a":3,"b":13,"kvadrat":9},{"n":125,"a":5,"b":5,"kvadrat":25},{"n":126,"a":3,"b":14,"kvadrat":9},{"n":128,"a":8,"b":2,"kvadrat":64},{"n":135,"a":3,"b":15,"kvadrat":9},{"n":147,"a":7,"b":3,"kvadrat":49},{"n":150,"a":5,"b":6,"kvadrat":25},{"n":160,"a":4,"b":10,"kvadrat":16},{"n":162,"a":9,"b":2,"kvadrat":81},{"n":175,"a":5,"b":7,"kvadrat":25},{"n":176,"a":4,"b":11,"kvadrat":16},{"n":180,"a":6,"b":5,"kvadrat":36},{"n":192,"a":8,"b":3,"kvadrat":64},{"n":200,"a":10,"b":2,"kvadrat":100}],"paastand":[{"t":"√(9 + 16) = √9 + √16","sandt":false,"f":"Nej. Venstre side er √25 = 5, højre er 3 + 4 = 7. Roden af en sum må aldrig deles op."},{"t":"√(4 · 25) = √4 · √25","sandt":true,"f":"Ja. Begge sider giver 10. Gange må deles op."},{"t":"√36 = 6","sandt":true,"f":"Ja, for 6 · 6 = 36."},{"t":"√16 = ±4","sandt":false,"f":"Nej. Rodtegnet giver ét tal, og det er aldrig negativt. Det er ligningen x² = 16, der har to løsninger."},{"t":"√2 = 1,41","sandt":false,"f":"Nej. 1,41 · 1,41 = 1,9881. √2 slutter aldrig."},{"t":"√50 = 5√2","sandt":true,"f":"Ja. 50 = 25 · 2, og √25 = 5 kan gå ud foran."},{"t":"√20 = 2√5","sandt":true,"f":"Ja. 20 = 4 · 5, og √4 = 2."},{"t":"√18 = 2√3","sandt":false,"f":"Nej. 18 = 9 · 2, så √18 = 3√2. 2√3 er √12."},{"t":"√(49/4) = 7/2","sandt":true,"f":"Ja. Tælleren for sig og nævneren for sig: √49 / √4 = 7 / 2."},{"t":"√9 · √9 = 9","sandt":true,"f":"Ja. En rod ganget med sig selv giver tallet tilbage."},{"t":"√9 + √9 = 9","sandt":false,"f":"Nej. √9 = 3, og 3 + 3 = 6. Det er gange, der giver 9 — ikke plus."},{"t":"√(a²) = a, når a er positiv","sandt":true,"f":"Ja. Det er netop det, rodtegnet gør: det fortryder, at tallet blev ganget med sig selv."},{"t":"5√2 betyder 5 + √2","sandt":false,"f":"Nej, det betyder 5 <b>gange</b> √2 ≈ 7,07. 5 + √2 ville være 6,41."},{"t":"√81 = 9","sandt":true,"f":"Ja, for 9 · 9 = 81."},{"t":"√(1/4) = 1/2","sandt":true,"f":"Ja. √1 / √4 = 1 / 2."},{"t":"√72 = 6√2","sandt":true,"f":"Ja. 72 = 36 · 2, og √36 = 6."},{"t":"√45 = 5√3","sandt":false,"f":"Nej. 45 = 9 · 5, så √45 = 3√5. 5√3 er √75."}]};
+(function(){
+ function bland(a){a=a.slice();for(var i=a.length-1;i>0;i--){
+   var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function tal(s){s=(s||'').trim().replace(',','.');
+   if(s==='')return null; var v=Number(s); return isNaN(v)?null:v;}
+
+ function traener(id,slags,bank){
+  var el=document.getElementById(id); if(!el||!bank.length)return;
+  var opg=el.querySelector('.oveopg'), fb=el.querySelector('.ovefb'),
+      sc=el.querySelector('.ovescore'),
+      bT=el.querySelector('.tjek'), bN=el.querySelector('.ny');
+  var koe=bland(bank), i=0, ret=0, forsoeg=0, nu=null, svaret=false;
+
+  function visScore(){
+   sc.textContent=ret+' / '+forsoeg+(forsoeg?' rigtige':'');
+   sc.className='ovescore'+(forsoeg&&ret===forsoeg?' alle':'');
+  }
+  function naeste(){
+   if(i>=koe.length){koe=bland(bank);i=0;}
+   nu=koe[i++]; svaret=false;
+   fb.className='ovefb'; fb.textContent='';
+   if(bT){bT.disabled=false;}
+   if(slags==='tal'){
+    opg.innerHTML='<span class="ovespm">&radic;'+nu.n+'&nbsp;=</span>'+
+      '<input class="ovefelt" inputmode="numeric" autocomplete="off" '+
+      'aria-label="svar">';
+   }else if(slags==='forenkl'){
+    opg.innerHTML='<span class="ovespm">&radic;'+nu.n+'&nbsp;=</span>'+
+      '<input class="ovefelt lille" inputmode="numeric" autocomplete="off" '+
+      'aria-label="tallet foran roden">'+
+      '<span class="ovespm">&radic;</span>'+
+      '<input class="ovefelt lille" inputmode="numeric" autocomplete="off" '+
+      'aria-label="tallet under roden">';
+   }else{
+    opg.innerHTML='<span class="ovespm pstand">'+nu.t+'</span>'+
+      '<span class="ovevalg">'+
+      '<button class="ovebtn" data-sandt="1">Rigtigt</button>'+
+      '<button class="ovebtn" data-sandt="0">Forkert</button></span>';
+    var kn=opg.querySelectorAll('.ovebtn');
+    for(var k=0;k<kn.length;k++){
+     kn[k].addEventListener('click',function(){
+      if(svaret)return;
+      doem(this.getAttribute('data-sandt')==='1'===nu.sandt, nu.f);
+     });
+    }
+   }
+   var f=opg.querySelector('.ovefelt'); if(f)f.focus();
+  }
+  function doem(rigtigt, tekst){
+   svaret=true; forsoeg++; if(rigtigt)ret++;
+   fb.className='ovefb '+(rigtigt?'ja':'nej');
+   fb.innerHTML=(rigtigt?'<b>Rigtigt.</b> ':'<b>Ikke helt.</b> ')+tekst;
+   if(bT)bT.disabled=true;
+   visScore(); bN.focus();
+  }
+  function tjek(){
+   if(svaret||!nu)return;
+   var felt=opg.querySelectorAll('.ovefelt');
+   if(slags==='tal'){
+    var v=tal(felt[0].value);
+    if(v===null){fb.className='ovefb';fb.textContent='Skriv et tal først.';return;}
+    doem(v===nu.svar,'&radic;'+nu.n+' = '+nu.svar+', for '+nu.svar+' &middot; '+
+         nu.svar+' = '+nu.n+'.');
+   }else{
+    var a=tal(felt[0].value), b=tal(felt[1].value);
+    if(a===null||b===null){fb.className='ovefb';
+      fb.textContent='Udfyld begge felter.';return;}
+    doem(a===nu.a&&b===nu.b,
+      '&radic;'+nu.n+' = &radic;('+nu.kvadrat+' &middot; '+nu.b+') = '+nu.a+
+      '&radic;'+nu.b+'. Det største kvadrattal i '+nu.n+' er '+
+      nu.kvadrat+', og &radic;'+nu.kvadrat+' = '+nu.a+'.');
+   }
+  }
+  if(bT)bT.addEventListener('click',tjek);
+  bN.addEventListener('click',naeste);
+  el.addEventListener('keydown',function(e){
+   if(e.key!=='Enter')return;
+   e.preventDefault();
+   if(svaret)naeste(); else tjek();
+  });
+  visScore(); naeste();
+ }
+ traener('ove1','tal',OEVE.tal);
+ traener('ove2','forenkl',OEVE.forenkl);
+ traener('ove3','paastand',OEVE.paastand);
+})();
+</script></body></html>

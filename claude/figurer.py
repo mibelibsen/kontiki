@@ -3095,3 +3095,133 @@ def eksponentbjaelke(dele, hel, titel='', W=520):
              f'text-anchor="middle" fill="{INK}" font-size="12">{hel}</text>')
     s.append('</svg>')
     return ''.join(s)
+
+
+def maalt_rektangel(b, h, tekst_b, tekst_h, titel='', diagonal=None,
+                    indeni='', W=520, farve=None):
+    """Et rektangel i maalestok med maal langs bund og venstre side.
+
+    Bruges til de opgaver, hvor formen er rektangulaer og det soegte er en
+    laengde: A4-arket, fjernsynsskaermen, gulvet. Figuren er tegnet i
+    maalestok, saa et 16:9-fjernsyn OGSAA ser ud som 16:9 - ellers lyver
+    tegningen om det, opgaven handler om.
+
+    b, h      de rigtige maal (samme enhed); kun forholdet bruges
+    tekst_b   maalet langs bunden, f.eks. "210 mm"
+    tekst_h   maalet langs venstre side
+    diagonal  tekst paa diagonalen, f.eks. '55" = 140 cm'; None -> ingen
+    indeni    tekst midt i rektanglet, f.eks. arealet
+    """
+    assert b > 0 and h > 0, (b, h)
+    F_ = farve or BLA
+    MAKS_B, MAKS_H = W - 190.0, 150.0
+    TOP = 24 if titel else 8
+    VEN = 86.0                                   # plads til maalet til venstre
+    skala = min(MAKS_B / b, MAKS_H / h)
+    bb, hh = b * skala, h * skala
+    H = TOP + hh + 42
+    x0, y0 = max(VEN, (W - bb) / 2), TOP
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Rektangel, {tekst_b} bredt og {tekst_h} '
+         f'hoejt.{" Diagonalen er " + diagonal + "." if diagonal else ""}" '
+         f'{FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="15" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    s.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{bb:.1f}" '
+             f'height="{hh:.1f}" rx="2" fill="{F_}" fill-opacity="0.12" '
+             f'stroke="{F_}" stroke-width="1.6"/>')
+    if diagonal:
+        s.append(f'<line x1="{x0:.1f}" y1="{y0 + hh:.1f}" '
+                 f'x2="{x0 + bb:.1f}" y2="{y0:.1f}" stroke="{ROD}" '
+                 f'stroke-width="1.6"/>')
+        # mærkaten lægges vinkelret ud fra diagonalens midte, så den ikke
+        # lægger sig oven i stregen
+        dx, dy = bb, -hh
+        laengde = math.hypot(dx, dy)
+        nx, ny = -dy / laengde, dx / laengde      # normalvektor
+        mx, my = x0 + bb / 2 + nx * 17, y0 + hh / 2 + ny * 17
+        s.append(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="middle" '
+                 f'fill="{ROD}" font-weight="700" font-size="11.5" '
+                 f'stroke="#fff" stroke-width="3.5" paint-order="stroke">'
+                 f'{diagonal}</text>')
+    if indeni:
+        s.append(f'<text x="{x0 + bb / 2:.1f}" y="{y0 + hh / 2 + 4:.1f}" '
+                 f'text-anchor="middle" fill="{INK}" font-weight="700" '
+                 f'font-size="12.5">{indeni}</text>')
+    # målet langs bunden
+    yb = y0 + hh + 14
+    s.append(f'<line x1="{x0:.1f}" y1="{yb:.1f}" x2="{x0 + bb:.1f}" '
+             f'y2="{yb:.1f}" stroke="{MUT}" stroke-width="1.2"/>')
+    for ex in (x0, x0 + bb):
+        s.append(f'<line x1="{ex:.1f}" y1="{yb - 4:.1f}" x2="{ex:.1f}" '
+                 f'y2="{yb + 4:.1f}" stroke="{MUT}" stroke-width="1.2"/>')
+    s.append(f'<text x="{x0 + bb / 2:.1f}" y="{yb + 17:.1f}" '
+             f'text-anchor="middle" fill="{INK}" font-size="12">'
+             f'{tekst_b}</text>')
+    # målet langs venstre side
+    xv = x0 - 14
+    s.append(f'<line x1="{xv:.1f}" y1="{y0:.1f}" x2="{xv:.1f}" '
+             f'y2="{y0 + hh:.1f}" stroke="{MUT}" stroke-width="1.2"/>')
+    for ey in (y0, y0 + hh):
+        s.append(f'<line x1="{xv - 4:.1f}" y1="{ey:.1f}" x2="{xv + 4:.1f}" '
+                 f'y2="{ey:.1f}" stroke="{MUT}" stroke-width="1.2"/>')
+    s.append(f'<text x="{xv - 7:.1f}" y="{y0 + hh / 2 + 4:.1f}" '
+             f'text-anchor="end" fill="{INK}" font-size="12">{tekst_h}</text>')
+    assert xv - 7 - len(tekst_h) * 12 * 0.6 > -1, (
+        f'maalet "{tekst_h}" er for langt til pladsen til venstre')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def retvinklet(a, b, navn_a, navn_b, navn_c, titel='', W=520):
+    """Retvinklet trekant i maalestok. Den rette vinkel er nede til venstre.
+
+    a  den vandrette katete, b den lodrette - de rigtige maal, saa
+       trekanten faar den rigtige form. navnene er det, der skrives paa.
+    """
+    assert a > 0 and b > 0, (a, b)
+    MAKS_B, MAKS_H = W - 170.0, 150.0
+    TOP = 24 if titel else 8
+    VEN = 76.0
+    skala = min(MAKS_B / a, MAKS_H / b)
+    aa, bb = a * skala, b * skala
+    H = TOP + bb + 42
+    x0 = max(VEN, (W - aa) / 2)
+    y0 = TOP + bb                                 # den rette vinkels hjørne
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Retvinklet trekant med kateterne '
+         f'{navn_a} og {navn_b} og hypotenusen {navn_c}." {FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="15" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    s.append(f'<polygon points="{x0:.1f},{y0:.1f} {x0 + aa:.1f},{y0:.1f} '
+             f'{x0:.1f},{TOP:.1f}" fill="{BLA}" fill-opacity="0.12" '
+             f'stroke="{BLA}" stroke-width="1.6"/>')
+    # den rette vinkels firkant
+    m = min(14.0, aa / 4, bb / 4)
+    s.append(f'<polyline points="{x0 + m:.1f},{y0:.1f} {x0 + m:.1f},'
+             f'{y0 - m:.1f} {x0:.1f},{y0 - m:.1f}" fill="none" '
+             f'stroke="{MUT}" stroke-width="1.2"/>')
+    # hypotenusen: mærkaten vinkelret ud fra midten
+    dx, dy = -aa, -bb
+    laengde = math.hypot(dx, dy)
+    nx, ny = -dy / laengde, dx / laengde      # ud fra trekanten, ikke ind i
+    hx, hy = x0 + aa / 2 + nx * 17, TOP + bb / 2 + ny * 17
+    s.append(f'<text x="{hx:.1f}" y="{hy:.1f}" text-anchor="middle" '
+             f'fill="{ROD}" font-weight="700" font-size="12" '
+             f'stroke="#fff" stroke-width="3.5" paint-order="stroke">'
+             f'{navn_c}</text>')
+    s.append(f'<text x="{x0 + aa / 2:.1f}" y="{y0 + 20:.1f}" '
+             f'text-anchor="middle" fill="{INK}" font-size="12">'
+             f'{navn_a}</text>')
+    s.append(f'<text x="{x0 - 9:.1f}" y="{TOP + bb / 2 + 4:.1f}" '
+             f'text-anchor="end" fill="{INK}" font-size="12">{navn_b}</text>')
+    assert x0 - 9 - len(navn_b) * 12 * 0.6 > -1, (
+        f'"{navn_b}" er for langt til pladsen til venstre')
+    s.append('</svg>')
+    return ''.join(s)
