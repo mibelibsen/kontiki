@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport i samfundsfag · 9. klasse</title><style>
+:root{--bg:#fff;--panel:#fff;--panel2:#f4f6fb;--ink:#1a2233;--muted:#586074;--line:#d3dae7;--accent:#1f6fd6;--accent-soft:#eaf2fd;--good:#1a8f5e;--warn:#b5710a;--shadow:0 1px 3px rgba(20,30,60,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a,nav.tabs span{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid transparent;text-decoration:none;color:var(--muted)}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+nav.tabs a.active{background:var(--accent);color:#fff}
+nav.tabs span.soon{color:#9aa6ba;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 90px}
+.hero{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0;color:var(--muted);max-width:70ch}
+.pill{display:inline-block;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:12px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card.soon{opacity:.6}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:12px}
+.tag.klar{background:#eaf7f0;color:var(--good);border:1px solid #bfe6d2}
+.tag.kommer{background:#f4f6fb;color:var(--muted);border:1px solid var(--line)}
+h2.sec{font-size:1.5rem;margin:28px 0 6px;display:flex;align-items:center;gap:12px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--accent);color:#fff;flex:0 0 auto}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:16px 0}
+.btnlink{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;margin:6px 0}
+.btnlink.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnlink.ghost:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:.85rem;text-align:center}
+.plan{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+.plan th,.plan td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.plan th{background:var(--panel2);font-weight:700;position:sticky;top:60px}
+.plan tr.block td{background:var(--accent);color:#fff;font-weight:800;font-size:1rem}
+.plan tr.break td{background:#fff7e9;color:var(--warn);font-weight:600;font-style:italic}
+.plan td.uge{white-space:nowrap;font-weight:700;color:var(--accent);width:52px}
+.plan td.per{white-space:nowrap;color:var(--muted);width:110px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:2px 0}
+.mat{color:var(--muted);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.mini th,.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left}.mini th{background:var(--panel2)}
+@media print{header.top,nav.tabs,.btnlink{display:none!important}.hero,.card,.note{box-shadow:none}.plan th{position:static}.plan tr.block td{background:#fff!important;color:#000;border:1px solid #000}body{color:#000}}
+
+/* Telefon: en bred tabel ruller selv i stedet for at skubbe hele
+   siden sidelaens, og en figur i en graphwrap kan krympe. */
+@media(max-width:600px){table{display:block;overflow-x:auto}
+.graphwrap svg{flex:1 1 auto;max-width:100%;height:auto}}
+
+/* Knapper. Tre ting, maalt paa 360-1280 px:
+   1. En raekke knapper stod 6-7 px forskudt. De er inline-flex med hver sin
+      polstring og staar derfor paa hver sin tekstlinje. vertical-align
+      stiller dem paa samme linje, og samme margen giver samme mellemrum.
+   2. En finger skal kunne ramme. 44 px er det maal, baade Apple og Google
+      bruger; flere knapper var 37.
+   3. Menuen i toppen braekkede over to linjer paa en telefon, og den faste
+      header aad 150 px af skaermen hele tiden. Den ruller nu vandret paa
+      én linje i stedet. */
+@media(min-width:601px){
+/* Samme kasse til alle tre, saa de staar paa linje: .btn var 46 px, den med
+   ramme 48, og printbtn 44 - derfor stod de forskudt. */
+.hero .btn,.hero .btnlink,.hero .printbtn{vertical-align:top;height:48px;
+padding:0 20px;box-sizing:border-box;display:inline-flex;align-items:center;
+justify-content:center;margin:12px 8px 0 0}}
+.btn,.btnlink,.printbtn,.vaelg a{min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:600px){
+.top-inner{gap:10px;padding:10px 16px}
+header.top .jump{width:100%;margin-left:0;gap:4px}
+header.top .jump a{padding:5px 9px;font-size:.8rem;min-height:40px}}
+
+.sec{margin:34px 0 10px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+main p,main li{max-width:74ch}
+.opg{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;
+margin:14px 0}
+blockquote{margin:14px 0;padding:12px 18px;background:var(--panel2);
+border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+color:var(--muted)}
+blockquote p{margin:0}
+blockquote b{color:var(--ink)}
+table.k{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+table.k th,table.k td{border:1px solid var(--line);padding:9px 13px;
+text-align:left;vertical-align:top}
+table.k th{background:var(--panel2);font-size:.9rem}
+table.k td:first-child{width:30%}
+.figur{background:var(--panel2);border:1px solid var(--line);
+border-radius:12px;padding:14px;margin:14px 0;text-align:center}
+.figur svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figtekst{font-size:.88rem;color:var(--muted);font-style:italic;
+margin:8px 0 0}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;
+color:var(--ink);font-family:inherit;margin:6px 8px 0 0}
+.printbtn:hover{border-color:var(--accent);color:var(--accent)}
+/* eksempelrapporten */
+.rap{max-width:74ch}
+.rap h1{font-size:1.5rem;margin:0 0 4px}
+.rap .und{font-style:italic;color:var(--muted);margin:0 0 18px}
+.rap h2{font-size:1.12rem;margin:24px 0 7px}
+.rap p{margin:0 0 10px}
+.rap sup{font-size:.7em;font-weight:700;color:var(--accent)}
+ol.kilder{font-size:.92rem;color:var(--muted);margin:10px 0 0;
+padding-left:20px}
+ol.kilder li{margin:0 0 5px}
+ol.kilder .url{font-style:italic}
+@media print{header.top,.printbtn,.btnlink{display:none!important}
+main{padding:0}body{font-size:11pt}@page{size:A4;margin:16mm}
+.opg,blockquote,table.k{break-inside:avoid}}
+</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html">321flyv · <span>9. klasse</span></a><nav class="tabs"><a class="" href="matematik.html">Matematik</a><a class="active" href="samfundsfag.html">Samfundsfag</a><a class="" href="tysk.html">Tysk</a><a class="" href="fysik.html">Fysik</a></div></header><main>
+<section class="hero"><span class="pill">Samfundsfag · opgave</span>
+<h1>Rapport i samfundsfag</h1>
+<p>Du skal skrive en rapport på to normalsider om dit historie-emne. Den
+skal belyses sociologisk, politisk og økonomisk, og der skal være kilde
+på alt. Laves og afleveres individuelt. Hvis to af jer har skrevet om
+fx flyets historie, så skal I vælge to forskellige vinkler på fly, fx
+droner eller klimavinklen.</p>
+<button class="printbtn" onclick="window.print()">Print siden</button>
+<a class="btnlink ghost" href="rapport-vaegttabsmedicin.html">Se eksempelrapporten</a>
+<a class="btnlink ghost" href="samfundsfag.html">Tilbage til samfundsfag</a></section>
+
+<h2 class="sec">Opgaven</h2>
+<p>Du skal skrive én sammenhængende rapport, hvor du belyser dit emne fra
+tre sider: <b>sociologisk</b>, <b>politisk</b> og <b>økonomisk</b>. Det er
+de tre faglige vinkler vi bruger i samfundsfag.</p>
+<p>Det er ikke et essay og det er ikke en opremsning. Det er en
+undersøgelse: du stiller spørgsmålet, og du svarer på det med baggrund og
+kilder, og så upartisk som muligt.</p>
+<p>Du kan se <a href="rapport-vaegttabsmedicin.html">eksempelrapporten om
+tilskud til vægttabsmedicin</a>. Brug den som model for opbygningen.</p>
+
+<h2 class="sec">Dit emne</h2>
+<p><b>Du skriver om det samme emne, som du havde i din
+historiefremlæggelse.</b> Du skal altså ikke finde et nyt. Du kender
+stoffet — nu skal du se på det med samfundsfagets og nutidige øjne.</p>
+
+<h3>Fra historie til nutid</h3>
+<p>Dit emne var historisk, men samfundsfag handler om <b>nutid</b>. Find
+den vinkel, der løber fra dit emne og frem til en konflikt eller et
+modsætningsforhold der findes i dag.</p>
+<table class="k"><thead><tr><th>Dit emne</th>
+<th>Bud på en nutidig tråd</th></tr></thead><tbody>
+<tr><td><b>Flyets historie</b></td>
+<td>Flyafgift og klima — eller droner i luftrummet</td></tr>
+<tr><td><b>Urets historie</b></td>
+<td>Arbejdstid: tidsregistrering, 4-dages uge, store bededag</td></tr>
+<tr><td><b>Kompassets historie</b></td>
+<td>GPS og lokalitetsdata og overvågning — eller kampen om sejlruterne
+i Arktis</td></tr>
+</tbody></table>
+
+<h2 class="sec">De tre dele</h2>
+<p>Alle tre skal med, og de skal fylde nogenlunde lige meget.</p>
+<div class="figur"><svg viewBox="0 0 640 112" width="100%" style="max-width:640px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre vinkler på det samme emne: Sociologisk, Politisk, Økonomisk." font-family="Consolas, monospace" font-size="11"><text x="320.0" y="16" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Tre vinkler på det samme emne</text><rect x="10.0" y="26" width="197.3" height="80" rx="9" fill="#fff" stroke="#c9d2e0" stroke-width="1"/><path d="M 10.0 35 a 9 9 0 0 1 9 -9 h 179.3 a 9 9 0 0 1 9 9 v 21 h -197.3 Z" fill="#1f6fd6"/><text x="108.7" y="45" text-anchor="middle" fill="#fff" font-weight="700" font-size="11.5">Sociologisk</text><text x="108.7" y="76" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Hvem rammes?</text><text x="108.7" y="96" text-anchor="middle" fill="#586074" font-size="10.5">Og er de ramt tilfældigt?</text><rect x="221.3" y="26" width="197.3" height="80" rx="9" fill="#fff" stroke="#c9d2e0" stroke-width="1"/><path d="M 221.3 35 a 9 9 0 0 1 9 -9 h 179.3 a 9 9 0 0 1 9 9 v 21 h -197.3 Z" fill="#b5710a"/><text x="320.0" y="45" text-anchor="middle" fill="#fff" font-weight="700" font-size="11.5">Politisk</text><text x="320.0" y="76" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Hvem er uenige?</text><text x="320.0" y="96" text-anchor="middle" fill="#586074" font-size="10.5">Regering mod opposition</text><rect x="432.7" y="26" width="197.3" height="80" rx="9" fill="#fff" stroke="#c9d2e0" stroke-width="1"/><path d="M 432.7 35 a 9 9 0 0 1 9 -9 h 179.3 a 9 9 0 0 1 9 9 v 21 h -197.3 Z" fill="#1a8f5e"/><text x="531.3" y="45" text-anchor="middle" fill="#fff" font-weight="700" font-size="11.5">Økonomisk</text><text x="531.3" y="76" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Hvad koster det?</text><text x="531.3" y="96" text-anchor="middle" fill="#586074" font-size="10.5">Og hvem betaler?</text></svg></div>
+
+<h3>1 · Sociologisk belysning</h3>
+<p>Hvem rammes, og er de ramt tilfældigt?</p>
+<ul>
+<li>Hvem berøres af dit emne — og er det socialt skævt fordelt? Se på
+uddannelse, indkomst, alder, køn, by og land.</li>
+<li>Hvad siger <b>tallene</b>? Find mindst ét tal, og skriv kilden på.</li>
+<li>Brug mindst ét begreb, vi har haft: socialisering, social arv,
+normer, sanktioner, krydspres, ulighed.</li>
+</ul>
+<blockquote><p><b>Kernespørgsmålet:</b> er det et personligt problem
+eller et samfundsproblem? Hvis det ramte tilfældigt, ville det være
+personligt. Hvis det følger klasse, er det samfundets.</p></blockquote>
+
+<h3>2 · Politisk belysning</h3>
+<p>Her skal der være en <b>strid</b> — ellers er der ingen opgave.</p>
+<ul>
+<li>Hvad mener <b>regeringen</b>? Find det skrevet ned, helst i
+regeringsgrundlaget eller i et ministersvar.</li>
+<li>Hvad mener <b>oppositionen</b>? Find mindst ét parti, der mener noget
+andet, og citér det.</li>
+<li>Hvorfor er de uenige? Handler det om penge, om frihed, om ansvar, om
+lighed, eller...?</li>
+</ul>
+<blockquote><p><b>Pas på:</b> uenigheden følger ikke altid
+højre-venstre-aksen i Folketinget. Hvis to partier fra hver sin fløj
+mener det samme, så skriv det, og forklar hvorfor, fx med fælles
+vælgerskare eller ideologi.</p></blockquote>
+<p>Husk, hvem der sidder hvor: regeringen er <b>S, SF, Moderaterne og
+Radikale Venstre</b>. Alle andre partier er opposition.</p>
+
+<h3>3 · Økonomisk belysning</h3>
+<p>Hvad koster det, og hvem betaler?</p>
+<ul>
+<li>Sæt <b>et tal</b> på. Hvad koster det staten, borgerne eller
+virksomhederne?</li>
+<li>Sæt tallet i forhold til noget, man kan forstå — fx finansloven, der
+er i størrelsesordenen 950 mia. kr.</li>
+<li>Du kan også gå via beskæftigelse, eksport, betalingsbalance eller
+inflation, hvis det passer bedre til dit emne.</li>
+</ul>
+<blockquote><p><b>Kernespørgsmålet:</b> hvem tjener, og hvem betaler?
+Det er sjældent de samme.</p></blockquote>
+
+<h2 class="sec">Krav og aflevering</h2>
+<table class="k"><tbody>
+<tr><td><b>Omfang</b></td><td>2 normalsider = <b>4000 anslag</b> inkl.
+mellemrum, ± 10 %</td></tr>
+<tr><td><b>Tæller ikke med</b></td><td>Forside, kildeliste,
+billedtekster</td></tr>
+<tr><td><b>Aflevering</b></td><td><b>Individuelt.</b> Du må gerne tale
+med andre om emnet, men teksten er din egen</td></tr>
+<tr><td><b>Frist</b></td><td>Mandag den 14. december, kl. 20.00</td></tr>
+<tr><td><b>Format</b></td><td>PDF eller Word, afleveret i Teams</td></tr>
+<tr><td><b>Forside</b></td><td>Dit navn, klasse, emne og dit
+spørgsmål</td></tr>
+</tbody></table>
+<p><b>Sådan tæller du anslag:</b> marker teksten i Word, og se nederst i
+vinduet under <i>Antal ord</i>. Vælg tallet for <b>tegn med
+mellemrum</b>. 4000 anslag er ikke meget — det svarer til omkring 700
+ord. Du skal skære fra, ikke fylde ud.</p>
+<p>To normalsider er et krav, ikke et forslag. En rapport på halvanden
+side er ikke færdig, og en på fire er ikke redigeret.</p>
+
+<h2 class="sec">Kilder</h2>
+<p><b>Der skal være kilde på alt, hvad du påstår.</b> Hvert tal, hvert
+citat og hver påstand om, hvad nogen mener.</p>
+
+<h3>Sådan skriver du dem på</h3>
+<p>Sæt et lille tal i teksten, og saml kilderne bagest:</p>
+<blockquote><p>Knap hver femte voksne dansker har svær overvægt.¹</p>
+<p style="margin-top:8px"><b>1.</b> Statens Institut for Folkesundhed:
+Den Nationale Sundhedsprofil 2025. sdu.dk</p></blockquote>
+<p>For hver kilde skal der stå: <b>hvem</b> der har skrevet det,
+<b>hvad</b> det hedder, <b>hvornår</b> det er fra, og <b>hvor</b> du
+fandt det.</p>
+
+<h3>Gode steder at lede</h3>
+<table class="k"><thead><tr><th>Hvad du mangler</th>
+<th>Hvor du finder det</th></tr></thead><tbody>
+<tr><td>Tal om danskerne</td><td>dst.dk (Danmarks Statistik)</td></tr>
+<tr><td>Hvad regeringen vil</td><td>regeringen.dk, ministeriernes
+sider</td></tr>
+<tr><td>Hvad partierne mener</td><td>ft.dk, partiernes egne sider,
+altinget.dk</td></tr>
+<tr><td>Sundhed</td><td>sst.dk (Sundhedsstyrelsen)</td></tr>
+<tr><td>Økonomi</td><td>dst.dk, nationalbanken.dk, dors.dk</td></tr>
+</tbody></table>
+
+<h3>To regler, der gør forskellen</h3>
+<ol>
+<li><b>Gå til kilden selv.</b> Skriver en avis eller Chatgpt at "en ny
+undersøgelse viser …", så find undersøgelsen bag og præsenter fakta som
+kilde.</li>
+<li><b>Pas på dem, der vil sælge dig noget.</b> En klinik, der sælger
+behandlingen, er ikke en neutral kilde til, om behandlingen virker. Brug
+den gerne, men skriv, hvem der står bag, og evt skepsis om din
+kilde.</li>
+</ol>
+<p>Bruger du AI/sprogmodel-værktøj undervejs, skal du <b>tjekke hver
+eneste oplysning</b> ved den rigtige kilde og skrive den på. AI er
+<b>aldrig</b> en kilde.</p>
+
+<h2 class="sec">Tidsplan</h2>
+<table class="k"><thead><tr><th>Hvornår</th><th>Hvad</th></tr></thead>
+<tbody>
+<tr><td><b>Uge 49</b> (nu)</td><td>Find din vinkel fra historie til
+nutid, og få den godkendt. Mundtligt i timen eller skriftligt på
+teams.</td></tr>
+<tr><td><b>Weekend 5.–6.12.</b></td><td>Lav skelettet i opgaven. Saml
+kilder. Mindst 6. Gem link og dato med det samme.</td></tr>
+<tr><td><b>Uge 50, mandag–tirsdag</b></td><td>Skriv den sociologiske,
+økonomiske og den politiske del færdig</td></tr>
+<tr><td><b>Uge 50, onsdag</b></td><td>Få vejledning i timen. Vi taler om
+fælles udfordringer..</td></tr>
+<tr><td><b>Indtil aflevering</b></td><td>Tæl anslag, skær til, læs
+korrektur, tjek at hver påstand har sin kilde</td></tr>
+<tr><td><b>Mandag 14.12.</b></td><td>Afleveres i Teams</td></tr>
+</tbody></table>
+<p><b>Det, der altid tager længst tid, er at finde den politiske
+strid.</b> Begynd der, ikke med indledningen. Indledningen skriver du til
+sidst, når du ved, hvad du har fundet ud af.</p>
+
+<h2 class="sec">Sådan vurderes den</h2>
+<table class="k"><thead><tr><th>Område</th><th>Det, der tæller</th></tr>
+</thead><tbody>
+<tr><td><b>De tre dele</b></td><td>Alle tre er med, og de fylder
+nogenlunde lige meget</td></tr>
+<tr><td><b>Nutid</b></td><td>Rapporten handler om en konflikt, der står
+nu, ikke kun om historie</td></tr>
+<tr><td><b>Belæg</b></td><td>Hver påstand har en kilde.</td></tr>
+<tr><td><b>Kildekritik</b></td><td>Du kan se forskel på en myndighed og
+en der vil sælge dig noget</td></tr>
+<tr><td><b>Fagsprog</b></td><td>Du bruger fagets begreber</td></tr>
+<tr><td><b>Sammenhæng</b></td><td>De tre dele taler sammen i
+konklusionen, i stedet for at stå hver for sig</td></tr>
+<tr><td><b>Form</b></td><td>To normalsider først, og en kildeliste
+bagest</td></tr>
+</tbody></table>
+<p><b>Den bedste rapport er ikke den, der har flest tal.</b> Det er den,
+hvor de tre dele hænger sammen: hvor du kan vise, at det, sociologien
+afdækker, er det, politikerne skændes om, og at økonomien forklarer
+hvorfor de ikke bare bliver enige.</p>
+<p>Et godt sted at ende: <i>hvem bærer regningen, og hvem bestemmer, at
+de skal?</i></p>
+<button class="printbtn" onclick="window.print()">Print siden</button>
+</main><footer>Undervisningsmateriale · 9. klasse.</footer></body></html>

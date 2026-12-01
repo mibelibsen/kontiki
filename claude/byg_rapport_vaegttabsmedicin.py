@@ -17,9 +17,13 @@ kommercielle klinik-sider er fravalgt.
 import os
 import re
 import subprocess
+import sys
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HER)
+import figurer as FG                                            # noqa: E402
+
 UD = os.path.join(ROD, 'vejledning', 'rapport-vaegttabsmedicin.pdf')
 NORMALSIDE = 2400
 SIDER = 2
@@ -31,6 +35,8 @@ BRUGERE = 214_411                    # recepter indløst t.o.m. feb. 2025
 VOKSNE = 4_700_000                   # ca. antal voksne i DK
 ANDEL = 0.185                        # svær overvægt, Sundhedsprofilen
 assert round(AARSPRIS) == 29937, round(AARSPRIS)
+GRUNDSKOLE = 29.0                    # pct. med svaer overvaegt, grundskole
+assert GRUNDSKOLE > ANDEL * 100, 'pointen er, at grundskole ligger over snittet'
 EGET_SKOEN = ANDEL * VOKSNE * AARSPRIS / 1e9
 # Mit eget overslag skal ramme ministeriets skoen paa 23,9-27,9 mia. kr.
 assert 23.9 <= EGET_SKOEN <= 27.9, f'{EGET_SKOEN:.1f} mia. kr.'
@@ -85,6 +91,15 @@ grundskolen, har omkring 29 % svær overvægt, mod 11-18 % blandt dem med
 en videregående uddannelse.<sup>3</sup> Sundhedsstyrelsen taler om «en
 høj grad af social ulighed» og bemærker, at uligheden blandt mænd er
 <i>steget</i> fra 2013 til 2021.<sup>4</sup></p>
+
+<div class="figur">{FG.soejler(
+    [ANDEL * 100, GRUNDSKOLE],
+    ['Alle voksne', 'Kun grundskole'],
+    titel='Svær overvægt: gennemsnittet skjuler skævheden',
+    ynavn='pct. med BMI ≥ 30')}
+<p class="figtekst">Gennemsnittet er {str(ANDEL * 100).replace('.', ',')} %,
+men blandt dem med grundskole som længste uddannelse er det {GRUNDSKOLE:.0f} %.
+Kilder: 2 og 3.</p></div>
 
 <p>Det er et skoleeksempel på, at sundhed ikke blot er et individuelt
 valg. Handlede overvægt alene om viljestyrke, ville den fordele sig
@@ -168,7 +183,11 @@ til dem, der har mindst.</p>
 
 
 def anslag(html_):
-    t = re.sub(r'<[^>]+>', '', html_)
+    # Figurer og billedtekster taeller ikke med i en normalside. De skal
+    # derfor klippes ud, FOER taggene fjernes - ellers taeller teksten
+    # inde i en SVG med.
+    t = re.sub(r'(?s)<div class="figur">.*?</div>', '', html_)
+    t = re.sub(r'<[^>]+>', '', t)
     t = t.replace('&nbsp;', ' ')
     return len(' '.join(t.split()))
 
@@ -190,6 +209,11 @@ font-size:9pt;line-height:1.38;break-before:page;page-break-before:always}
 .kilder li{margin:0 0 1.4mm}
 .kilder .url{color:#444;font-style:italic}
 .fod{margin-top:4mm;color:#444;font-size:8.5pt;font-style:italic}
+.figur{margin:3mm 0 4mm;text-align:center;break-inside:avoid;
+page-break-inside:avoid}
+.figur svg{max-width:112mm;height:auto}
+.figtekst{font-size:8.5pt;color:#444;font-style:italic;margin:1mm 0 0;
+text-align:center}
 @page{size:A4;margin:22mm 20mm}
 '''
 

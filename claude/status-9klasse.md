@@ -34,7 +34,9 @@ kommer aldrig på sitet.
 essayvejledning. **Ingen side linker dertil** — det var med vilje. Dertil
 spillet **Fyrtøjet** på `/fyrtoejet`, som har et kort på forsiden.
 
-**Samfundsfag** har årsplan og en tekstside med syv tekster. AI-ordbogen
+**Samfundsfag** har årsplan, en tekstside med syv tekster og
+**rapportopgaven** (`samfundsfagsrapport-opgave.html`) med
+**eksempelrapporten** (`rapport-vaegttabsmedicin.html`) ved siden af. AI-ordbogen
 og dataarket om digital socialisering ligger nu under teksterne og har
 ikke længere egne kort på fagsiden.
 
@@ -99,6 +101,37 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Udgivet 1. december 2026 · rapportopgaven og eksemplet er live
+
+Begge sider ligger nu under samfundsfag:
+
+- **`samfundsfagsrapport-opgave.html`** — opgaveformuleringen. Brugeren
+  skrev den igennem selv i et Claude-dokument; teksten på siden er hans
+  endelige udgave, gengivet som den stod. Scriptet laver kun layoutet.
+- **`rapport-vaegttabsmedicin.html`** — eksempelrapporten, samme tekst
+  som PDF'en. `claude/byg_samfundsfagsrapport_sider.py` henter brødtekst
+  og kildeliste fra `byg_rapport_vaegttabsmedicin.py`, så side og PDF
+  ikke kan komme til at sige hver sit.
+
+**Ungernes emner er flyets, urets og kompassets historie** — det samme
+som deres historiefremlæggelse. Opgaven har et skema med bud på, hvordan
+hvert af de tre historiske emner får en nutidig tråd, for det er den
+oversættelse, der er svær.
+
+**Tjek fangede, at begge sider manglede figurer.** Reglen er rigtig, så
+de har fået en hver: opgaven bruger `kassekolonner` til de tre vinkler
+(samme funktion som magtens tredeling), og rapporten har et søjlediagram
+over svær overvægt — 18,5 % blandt alle voksne mod 29 % blandt dem med
+grundskole som længste uddannelse. `anslag()` klipper nu figurer og
+billedtekster ud, før den tæller, så en figur ikke pudser normalsiderne
+op.
+
+**To uoverensstemmelser i brugerens tekst, som han skal tage stilling
+til:** fristen står som kl. 20.00 i kravtabellen, og tidsplanen sagde
+kl. 8 (jeg har fjernet klokkeslættet i tidsplanen, så der kun står ét
+sted). Og opgaven kræver 4.000 anslag, mens eksempelrapporten er på
+4.936 — eksemplet er altså 23 % længere end det, ungerne må aflevere.
 
 ## Lavet 1. december 2026 · samfundsfagsrapport om vægttabsmedicin
 
