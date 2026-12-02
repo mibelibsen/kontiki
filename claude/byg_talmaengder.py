@@ -423,13 +423,10 @@ opgave_html = ''.join(
     f'<section class="regel opgave"><h3><span class="num">{i}</span>'
     f'{html.escape(navn)}<span class="lvl">{tag}</span></h3>'
     f'<p>{tekst}</p><div class="figur">{fig}</div>'
-    f'<details class="svar"><summary>Vis udregningen</summary>{svar}</details>'
     f'</section>'
-    # Udregningen staar paa siden igen (2.12., brugerens beslutning). Den
-    # ligger stadig ogsaa paa laerersiden bag en kode — se
-    # claude/byg_udregninger.py — saa den kan laases til igen uden at bygge
-    # den op forfra.
-    for i, (navn, tag, tekst, fig, svar) in enumerate(OPGAVER, 1))
+    # Udregningen staar IKKE paa siden. Den ligger paa laererens egen side,
+    # krypteret bag en kode — se claude/byg_udregninger.py.
+    for i, (navn, tag, tekst, fig, _svar) in enumerate(OPGAVER, 1))
 
 faelder_html = ''.join(
     f'<section class="regel faelde"><h3>{navn}</h3><p>{tekst}</p>'
@@ -527,7 +524,7 @@ irrationale tal.</div>
 
 <h2 class="sec">Talmængderne i virkeligheden</h2>
 <p class="naar">Fire opgaver, hvor spørgsmålet om mængden afgør noget.
-Prøv selv først — udregningen ligger foldet sammen under hver opgave.
+Prøv selv først. Udregningerne har læreren.
 Lav udregninger i Word med Geogebra eller Excel og vis din metode.</p>
 {opgave_html}
 
@@ -544,8 +541,8 @@ Rodtegnet narrede ikke.</div>
 
 assert math.isqrt(36) == 6
 for _, _, _, _, _svar in OPGAVER:
-    assert KROP.count(_svar) == 1, 'en udregning mangler paa siden'
-assert KROP.count('Vis udregningen') == len(OPGAVER)
+    assert _svar not in KROP, 'en udregning er havnet paa siden'
+assert 'Vis udregningen' not in KROP
 assert 'på linjerne' not in KROP and 'i dit hæfte' not in KROP
 assert 'href="/' not in KROP and 'src="/' not in KROP
 
