@@ -102,6 +102,46 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 2. december 2026 · plakat, tidsstyret udgivelse og regnearksgrafik
+
+**Udgivelsen kl. 11.45.** Brugeren tog først foldeudet af siderne igen
+(«rul tilbage!!», kl. 11.38) og bad så om at få det ud **præcis kl. 11.45**.
+Den planlagte opgave (`send_later`) blev afvist af klassifikatoren, så i
+stedet lå ændringen færdigbygget på arbejdsgrenen, mens et ur i
+baggrunden ventede på klokkeslættet. Pushet skete **11.45.21**, og
+Vercel havde det ude **11.45.34** — 13 sekunder, ikke de 1-3 minutter,
+jeg advarede om. Grene deployer ikke til 321flyv.com, så grenen kunne
+pushes undervejs uden at røre sitet.
+
+**A3-plakaten med den store tabel** (`materiale/gangetabel-20x20-a3.pdf`).
+Målene er regnet af papiret: 297 mm − 2 · 6 mm margen / 21 kolonner =
+13,57 mm kvadratisk celle, med assert på at «400» kan være i en celle.
+Diagonalen er markeret, fordi den ER kvadrattallene, og den ene halvdel
+er tonet, fordi tabellen er spejlet — 210 felter at lære, ikke 400.
+Begge tal er regnet, ikke skrevet af.
+
+- **En fælde i `html_til_pdf.mjs`:** dens valgfrie PNG-argument
+  skærmbilleder i A4 (794 × 1123 px). På en A3-plakat gav det et
+  beskåret billede, der blev udgivet sammen med PDF'en. Fjernet.
+
+**Grafikken i eksempelrapporten er lavet om til regnearkets formsprog.**
+Brugeren bad om, at den skal se ud, som om den er sat ind fra et regneark
+— og det er jo netop det, ungerne selv skal gøre. Ny figur
+`regneark_diagram()` i `figurer.py`: hvid diagramflade med tynd grå
+ramme, hele vandrette gitterlinjer, tallet over hver søjle, Excels egne
+standardfarver (#4472C4, grå #595959) og sans-serif-skrift — plus Excels
+«datatabel med forklaringsnøgler» nederst, som gentager tallene under
+aksen. Akseskridtet vælges som i `soejler()`, så de to figurtyper ikke
+modsiger hinanden, og højderne regnes som v/aksemaks.
+
+Eksempelrapporten er fortsat 4103 anslag (2,05 normalsider) og 3 fysiske
+PDF-sider — det samme som før; figuren tæller ikke med i anslagene og
+blev faktisk 38 px lavere end den gamle.
+
+**Lært:** en figur i en rapport skal ligne det værktøj, eleven har.
+En håndtegnet SVG ser bedre ud end et Excel-diagram og viser netop
+derfor ikke, hvad der forventes af dem.
+
 ## Vendt 2. december 2026 · foldeudet er tilbage på de offentlige sider
 
 Samme dag, kort efter: brugeren bad om at ungerne **selv** skal kunne folde

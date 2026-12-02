@@ -3284,3 +3284,153 @@ def tallinje_punkter(lo, hi, step, punkter, titel='', W=540, pil=False):
                  f'{maerkat}</text>')
     s.append('</svg>')
     return ''.join(s)
+
+
+# ============================================================================
+#  Regnearkets formsprog
+# ============================================================================
+# Ungerne skal lave deres egne diagrammer i Excel og saette dem ind i Word.
+# Eksempelrapporten skal derfor ligne det, de selv kan lave — ikke en figur,
+# der er tegnet i haanden. Farverne og graatonerne her er Excels egne
+# standardvaerdier, saa diagrammet ligner et, der er klippet ud af et ark.
+XL_BLA, XL_ORA, XL_GRAA, XL_GUL = '#4472C4', '#ED7D31', '#A5A5A5', '#FFC000'
+XL_TEKST, XL_TITEL, XL_LINJE = '#404040', '#595959', '#d9d9d9'
+XL_FONT = ('font-family="Calibri, Aptos, Segoe UI, Candara, Arial, '
+           'sans-serif" font-size="11"')
+
+
+def regneark_diagram(vals, kats, titel='', ynavn='', serie='', enhed='',
+                     W=560, farver=None, datatabel=True):
+    """Soejlediagram i regnearkets udseende, med Excels datatabel under aksen.
+
+    Det er det samme diagram, et regneark laver: hvid diagramflade med tynd
+    graa ramme, vandrette gitterlinjer, tallet over hver soejle, og nederst
+    den datatabel, Excel kalder «datatabel med forklaringsnoegler».
+
+    Akseskridtet vaelges, saa der er 4-8 gitterlinjer, og hver soejlehoejde
+    regnes som v/aksemaks. Et diagram, der er tegnet paa oejemaal, viser
+    ikke det, det paastaar.
+
+    vals, kats  tallene og deres navne
+    serie       seriens navn, som det staar i arket (fx 'Svær overvægt')
+    enhed       saettes efter tallet i datatabellen, fx ' %'
+    """
+    assert len(vals) == len(kats) and vals, 'lige mange tal og navne'
+    assert min(vals) >= 0, 'soejler fra nul kan ikke vise negative tal'
+    n = len(vals)
+    farver = farver or [XL_BLA] * n
+    if isinstance(farver, str):
+        farver = [farver] * n
+    assert len(farver) == n
+
+    # --- aksen: samme trinvalg som soejler(), saa de to ser ens ud ---------
+    maks = max(vals)
+    trin = 1
+    for t in (1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000, 5000):
+        if 4 <= math.ceil(maks / t) <= 8:
+            trin = t
+            break
+    top = math.ceil(maks / trin) * trin
+    assert top >= maks
+
+    # --- maalene -----------------------------------------------------------
+    FS, CELLEH = 11.0, 19.0
+    ymaerkat = max(len(f'{t:g}') for t in (0, top)) * FS * 0.55
+    navneb = (max(len(serie) * FS * 0.52 + 20, 58) if datatabel and serie
+              else 0)
+    X0 = max(ymaerkat + 12 + (16 if ynavn else 0), navneb)
+    X1 = W - 14.0
+    YT = 40.0 if titel else 14.0
+    kath = 0 if datatabel else 18          # kategorinavnene staar i tabellen
+    YB = YT + 176.0
+    H = YB + kath + (2 * CELLEH + 8 if datatabel else 20)
+    ph, pb = YB - YT, X1 - X0
+    assert pb > 60, f'der er kun {pb:.0f} px tilbage til soejlerne'
+
+    # Excels standardafstand mellem soejler er stor; 0,55 af baasen rammer
+    # det uden at goere dem for tynde til et tal ovenpaa.
+    bb = pb / n * 0.55
+    mid = [X0 + pb / n * (i + .5) for i in range(n)]
+
+    def yy(v):
+        return YB - v / top * ph
+
+    def tal(v):
+        return _dk(v) + enhed
+
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Søjlediagram som i et regneark: '
+         f'{"; ".join(f"{k} {tal(v)}" for k, v in zip(kats, vals))}." '
+         f'{XL_FONT}>']
+    # diagramfladen
+    s.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1:.0f}" '
+             f'fill="#fff" stroke="{XL_LINJE}" stroke-width="1"/>')
+    if titel:
+        assert len(titel) * 14.5 * 0.5 <= W - 20, (
+            f'titlen «{titel}» er bredere end diagramfladen')
+        s.append(f'<text x="{W / 2:.1f}" y="24" text-anchor="middle" '
+                 f'fill="{XL_TITEL}" font-size="14.5">{titel}</text>')
+    # vandrette gitterlinjer, som regnearket tegner dem: hele, ikke stiplede
+    t = 0
+    while t <= top:
+        y = yy(t)
+        s.append(f'<line x1="{X0:.1f}" y1="{y:.1f}" x2="{X1:.1f}" '
+                 f'y2="{y:.1f}" stroke="{XL_LINJE}" stroke-width="1"/>')
+        s.append(f'<text x="{X0 - 5:.1f}" y="{y + 4:.1f}" text-anchor="end" '
+                 f'fill="{XL_TITEL}">{t:g}</text>')
+        t += trin
+    for i, v in enumerate(vals):
+        y = yy(v)
+        s.append(f'<rect x="{mid[i] - bb / 2:.1f}" y="{y:.1f}" '
+                 f'width="{bb:.1f}" height="{YB - y:.1f}" fill="{farver[i]}"/>')
+        s.append(f'<text x="{mid[i]:.1f}" y="{y - 6:.1f}" '
+                 f'text-anchor="middle" fill="{XL_TEKST}">{tal(v)}</text>')
+        if not datatabel:
+            s.append(f'<text x="{mid[i]:.1f}" y="{YB + 15:.1f}" '
+                     f'text-anchor="middle" fill="{XL_TITEL}">{kats[i]}</text>')
+    s.append(f'<line x1="{X0:.1f}" y1="{YB:.1f}" x2="{X1:.1f}" '
+             f'y2="{YB:.1f}" stroke="{XL_LINJE}" stroke-width="1"/>')
+    if ynavn:
+        yc = (YT + YB) / 2
+        s.append(f'<text x="13" y="{yc:.1f}" text-anchor="middle" '
+                 f'fill="{XL_TITEL}" transform="rotate(-90 13 {yc:.1f})">'
+                 f'{ynavn}</text>')
+
+    if datatabel:
+        # Excels «datatabel med forklaringsnøgler»: en raekke med
+        # kategorinavnene og en med tallene, med seriens farve som noegle.
+        ty = YB + 4
+        kolb = pb / n
+        for r in range(2):
+            yr = ty + r * CELLEH
+            s.append(f'<line x1="0.5" y1="{yr:.1f}" x2="{W - 0.5:.1f}" '
+                     f'y2="{yr:.1f}" stroke="{XL_LINJE}" stroke-width="1"/>')
+        s.append(f'<line x1="0.5" y1="{ty + 2 * CELLEH:.1f}" '
+                 f'x2="{W - 0.5:.1f}" y2="{ty + 2 * CELLEH:.1f}" '
+                 f'stroke="{XL_LINJE}" stroke-width="1"/>')
+        s.append(f'<line x1="{X0:.1f}" y1="{ty:.1f}" x2="{X0:.1f}" '
+                 f'y2="{ty + 2 * CELLEH:.1f}" stroke="{XL_LINJE}" '
+                 f'stroke-width="1"/>')
+        for i in range(n):
+            x = X0 + kolb * (i + 1)
+            if i < n - 1:
+                s.append(f'<line x1="{x:.1f}" y1="{ty:.1f}" x2="{x:.1f}" '
+                         f'y2="{ty + 2 * CELLEH:.1f}" stroke="{XL_LINJE}" '
+                         f'stroke-width="1"/>')
+            s.append(f'<text x="{X0 + kolb * (i + .5):.1f}" '
+                     f'y="{ty + 13:.1f}" text-anchor="middle" '
+                     f'fill="{XL_TITEL}">{kats[i]}</text>')
+            s.append(f'<text x="{X0 + kolb * (i + .5):.1f}" '
+                     f'y="{ty + CELLEH + 13:.1f}" text-anchor="middle" '
+                     f'fill="{XL_TEKST}">{tal(vals[i])}</text>')
+        if serie:
+            s.append(f'<rect x="7" y="{ty + CELLEH + 4:.1f}" width="9" '
+                     f'height="9" fill="{farver[0]}"/>')
+            s.append(f'<text x="21" y="{ty + CELLEH + 13:.1f}" '
+                     f'fill="{XL_TITEL}">{serie}</text>')
+            assert 21 + len(serie) * FS * 0.52 <= X0 + 2, (
+                f'serienavnet «{serie}» er for bredt til datatabellens '
+                f'foerste kolonne')
+    s.append('</svg>')
+    return ''.join(s)

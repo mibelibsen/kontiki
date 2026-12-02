@@ -91,11 +91,12 @@ en videregående uddannelse.<sup>3</sup> Sundhedsstyrelsen taler om «en
 høj grad af social ulighed» og bemærker, at uligheden blandt mænd er
 <i>steget</i> fra 2013 til 2021.<sup>4</sup></p>
 
-<div class="figur">{FG.soejler(
+<div class="figur">{FG.regneark_diagram(
     [ANDEL * 100, GRUNDSKOLE],
     ['Alle voksne', 'Kun grundskole'],
-    titel='Svær overvægt: gennemsnittet skjuler skævheden',
-    ynavn='pct. med BMI ≥ 30')}
+    titel='Svær overvægt fordelt på uddannelse',
+    ynavn='pct. med BMI ≥ 30',
+    serie='Svær overvægt', enhed=' %')}
 <p class="figtekst">Gennemsnittet er {str(ANDEL * 100).replace('.', ',')} %,
 men blandt dem med grundskole som længste uddannelse er det {GRUNDSKOLE:.0f} %.
 Kilder: 2 og 3.</p></div>
