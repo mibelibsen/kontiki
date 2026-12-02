@@ -102,6 +102,23 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Vendt 2. december 2026 · foldeudet er tilbage på de offentlige sider
+
+Samme dag, kort efter: brugeren bad om at ungerne **selv** skal kunne folde
+udregningerne ud. «Vis udregningen» er derfor tilbage på `roedder.html`
+(5 opgaver) og `talmaengder.html` (4 opgaver).
+
+**Vagten er vendt om, ikke fjernet.** Byggescripterne asserter nu, at hver
+udregning står på siden netop én gang, og at der er lige så mange foldeud
+som opgaver. Før krævede de det modsatte. Den slags skifter frem og
+tilbage, og en assert, der siger præcis hvad der gælder lige nu, er det,
+der fanger en halv ændring.
+
+**Lærersiden bliver liggende.** `t/udregninger-eb66151c2e70.html` virker
+stadig og er nu mest en printvenlig samling. Skal udregningerne lukkes
+igen, er det én linje i hvert byggescript — selve krypteringen og koden
+behøver ikke bygges op forfra.
+
 ## Lavet 2. december 2026 · udregningerne ud af siderne, ind bag en kode
 
 Brugeren bad om at få «Vis udregningen» væk fra `roedder.html` og
