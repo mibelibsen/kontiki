@@ -167,9 +167,11 @@ if __name__ == '__main__':
     h = sti.replace('.pdf', '.html')
     os.makedirs(os.path.dirname(sti), exist_ok=True)
     open(h, 'w', encoding='utf-8').write(DOK)
+    # Intet PNG-argument: html_til_pdf.mjs skaermbilleder i A4-format, og
+    # paa en A3-plakat bliver det et beskaaret billede, der hverken er
+    # plakaten eller noget, nogen kan bruge.
     subprocess.run(['node', os.path.join(ROD, 'claude', 'html_til_pdf.mjs'),
-                    h, sti, sti.replace('.pdf', '.png')],
-                   check=True, stdout=subprocess.DEVNULL)
+                    h, sti], check=True, stdout=subprocess.DEVNULL)
     os.remove(h)
     print(f'skrevet:  {UD}')
     print(f'          A3 {PAPIR_B:.0f}x{PAPIR_H:.0f} mm · celle '
