@@ -134,7 +134,10 @@ præcist.</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser
-POTENS = [(9, 2, 3), (8, 3, 2), (16, 4, 2), (81, 2, 9), (125, 3, 5)]
+# To raekker er nok til at vise moenstret: en kvadratrod og en
+# kubikrod. De tre sidste (⁴√16, √81, ³√125) er taget ud 1.12. —
+# de gentog pointen uden at tilfoeje noget.
+POTENS = [(9, 2, 3), (8, 3, 2)]
 for _tal, _n, _svar in POTENS:
     assert _svar ** _n == _tal, (_tal, _n, _svar)
 
@@ -605,6 +608,7 @@ i stedet for huskes. Bagefter er der <b>fem opgaver fra virkeligheden</b>
 og et <b>øveafsnit</b>, hvor du kan blive ved, til det sidder fast.</p>
 <button class="printbtn" onclick="window.print()">Print siden</button>
 <a class="btnlink ghost" href="#oev">Hop til øveafsnittet</a>
+<a class="btnlink ghost" href="talmaengder.html">Talmængderne</a>
 <a class="btnlink ghost" href="broekregning.html">Brøkregning</a>
 <a class="btnlink ghost" href="matematik.html">Tilbage til matematik</a></section>
 

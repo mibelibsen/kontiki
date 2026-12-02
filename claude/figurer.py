@@ -3142,7 +3142,8 @@ def maalt_rektangel(b, h, tekst_b, tekst_h, titel='', diagonal=None,
         dx, dy = bb, -hh
         laengde = math.hypot(dx, dy)
         nx, ny = -dy / laengde, dx / laengde      # normalvektor
-        mx, my = x0 + bb / 2 + nx * 17, y0 + hh / 2 + ny * 17
+        luft = 17 + min(10.0, len(diagonal) * 0.6)
+        mx, my = x0 + bb / 2 + nx * luft, y0 + hh / 2 + ny * luft
         s.append(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="middle" '
                  f'fill="{ROD}" font-weight="700" font-size="11.5" '
                  f'stroke="#fff" stroke-width="3.5" paint-order="stroke">'
@@ -3211,7 +3212,8 @@ def retvinklet(a, b, navn_a, navn_b, navn_c, titel='', W=520):
     dx, dy = -aa, -bb
     laengde = math.hypot(dx, dy)
     nx, ny = -dy / laengde, dx / laengde      # ud fra trekanten, ikke ind i
-    hx, hy = x0 + aa / 2 + nx * 17, TOP + bb / 2 + ny * 17
+    luft = 17 + min(10.0, len(navn_c) * 0.6)
+    hx, hy = x0 + aa / 2 + nx * luft, TOP + bb / 2 + ny * luft
     s.append(f'<text x="{hx:.1f}" y="{hy:.1f}" text-anchor="middle" '
              f'fill="{ROD}" font-weight="700" font-size="12" '
              f'stroke="#fff" stroke-width="3.5" paint-order="stroke">'
@@ -3223,5 +3225,62 @@ def retvinklet(a, b, navn_a, navn_b, navn_c, titel='', W=520):
              f'text-anchor="end" fill="{INK}" font-size="12">{navn_b}</text>')
     assert x0 - 9 - len(navn_b) * 12 * 0.6 > -1, (
         f'"{navn_b}" er for langt til pladsen til venstre')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def tallinje_punkter(lo, hi, step, punkter, titel='', W=540, pil=False):
+    """Tallinje med markerede punkter.
+
+    Bruges til talmaengderne: hvilke tal ligger paa linjen, og hvor.
+    punkter  [(vaerdi, maerkat, farve)] — maerkaten staar OVER punktet.
+    pil      True -> pilespids i begge ender, saa det ses at linjen
+             fortsaetter (de hele tal hoerer ikke op ved −4).
+
+    Alle x-vaerdier regnes af vaerdien, ikke af taelleren: et punkt ved 0,75
+    skal ligge tre fjerdedele af vejen mellem 0 og 1, ikke paa naermeste tik.
+    """
+    lo, hi, step = F(lo), F(hi), F(step)
+    assert hi > lo and step > 0, (lo, hi, step)
+    X0, X1 = 40.0, W - 40.0
+    TOP = 22 if titel else 6
+    YB = TOP + 46
+    H = YB + 30
+
+    def X(v):
+        return float(X0 + (F(v) - lo) / (hi - lo) * (X1 - X0))
+
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Tallinje fra {_dk(lo)} til {_dk(hi)} med '
+         f'{len(punkter)} markerede tal." {FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="14" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    s.append(f'<line x1="{X0:.1f}" y1="{YB:.1f}" x2="{X1:.1f}" '
+             f'y2="{YB:.1f}" stroke="{INK}" stroke-width="1.4"/>')
+    if pil:
+        for ex, retning in ((X0, -1), (X1, 1)):
+            s.append(f'<polygon points="{ex + retning * 9:.1f},{YB:.1f} '
+                     f'{ex:.1f},{YB - 4.5:.1f} {ex:.1f},{YB + 4.5:.1f}" '
+                     f'fill="{INK}"/>')
+    v = lo
+    while v <= hi:
+        x = X(v)
+        s.append(f'<line x1="{x:.1f}" y1="{YB - 4:.1f}" x2="{x:.1f}" '
+                 f'y2="{YB + 4:.1f}" stroke="{MUT}" stroke-width="1.1"/>')
+        s.append(f'<text x="{x:.1f}" y="{YB + 18:.1f}" text-anchor="middle" '
+                 f'fill="{MUT}" font-size="10.5">{_dk(v)}</text>')
+        v += step
+    for vaerdi, maerkat, farve in punkter:
+        assert lo <= F(vaerdi) <= hi, f'{maerkat} ligger uden for tallinjen'
+        x = X(vaerdi)
+        s.append(f'<circle cx="{x:.1f}" cy="{YB:.1f}" r="4.6" '
+                 f'fill="{farve}" stroke="#fff" stroke-width="1.4"/>')
+        s.append(f'<text x="{x:.1f}" y="{YB - 12:.1f}" text-anchor="middle" '
+                 f'fill="{farve}" font-weight="700" font-size="11.5" '
+                 f'stroke="#fff" stroke-width="3" paint-order="stroke">'
+                 f'{maerkat}</text>')
     s.append('</svg>')
     return ''.join(s)

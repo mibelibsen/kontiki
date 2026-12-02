@@ -102,6 +102,49 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 1. december 2026 · `talmaengder.html` — fredagens lektion
+
+Brugeren svarede på spørgsmålet om årsplanens tredje læringsmål for uge 49:
+**«Det her laver vi på fredag.»** Målet bliver altså i planen, og stoffet
+har fået sin egen side i stedet for at ligge nederst på rodsiden.
+
+- **`talmaengder.html`** — ℕ ℤ ℚ ℝ hver for sig med en tallinje eller en
+  brøkbjælke til hver, kassefiguren der viser at de ligger inden i
+  hinanden, «Sådan ser du det på decimalerne» (slutter · gentager sig ·
+  gør ingen af delene), og hvor de irrationale tal kommer fra: kvadratet
+  med siden 1, hvis diagonal er √2.
+
+- **ℕ regnes fra 1 på denne side, og det står der.** Nogle bøger tager 0
+  med. Uden den oplysning er opgaven «ligger 0 i ℕ» uafgørlig, og
+  øveafsnittet ville straffe et svar, der er rigtigt i en anden bog.
+
+- **Fire opgaver fra virkeligheden**, én pr. mængde: termometeret på
+  −23 °C (ℤ), tre pizzaer delt på syv unger (ℚ — 0,428571428571… gentager
+  sig i stumper på seks, hvilket er tjekket i koden), fodboldbanens
+  diagonal √15649 (ℝ — 125² = 15625 og 126² = 15876, så det er ikke et
+  kvadrattal) og gulvet på 9 m² (ℕ — rodtegnet narrer ikke).
+
+- **To trænere.** «Hvor hører tallet hjemme?» med fire knapper, hvor der
+  skal vælges **alle** mængder — den fejl, der skal fanges, er at skrive
+  ℕ ℚ ℝ og glemme ℤ. Og «rationalt eller irrationalt?». Facitlisten til
+  træner 2 **udledes af træner 1's liste**, så de to aldrig kan komme til
+  at sige hver sit om det samme tal. En hjælpefunktion `opad()` udvider
+  hver post til hele kæden, så en håndskrevet liste ikke kan mangle et led.
+
+- **Ny figur:** `tallinje_punkter()` — tallinje med markerede punkter, hvor
+  x regnes af værdien og ikke af nærmeste tik, så √2 og π lander det
+  rigtige sted mellem de hele tal.
+
+**Samme dag, efter skærmbilleder fra brugeren:**
+
+- **Potenstabellen på rodsiden er skåret ned fra fem til to rækker.**
+  ⁴√16, √81 og ³√125 gentog pointen. √9 og ³√8 er nok: én kvadratrod og
+  én kubikrod viser mønstret.
+
+- **Mærkatens afstand til en skrå streg afhænger nu af mærkatens længde**
+  (`17 + min(10, len · 0,6)`). «6 m» så fri ud ved 17 px; «diagonal = ?»
+  spænder over meget mere af stregen og så klemt ud ved samme afstand.
+
 ## Omlagt 1. december 2026 · rødder-siden blev til `roedder.html`
 
 Brugeren bad om fire ting: figuren i regel 1 væk (den var allerede væk —
