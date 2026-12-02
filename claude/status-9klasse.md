@@ -1,6 +1,6 @@
 # Arbejdslog · 9. klasse-sitet
 
-Sidst opdateret: 2026-12-01
+Sidst opdateret: 2026-12-02
 
 Læs denne fil først i en ny session, og opdatér den til sidst.
 
@@ -101,6 +101,44 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Lavet 2. december 2026 · udregningerne ud af siderne, ind bag en kode
+
+Brugeren bad om at få «Vis udregningen» væk fra `roedder.html` og
+`talmaengder.html`, og om **et link, kun hen har**, hvor udregningerne kan
+foldes ud.
+
+**Et uopdageligt filnavn var ikke nok.** Repoet er offentligt, så både
+stien og indholdet kan læses på GitHub af enhver, der kigger. En hemmelig
+adresse ville have set sikker ud uden at være det. Derfor ligger
+udregningerne **krypteret** i siden:
+
+- `t/udregninger-eb66151c2e70.html`. Opgaverne og figurerne står åbent;
+  kun facit er låst.
+- **AES-GCM**, nøglen udledt af koden med **PBKDF2-HMAC-SHA256, 310 000
+  runder** (OWASPs anbefaling). Salt og IV er nye ved hver bygning, så
+  filen ændrer sig hver gang — det er kryptering, der opfører sig rigtigt,
+  ikke støj.
+- **Koden står intet sted i repoet** og er ikke i git-historikken.
+  Den gives i Code, præcis som lærerkoden til resultatsiden. Byggescriptet
+  læser den fra `UDREGNING_KODE` og afviser at køre uden.
+- Browseren låser op med Web Crypto. Koden sendes ingen steder hen.
+  Den kan huskes på enheden, og der er en «Glem koden»-knap.
+- Kræver **python3.13** — `cryptography` findes ikke i 3.11.
+
+**Vagter i byggescripterne:** de to udgivne sider asserter nu, at ingen af
+udregningerne og ordet «Vis udregningen» findes i siden. Lærersiden
+asserter, at hverken koden eller nogen udregning står i klartekst, og at
+en forkert kode faktisk ikke kan låse op.
+
+**Afprøvet i browseren over http:** forkert kode giver «Forkert kode» og
+viser intet · rigtig kode viser alle 9 udregninger · koden huskes efter
+reload · «Glem koden» låser igen · en frisk browser ser kun kodefeltet, og
+klarteksten findes ikke i kilden.
+
+**Lært:** «et link, kun jeg har» er ikke en sikkerhedsmodel, når repoet er
+offentligt. Det, der holder, er en nøgle brugeren har — ikke en adresse,
+ingen har gættet endnu.
 
 ## Lavet 1. december 2026 · `talmaengder.html` — fredagens lektion
 

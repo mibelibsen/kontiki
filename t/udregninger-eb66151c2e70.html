@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Udregninger · uge 49</title><style>
+:root{--bg:#fff;--panel:#fff;--panel2:#f4f6fb;--ink:#1a2233;--muted:#586074;--line:#d3dae7;--accent:#1f6fd6;--accent-soft:#eaf2fd;--good:#1a8f5e;--warn:#b5710a;--shadow:0 1px 3px rgba(20,30,60,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a,nav.tabs span{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid transparent;text-decoration:none;color:var(--muted)}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+nav.tabs a.active{background:var(--accent);color:#fff}
+nav.tabs span.soon{color:#9aa6ba;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 90px}
+.hero{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0;color:var(--muted);max-width:70ch}
+.pill{display:inline-block;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:12px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card.soon{opacity:.6}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:12px}
+.tag.klar{background:#eaf7f0;color:var(--good);border:1px solid #bfe6d2}
+.tag.kommer{background:#f4f6fb;color:var(--muted);border:1px solid var(--line)}
+h2.sec{font-size:1.5rem;margin:28px 0 6px;display:flex;align-items:center;gap:12px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--accent);color:#fff;flex:0 0 auto}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:16px 0}
+.btnlink{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;margin:6px 0}
+.btnlink.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnlink.ghost:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:.85rem;text-align:center}
+.plan{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+.plan th,.plan td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.plan th{background:var(--panel2);font-weight:700;position:sticky;top:60px}
+.plan tr.block td{background:var(--accent);color:#fff;font-weight:800;font-size:1rem}
+.plan tr.break td{background:#fff7e9;color:var(--warn);font-weight:600;font-style:italic}
+.plan td.uge{white-space:nowrap;font-weight:700;color:var(--accent);width:52px}
+.plan td.per{white-space:nowrap;color:var(--muted);width:110px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:2px 0}
+.mat{color:var(--muted);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.mini th,.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left}.mini th{background:var(--panel2)}
+@media print{header.top,nav.tabs,.btnlink{display:none!important}.hero,.card,.note{box-shadow:none}.plan th{position:static}.plan tr.block td{background:#fff!important;color:#000;border:1px solid #000}body{color:#000}}
+
+/* Telefon: en bred tabel ruller selv i stedet for at skubbe hele
+   siden sidelaens, og en figur i en graphwrap kan krympe. */
+@media(max-width:600px){table{display:block;overflow-x:auto}
+.graphwrap svg{flex:1 1 auto;max-width:100%;height:auto}}
+
+/* Knapper. Tre ting, maalt paa 360-1280 px:
+   1. En raekke knapper stod 6-7 px forskudt. De er inline-flex med hver sin
+      polstring og staar derfor paa hver sin tekstlinje. vertical-align
+      stiller dem paa samme linje, og samme margen giver samme mellemrum.
+   2. En finger skal kunne ramme. 44 px er det maal, baade Apple og Google
+      bruger; flere knapper var 37.
+   3. Menuen i toppen braekkede over to linjer paa en telefon, og den faste
+      header aad 150 px af skaermen hele tiden. Den ruller nu vandret paa
+      én linje i stedet. */
+@media(min-width:601px){
+/* Samme kasse til alle tre, saa de staar paa linje: .btn var 46 px, den med
+   ramme 48, og printbtn 44 - derfor stod de forskudt. */
+.hero .btn,.hero .btnlink,.hero .printbtn{vertical-align:top;height:48px;
+padding:0 20px;box-sizing:border-box;display:inline-flex;align-items:center;
+justify-content:center;margin:12px 8px 0 0}}
+.btn,.btnlink,.printbtn,.vaelg a{min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:600px){
+.top-inner{gap:10px;padding:10px 16px}
+header.top .jump{width:100%;margin-left:0;gap:4px}
+header.top .jump a{padding:5px 9px;font-size:.8rem;min-height:40px}}
+
+.frac{display:inline-block;vertical-align:middle;text-align:center;
+line-height:1.16;font-size:.92em;margin:0 .18em}
+.frac>span{display:block;padding:0 .32em;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:.05em}
+.frac>span:last-child{padding-top:.05em}
+.figur{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+padding:14px;margin:12px 0;text-align:center}
+.figur svg{max-width:100%;height:auto;display:block;margin:6px auto}
+.regel{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;
+margin:14px 0;box-shadow:var(--shadow)}
+.regel.faelde{border-left-color:var(--warn)}
+.regel h3{margin:0 0 8px;font-size:1.15rem;display:flex;align-items:center;gap:11px}
+.regel .num{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+font-weight:800;font-size:.9rem;background:var(--accent);color:#fff;flex:0 0 auto}
+.regel p{margin:0;color:var(--muted);font-size:.97rem;max-width:74ch}
+.stykke{background:var(--accent-soft);border:1px solid var(--line);
+border-radius:10px;padding:14px 18px;margin:12px 0;font-size:1.22rem;
+text-align:center;color:#111;overflow-x:auto}
+table.om{width:100%;border-collapse:collapse;margin:12px 0;font-size:1rem;max-width:460px}
+table.om th,table.om td{border:1px solid var(--line);padding:9px 14px;text-align:left}
+table.om th{background:var(--panel2)}
+table.om td.ud{font-weight:700}
+table.om.fn{max-width:none;font-size:.95rem}
+table.om.fn td:last-child{color:var(--muted);font-size:.9rem}
+table.om.fn td{vertical-align:top}
+table.om.fn td:first-child{white-space:nowrap;min-width:7.5em}
+p.naar{color:var(--muted);max-width:74ch;margin:10px 0}
+.regel p.naar{margin:14px 0 6px}
+.note{background:var(--panel2);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;
+margin:14px 0;color:var(--muted);max-width:76ch}
+.note b{color:var(--ink)}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;color:var(--ink);
+font-family:inherit;margin:6px 8px 0 0}
+.printbtn:hover{border-color:var(--accent);color:var(--accent)}
+@media print{header.top,.printbtn,.btnlink{display:none!important}
+.regel,.figur{box-shadow:none;break-inside:avoid}body{font-size:11pt}
+main{padding:0}@page{size:A4;margin:14mm}}
+sup{font-size:.72em}
+.regel h3 .lvl{margin-left:auto;font-weight:600;font-size:.72rem;
+letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+padding:3px 9px;white-space:nowrap}
+.regel h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opgave .figur{margin-bottom:12px}
+details.svar{border:1px solid var(--line);border-radius:10px;
+background:var(--panel2);padding:0 13px;margin-top:4px}
+details.svar>summary{cursor:pointer;padding:11px 0;font-weight:700;
+font-size:.95rem;color:var(--accent)}
+details.svar[open]>summary{border-bottom:1px solid var(--line)}
+details.svar .udregning{padding:11px 0 14px;line-height:1.85;
+font-variant-numeric:tabular-nums}
+.ove{border:1px solid var(--line);border-radius:14px;background:var(--panel);
+padding:16px 17px 17px;margin:14px 0}
+.ovehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ovehead h3{margin:0;font-size:1.05rem}
+.ovetag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+font-weight:700;color:#fff;background:var(--accent);border-radius:999px;
+padding:4px 10px}
+.ovescore{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;
+font-size:.9rem;color:var(--muted);background:var(--panel2);
+border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.ovescore.alle{color:var(--good);border-color:var(--good)}
+.ovesub{color:var(--muted);font-size:.95rem;margin:7px 0 13px}
+.oveopg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+font-size:1.45rem;font-weight:700;min-height:52px}
+.ovespm{font-variant-numeric:tabular-nums}
+.ovespm.pstand{font-size:1.15rem;line-height:1.5}
+.ovefelt{width:112px;font:700 1.3rem/1 Consolas,monospace;padding:9px 11px;
+border:2px solid var(--line);border-radius:10px;background:var(--panel2);
+color:var(--ink);text-align:center}
+.ovefelt.lille{width:74px}
+.ovefelt:focus{outline:none;border-color:var(--accent)}
+.ovevalg{display:flex;gap:8px;margin-left:4px}
+.ovebtn{font:600 .95rem/1 inherit;padding:11px 17px;border-radius:10px;
+border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+cursor:pointer}
+.ovebtn:hover{border-color:var(--accent);color:var(--accent)}
+.ovebtn.primaer{background:var(--accent);border-color:var(--accent);color:#fff}
+.ovebtn.primaer:disabled{opacity:.4;cursor:default}
+.ovebtn.primaer:hover{color:#fff}
+.oveknap{display:flex;gap:9px;margin-top:13px}
+.ovefb{min-height:0;font-size:.95rem;line-height:1.65}
+.ovefb.ja,.ovefb.nej{margin-top:12px;padding:11px 13px;border-radius:10px;
+border:1px solid}
+.ovefb.ja{background:#eaf7f0;border-color:var(--good);color:#13603f}
+.ovefb.nej{background:#fdeef0;border-color:#c23b4b;color:#8e2635}
+@media print{.ove,.oveknap{display:none}
+ details.svar{display:none}}
+@media(max-width:540px){.oveopg{font-size:1.25rem}
+ .ovefelt{width:92px}.ovefelt.lille{width:66px}}
+
+.port{border:1px solid var(--line);border-radius:14px;background:var(--panel);
+padding:17px;margin:14px 0;max-width:430px}
+.port label{display:block;font-weight:700;margin-bottom:8px}
+.port input{width:100%;font:1rem/1 Consolas,monospace;padding:11px 12px;
+border:2px solid var(--line);border-radius:10px;background:var(--panel2);
+color:var(--ink);box-sizing:border-box}
+.port input:focus{outline:none;border-color:var(--accent)}
+.port .ovebtn{margin-top:11px}
+#fejl{color:#c23b4b;font-size:.92rem;min-height:1.2em;margin-top:9px}
+.tilbage{margin:10px 0 0}
+.tilbage a{font-size:.9rem}
+.hemmelig{border:1px solid #b5710a;background:#fdf6e9;border-radius:12px;
+padding:13px 15px;margin:14px 0;font-size:.95rem;line-height:1.6}
+@media print{.port,#glem,.hemmelig,.printbtn{display:none}}
+</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="../index.html">321flyv · <span>9. klasse</span></a></div></header><main><section class="hero"><span class="pill">Kun til læreren</span>
+<h1>Udregninger · uge 49</h1>
+<p>Opgaverne står åbent herunder, præcis som ungerne ser dem.
+Udregningerne er <b>krypteret</b> og foldes ud med koden. Koden står
+intet sted i repoet, og den sendes ingen steder hen — den bruges kun her
+i browseren til at låse teksten op.</p>
+<button class="printbtn" onclick="window.print()">Print siden</button>
+<a class="btnlink ghost" href="../roedder.html">Kvadratrødder</a>
+<a class="btnlink ghost" href="../talmaengder.html">Talmængderne</a></section>
+
+<div class="hemmelig"><b>Del ikke denne adresse.</b> Den er ikke linket fra
+nogen side, men filnavnet kan læses i det offentlige repo. Det er koden —
+ikke adressen — der holder udregningerne lukket.</div>
+
+<div class="port" id="port">
+<label for="kode">Kode</label>
+<input id="kode" type="password" autocomplete="off" spellcheck="false"
+ inputmode="text" placeholder="udregning-…">
+<div id="fejl"></div>
+<button type="button" class="ovebtn primaer" id="laas">Lås op</button>
+</div>
+
+<div id="ud" hidden></div>
+<button type="button" class="ovebtn" id="glem" hidden>Glem koden på denne
+enhed</button>
+
+<h2 class="sec">Opgaverne</h2>
+<h2 class="sec">Kvadratrødder</h2><p class="naar">Opgaverne som ungerne ser dem på <a href="../roedder.html">roedder.html</a>.</p><section class="regel opgave" id="o1"><h3><span class="num">1</span>Terrassen<span class="lvl">Uden lommeregner</span></h3><p>En kvadratisk terrasse skal have plads til præcis <b>20 m²</b>. Hvor lang bliver hver side? Giv både det eksakte svar og et tal med to decimaler.</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 20." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Terrassen set oppefra</text><rect x="224.0" y="24.0" width="112.0" height="112.0" rx="2" fill="#1f6fd6" fill-opacity="0.16" stroke="#1f6fd6" stroke-width="1.6"/><text x="280.0" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">20</text><line x1="224.0" y1="143.0" x2="336.0" y2="143.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="224.0" y1="139.0" x2="224.0" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><line x1="336.0" y1="139.0" x2="336.0" y2="147.0" stroke="#1f6fd6" stroke-width="1.4"/><text x="280.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">siden = ?</text></svg></div></section><section class="regel opgave" id="o2"><h3><span class="num">2</span>Podiet og fliserne<span class="lvl">Svaret er nej</span></h3><p>Et kvadratisk podie skal have arealet <b>18 m²</b> og lægges med fliser på 50 × 50 cm. Går siden op i hele fliser? Hvis ikke — hvilke to arealer tæt på kunne du vælge i stedet?</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 18." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Podiet set oppefra</text><rect x="224.0" y="24.0" width="112.0" height="112.0" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="280.0" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">18</text><line x1="224.0" y1="143.0" x2="336.0" y2="143.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="224.0" y1="139.0" x2="224.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="336.0" y1="139.0" x2="336.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="280.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">siden = ?</text></svg></div></section><section class="regel opgave" id="o3"><h3><span class="num">3</span>A4-arket<span class="lvl">Her kommer √2 fra</span></h3><p>Et A4-ark er <b>210 mm × 297 mm</b>. Regn 297 / 210 og sammenlign med √2. Hvorfor passer de næsten præcis? Og hvad måler et A3-ark, som er to A4 ved siden af hinanden?</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rektangel, 210 mm bredt og 297 mm hoejt." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">A4 — stående</text><rect x="207.0" y="24.0" width="106.1" height="150.0" rx="2" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><line x1="207.0" y1="188.0" x2="313.0" y2="188.0" stroke="#586074" stroke-width="1.2"/><line x1="207.0" y1="184.0" x2="207.0" y2="192.0" stroke="#586074" stroke-width="1.2"/><line x1="313.0" y1="184.0" x2="313.0" y2="192.0" stroke="#586074" stroke-width="1.2"/><text x="260.0" y="205.0" text-anchor="middle" fill="#1a2233" font-size="12">210 mm</text><line x1="193.0" y1="24.0" x2="193.0" y2="174.0" stroke="#586074" stroke-width="1.2"/><line x1="189.0" y1="24.0" x2="197.0" y2="24.0" stroke="#586074" stroke-width="1.2"/><line x1="189.0" y1="174.0" x2="197.0" y2="174.0" stroke="#586074" stroke-width="1.2"/><text x="186.0" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">297 mm</text></svg></div></section><section class="regel opgave" id="o4"><h3><span class="num">4</span>Fjernsynet<span class="lvl">Tommer er diagonalen</span></h3><p>Et fjernsyn sælges som <b>55"</b>. Tommerne er <i>diagonalen</i>, og skærmen er 16:9. Hvor bred og hvor høj er skærmen i cm? (1 tomme = 2,54 cm.)</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rektangel, bredde = ? bredt og højde = ? hoejt. Diagonalen er 55" = 139,7 cm." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Skærmen, 16:9</text><rect x="126.7" y="24.0" width="266.7" height="150.0" rx="2" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><line x1="126.7" y1="174.0" x2="393.3" y2="24.0" stroke="#c23b4b" stroke-width="1.6"/><text x="272.5" y="121.1" text-anchor="middle" fill="#c23b4b" font-weight="700" font-size="11.5" stroke="#fff" stroke-width="3.5" paint-order="stroke">55" = 139,7 cm</text><line x1="126.7" y1="188.0" x2="393.3" y2="188.0" stroke="#586074" stroke-width="1.2"/><line x1="126.7" y1="184.0" x2="126.7" y2="192.0" stroke="#586074" stroke-width="1.2"/><line x1="393.3" y1="184.0" x2="393.3" y2="192.0" stroke="#586074" stroke-width="1.2"/><text x="260.0" y="205.0" text-anchor="middle" fill="#1a2233" font-size="12">bredde = ?</text><line x1="112.7" y1="24.0" x2="112.7" y2="174.0" stroke="#586074" stroke-width="1.2"/><line x1="108.7" y1="24.0" x2="116.7" y2="24.0" stroke="#586074" stroke-width="1.2"/><line x1="108.7" y1="174.0" x2="116.7" y2="174.0" stroke="#586074" stroke-width="1.2"/><text x="105.7" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">højde = ?</text></svg></div></section><section class="regel opgave" id="o5"><h3><span class="num">5</span>Stigen<span class="lvl">Pythagoras baglæns</span></h3><p>En stige på <b>6 m</b> står med foden <b>2 m</b> fra muren. Hvor højt oppe rammer den? Svar eksakt og afrundet.</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retvinklet trekant med kateterne 2 m og højde = ? og hypotenusen 6 m." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Stigen mod muren</text><polygon points="233.5,174.0 286.5,174.0 233.5,24.0" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><polyline points="246.7,174.0 246.7,160.7 233.5,160.7" fill="none" stroke="#586074" stroke-width="1.2"/><text x="277.7" y="92.7" text-anchor="middle" fill="#c23b4b" font-weight="700" font-size="12" stroke="#fff" stroke-width="3.5" paint-order="stroke">6 m</text><text x="260.0" y="194.0" text-anchor="middle" fill="#1a2233" font-size="12">2 m</text><text x="224.5" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">højde = ?</text></svg></div></section><h2 class="sec">Talmængderne</h2><p class="naar">Opgaverne som ungerne ser dem på <a href="../talmaengder.html">talmaengder.html</a>.</p><section class="regel opgave" id="o6"><h3><span class="num">1</span>Temperaturen i Ilulissat<span class="lvl">ℤ</span></h3><p>En januardag står termometeret på <b>−23 °C</b>. Hvilken er den mindste talmængde, tallet ligger i? Og hvorfor er det ikke ℕ?</p><div class="figur"><svg viewBox="0 0 540 98" width="100%" style="max-width:540px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tallinje fra -30 til 10 med 2 markerede tal." font-family="Consolas, monospace" font-size="11"><text x="270.0" y="14" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Termometeret</text><line x1="40.0" y1="68.0" x2="500.0" y2="68.0" stroke="#1a2233" stroke-width="1.4"/><polygon points="31.0,68.0 40.0,63.5 40.0,72.5" fill="#1a2233"/><polygon points="509.0,68.0 500.0,63.5 500.0,72.5" fill="#1a2233"/><line x1="40.0" y1="64.0" x2="40.0" y2="72.0" stroke="#586074" stroke-width="1.1"/><text x="40.0" y="86.0" text-anchor="middle" fill="#586074" font-size="10.5">-30</text><line x1="155.0" y1="64.0" x2="155.0" y2="72.0" stroke="#586074" stroke-width="1.1"/><text x="155.0" y="86.0" text-anchor="middle" fill="#586074" font-size="10.5">-20</text><line x1="270.0" y1="64.0" x2="270.0" y2="72.0" stroke="#586074" stroke-width="1.1"/><text x="270.0" y="86.0" text-anchor="middle" fill="#586074" font-size="10.5">-10</text><line x1="385.0" y1="64.0" x2="385.0" y2="72.0" stroke="#586074" stroke-width="1.1"/><text x="385.0" y="86.0" text-anchor="middle" fill="#586074" font-size="10.5">0</text><line x1="500.0" y1="64.0" x2="500.0" y2="72.0" stroke="#586074" stroke-width="1.1"/><text x="500.0" y="86.0" text-anchor="middle" fill="#586074" font-size="10.5">10</text><circle cx="120.5" cy="68.0" r="4.6" fill="#1f6fd6" stroke="#fff" stroke-width="1.4"/><text x="120.5" y="56.0" text-anchor="middle" fill="#1f6fd6" font-weight="700" font-size="11.5" stroke="#fff" stroke-width="3" paint-order="stroke">−23 °C</text><circle cx="385.0" cy="68.0" r="4.6" fill="#586074" stroke="#fff" stroke-width="1.4"/><text x="385.0" y="56.0" text-anchor="middle" fill="#586074" font-weight="700" font-size="11.5" stroke="#fff" stroke-width="3" paint-order="stroke">0</text></svg></div></section><section class="regel opgave" id="o7"><h3><span class="num">2</span>Pizzaen<span class="lvl">ℚ</span></h3><p><b>7</b> unger deler <b>3</b> pizzaer ligeligt. Hvor meget får hver? Skriv det som brøk og som decimaltal — og afgør, om tallet er rationalt.</p><div class="figur"><svg viewBox="0 0 460 54" width="100%" style="max-width:460px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bjælke delt i 7 dele, hvor 3 er farvet." font-family="Consolas, monospace" font-size="11"><text x="4" y="12" fill="#586074" font-size="11">3 pizzaer delt på 7 unger</text><rect x="4.00" y="18" width="64.57" height="32" fill="#1f6fd6" stroke="#1a2233" stroke-width="1"/><rect x="68.57" y="18" width="64.57" height="32" fill="#1f6fd6" stroke="#1a2233" stroke-width="1"/><rect x="133.14" y="18" width="64.57" height="32" fill="#1f6fd6" stroke="#1a2233" stroke-width="1"/><rect x="197.71" y="18" width="64.57" height="32" fill="#fff" stroke="#1a2233" stroke-width="1"/><rect x="262.29" y="18" width="64.57" height="32" fill="#fff" stroke="#1a2233" stroke-width="1"/><rect x="326.86" y="18" width="64.57" height="32" fill="#fff" stroke="#1a2233" stroke-width="1"/><rect x="391.43" y="18" width="64.57" height="32" fill="#fff" stroke="#1a2233" stroke-width="1"/><text x="36.29" y="38.0" text-anchor="middle" fill="#fff" font-size="10">1/7</text><text x="100.86" y="38.0" text-anchor="middle" fill="#fff" font-size="10">1/7</text><text x="165.43" y="38.0" text-anchor="middle" fill="#fff" font-size="10">1/7</text><text x="230.00" y="38.0" text-anchor="middle" fill="#586074" font-size="10">1/7</text><text x="294.57" y="38.0" text-anchor="middle" fill="#586074" font-size="10">1/7</text><text x="359.14" y="38.0" text-anchor="middle" fill="#586074" font-size="10">1/7</text><text x="423.71" y="38.0" text-anchor="middle" fill="#586074" font-size="10">1/7</text></svg></div></section><section class="regel opgave" id="o8"><h3><span class="num">3</span>Fodboldbanens diagonal<span class="lvl">ℝ</span></h3><p>En fodboldbane er <b>105 m</b> lang og <b>68 m</b> bred. Hvor langt er der fra hjørne til hjørne? Er det tal rationalt?</p><div class="figur"><svg viewBox="0 0 520 216" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retvinklet trekant med kateterne 105 m og 68 m og hypotenusen diagonal = ?." font-family="Consolas, monospace" font-size="11"><text x="260.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Banen set oppefra</text><polygon points="144.2,174.0 375.8,174.0 144.2,24.0" fill="#1f6fd6" fill-opacity="0.12" stroke="#1f6fd6" stroke-width="1.6"/><polyline points="158.2,174.0 158.2,160.0 144.2,160.0" fill="none" stroke="#586074" stroke-width="1.2"/><text x="273.2" y="78.7" text-anchor="middle" fill="#c23b4b" font-weight="700" font-size="12" stroke="#fff" stroke-width="3.5" paint-order="stroke">diagonal = ?</text><text x="260.0" y="194.0" text-anchor="middle" fill="#1a2233" font-size="12">105 m</text><text x="135.2" y="103.0" text-anchor="end" fill="#1a2233" font-size="12">68 m</text></svg></div></section><section class="regel opgave" id="o9"><h3><span class="num">4</span>Gulvet i klassen<span class="lvl">ℕ — pas på fælden</span></h3><p>Et kvadratisk gulv har arealet <b>9 m²</b>. Hvor lang er siden, og i hvilken mængde ligger det tal? Pas på: der står et rodtegn.</p><div class="figur"><svg viewBox="0 0 560 170" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kvadrater med arealerne 9." font-family="Consolas, monospace" font-size="11"><text x="280.0" y="15" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="12.5">Gulvet set oppefra</text><rect x="224.0" y="24.0" width="112.0" height="112.0" rx="2" fill="#1a8f5e" fill-opacity="0.16" stroke="#1a8f5e" stroke-width="1.6"/><text x="280.0" y="84.0" text-anchor="middle" fill="#1a2233" font-weight="700" font-size="13">9</text><line x1="224.0" y1="143.0" x2="336.0" y2="143.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="224.0" y1="139.0" x2="224.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><line x1="336.0" y1="139.0" x2="336.0" y2="147.0" stroke="#1a8f5e" stroke-width="1.4"/><text x="280.0" y="162.0" text-anchor="middle" fill="#1a2233" font-size="12">siden = ?</text></svg></div></section>
+<button class="printbtn" onclick="window.print()">Print siden</button></main><footer>Kun til læreren.</footer><script>var SALT="LVYDXqHg0Jp45vv4Buq6rQ==",IV="PRnWp8FfM3LPJ4FW",DATA="g1pvMseOLECCWQNqNzj4W3j2am9LikSMhB3LmTe+HQgwO5V2ztigIFVGEv0zwoYfSjrG0vtGiC2F886MJCxGLDIvCn6hu6EIrCKv8B8mpYWXMdHUhyvphJ6neuvGGD7RtZ0X2DH99pK1ba8ULjEsp4olT2Pvtg6DZf1vzoqfh8k4Qb2x+VOWOMWZy4C4BRl6pXOPQGo9fpVkBKzJA5aj5+6xXQ/fxIjJnqsu3zz/r0whsjVN0tLPua9WyPaRHbcbuHOWP1BYiqimcfGQdg8BeNxaA6uT98r+HeIR5DFPz3kAaqz8AyiBCNwGR34ps+HSuad+U9P20XpId+eHKAJe4gzPh5s6ECPDNVtdAVVMAe7PnXY7L3pI23wpxY2PttBJWwxHs2zTmDV42/6zJDo5Yy3PY5DQ7A79IThiN1n85sXfAyPmnNur/DHuSCAcEb9uTk8x/eBMMKK8GXgakcRs0VYf/UceraY9tXYwsw82StrGF4gWIvCBMCTY3MzlgenqPCIiNBk0GybgmWQJdisNwjiJsTCn4k6PDXzJyP7aP7pnF1rlfv/sUfNpZ1FZI5JqpMtxMR6tUstSFEJrp6LEOiFoI95eJAwLJlHfu09wHDvg7lUBCvqvcqw6UWi0dQEXDXUmYYy5Ps2Dt5UgqMefPBwe0UITN6HY3N1swAGmZeWyQmlNWW5BpIL8gfS5nNs3Np1md/qrJ6Mt8emE+bp4EdPCLZwMPDl/vrxg9+faH5CDMA87potrjHNK2yoV6FLTf5wP3Bw6z6isRFdAC9beIZKdgF9nG7clpRS2VifJ2xciu1T0CTydkqGont04crw75lbmmQKRKwNUerIpuMhi2sb8QNAO6bVM1K/OtdyNpFfFEee64wa+hnikspYR8NtBOhbY/T5t2nW7uE9HRwzBvgkcoSzIrnMz8VTC0uMZ1am09TfXjSqxMVC77PhZXFk5ZHz7ERV6qmgamJAfB37K/bhdBJND3k51fjhg8CuHcAAVGhhQsKqAARYVZzlwgAzcJShyhxLGdFzS2sP6X8ZQOonR7ymgmE5kP2NMKGXqOji9k9M5KSlHu2YZfWXXadg1t4WbKzH1W4tnnuu8fxLWOUroEsKoWvwziY74q0OdjH8SX41l3CmijPPkrnQuLIZjOJpc8TU5w0YQW+EXRFET9YzePE2QPZEqeXD/V46hLOHe3OSI2jj9HDQwOvJp5/pVjQq/IsL4byg4fWs0IWS6FyVtGJFSlmCvEyWm9TXlXh9VFpm8Uwyd6E4771NINmIST6bUFLSUVI+gRfHYzCL576UH5/uFr+WmoUw6zajYD5cG/kxhetWkFAyxaC40/hnfsGm+svNbHaa/3hkif//ZheTIGccqsVa1F8vb10PqFXjI5OZDnqB8zJbkXNCy2MjvmTu2oc3wUl+DYUtdQ5swmN0/WaV6n+APbV3x/LdJPgERIF+xfn+We26EPz/ncq6p0fk0RjlawTDH/ozlo+IX7j8Yc+bgJKKwxvwcHcPi/oFKVxrfod2QSpK17MFv5pa43270WeRDIFxD+pX96Mm24Eyj6SC3+spqhF0NRXb9Wd+GDgG1FNdRhUQch2CDw4o7htj4fwrGKsE5aMR6VQ1A3zfuLu05jaUVa1mDBcZ7Nr2IWY0CF6D6keId9Gx/OqwfCcXH5MroLjsg/2IzwCqtFQQpGp1h55amnluGihLa3StwTa2JD6DjLLkwBp7LUzkGbZVuxEX+/CUUPXxYkKaf3byc1niocx3PtBjG+7fpTRjzBDjyDyLEVDY/LmSZ/13816+MlIh/D2ScwvsuR38SlQSetyNyEU4zuOk5bERUbAuKzQE/dqxLTcS35rtud8fgBJ5tGaMbDN8jiSdUQxO/YfaOoosSvw4FNsuGJOUolnHsH7blvlxl9t3wZErEovvNa5Ba4S36eYVNUa5Xmp5Ty/3c973NxCk00eMhzHyBH/xQJx5+uOXRqc1hlJUJNj/SuzrKvYVgDK00iDkYxRcGIHMrpstO8wG1d4LmBhuaV2P+5zAf97er0hZ9dvhHO+YC7hmrH7zjktRdSZW1epfe2+QeG88YDJz3u8wavPUvyGdv3B1KSIwKmCgfYQw4mTTlg60B5aydkJkcbA+g/X7KLIIs0JQ3E3KArAYJcDQjJ0bIgWcWH0RuP4sO7h50/igOSqmz3ruDsZ5YjtdwZDJ6KCZsMokeWQUMHvYlMs6jlYu4NuzZ/iZ9SbRAa47oLuWP4Ccw2w+OZAEyypTJ9qpym13F3i0w8H3HRrGfXf6z596CVH7h17xw5RQhqduMCrEDRNODbxSlr4P743fGvgDyfOf6XI4DdGpP0JCHZx7YfNgj0U+KjKYgxEo5E5OjC1EWG9HdZCazSyufltf424LAT8dUocGIxfU+W7RxVM0W9nuV0JLMC9lHLblrViHEj4E67reydbOILCWFXiG2wixruThbipQtHCQxlaK6hD0CABuRGxHzluKhHX9knt8BkjErfDXJg+bVU5ABqjzb4QgtF81kHvT/uG18r3bqy/Z1pCl6oX4idVbJoTAIscef7f/sDgQ+dl6S5VK8ZFgxPiqcNqsngW8y0ElsaoUYVIoGr09EcfOoodYGpKDPidnJ7CYKmO1PtAHbHwjaN2Xe7YST/FKqmUHkt55Us1hGKN1vUtDFRIOl47TGRFERgaEF1kZIxjShjanKP5tLa69ZltMlsEecypURilnowXrsJ2x24WtGqpqXyJers+hizPvHzIUCe1JCHsRMWcBd1vVZIBo3QpWBlqZyTqAvOn/GsAtG+03z0xzL+cfnkBrS4AQEOU8EwbNmlEWD8zR25CDIPjv0Xbp1junEMFRuB1Nxpt57DPFhRDUFB86tmSQFUnQ6QQG8Z1JMWV1zKswHtbR0mR7wD9lFtAO5mVANsBxaJAxjle6KF1Pp8UFgVGTUmy+uqc/ZxJsEcsqgefC5MO1KKaZTIFVUkp0CSzklEniaTUBJnP79qey/14efQoWo/AnzYqm8voMc0v3bQRab5mZOg9+UwObV4PgH8JqUNcXtwlCR7AVPcc3AIQNsTbApAcvqdqo+q9+v6CNAp7WcAA812hnkpEdK6wVVLYWgUiuUze7shY7m4iilk+SFi1BO5Oq72+74mJo49dwJn7sId+PWuUsoTjoxbz6J6iTt6nrWbpEqYCSThB+EOwSMPDISBD5SrtFTZhDempr0tCD9DxgrmjQbJlKd/5dlU8keOdzSoAB40CykZ558bnStDwpLU27ZFWZNHdoUM6KqDz7apVz5oqtZQcOWZDLvoR2EL5k6u7cblaikpGxMeTIxD4C5Wphs0mMsrojhQN7g1VlAuRSrCs1ewNwfIMw/d+uGmebzJvqg+VPwB4zwHtLXKNndEGiaj4XKVevNTwcH3xMdY4xEna0WG2k3frZfJGIJlVXhAfllY40f3LB4TpcIdjn6/CA9kxAINck2dnMCzGgUMPNxzVfhihQCxKQjjqktTp9do7ZdH19PDZqBDIfPPFy/Ld5ZizpwvAXIMvs6qElP2zlF8RXRD0T1CC4pKA9Lw8iXKP/fTIma4Nhkr9u2YaFCXRaXbtX7EAZi9vtW/Gz9V5U+Y7NyUj4pk6z/tqUrRalOyBYu0Pd43Bt/XxSobS8ItjGXX/Z8MFMvGdlWFhXWMvNe7MWFr38OP6Coj63bqaI4lwC3a0ynNUbBDTvnE9k7jCZc8vFB6gKpcMT+aobkUVF6v05j3mERIJNw1rmpg+xCkVlTYMmdm571J9MIXbQTbeHyCI1oSirY8XuEn+xKJe7dfbTReK2l9ewqVoXX6ptpYlxg2Un6yADIby/oBsgEiU2K+/c2MIIEHDCQTZkQmN7Mk37hvsiF8m7pBVbR8VuhS9HGDIiwu1ojknY+GmorLvGT9nMpZFFxnrRapTfbki5XH9tkYT2pN6n+OdGR2K45gvki1mBZE+x9nLSP93YbCT4rk6weE8uT7H5ZIKzzKUzeya6kXereHIky5EqVfOagWG203NwTUfh664rQ5BEaeuJ9FHvtb9wKvCiLK3J7kn4D2aUiChXblYwK/hXIDz/bLq2U9ennDt4rxdIKPohOOmXmDBkQqqdLamT1C8Ch0VFaxaM6WyGP0WDOhzSRO+hXjH9Y21Af7PDDDPYwmPdBEJLRrvT2Q+dOqyY01qdfieRQhty5Y8Htg3ITupH+HDkOVFY/phg7ZVYqlbLRUmlkb+zIloKPZikkoz3pcitvhR99lCqD6GZGrt1Os/vOl5f8TBE9NkQbptgu7C0oIpTD973yY1JOmP6nAUzy67BHra8MeHrwEBQHb4KrIUjKxbknUBhJDsWi6mG++8SY0snsmG4uQBAqhsU1bEj1ssvM2/8DV9uZWxUj0h1GGovfX4sAPEPXHOXq/vNOya6MuuDPzqRzv6k4DGRT7X80HaucAAit3bbs8CJNMarpmdSTJcovjVztF8dTB+4NfUA5uZ/rWzB303VGn9kXHK9/fCKToQF2qdLKOrDnLX86m4NJj/0d7Kbk0kcjvwTVVrhnweY87iOvgzbCVPJrXkrnjV5EZsxQ4B7xznN6gJhjLrcCx1emdpSetCR3h/0iRJMXMxSUD2m275178TMUVbF/ae6bc4bFROFh1mZg2lYPoAIW6NjjezMsXWsuVn5+rXB+8JbSVy7TEXTFJrBzyeseI9HWDji9FXi+pQNKPs5wOa6Ug7ZuP/PQ6Y+Y+g0yJ2GPeU2dafouFVdbF3bV6Tge3lJkPWQqQ7yBy9mDJvwr2lptGmyp/0W3UnffKd3C8StDZcaX8XV9k+iR25QORzvmFYncWqdSFBAmGARWaa1R3UX0k4k/uZZFc1mvGcvxY1pr5+fpfeppySz6tsnDQ8MNpR8wJMXEWSehRnpF4nCfMtPNSueSybzbF65YeHorQydJOyvRFaBQqI03lDMrJN3RlkB98O67eh+ONwWJvfEBMJBw8J1w9crd9KMg6cRPf+pWvP6FJjKSOp1cUhhHM+FfqC5ExSj1e7HCf16rIjfuIVgXk7+oQi/UJE0Zsf3Z3qiPZIqcoDYqABA9NKLp7BEE4ZSNIvB2pztVU6NMJQqbh+I/NYtQWg8lBcKW0ATt7TEhwmJpJWuTlrQeRZ5aIEqzoZPm9vXUkQk60RaOXJ8RZx/2LFx/JxiUD0ncxHAqaK6ZsG2aRF9rla/BnHf0F6t1tDz1HNQy5VYKguF2zBu3/jlbWNtnBcdB+kd6RUR4WG6r5FrxP6oFpm4YQdKZMC6rJ/nKo2rGtnOuc0du6ihAnme2lFRAQbWnaw+rYi1ykyANkzavzE+A2bLn9/3nngBNnCQdus+NZlSzIuqxgNSHY6131xb2RTIeV1Qf+UBW+uoMI1JAli3Wa1Axh/JTN5iDsQWWVbS9iFcuIWUdvCI2KtFnOzHohC+Kr/3saDpjbZQ1l//THg2+HxDN",ITER=310000,NOEGLE="kontiki_udregningskode_v1";
+(function(){
+ var felt=document.getElementById('kode'), knap=document.getElementById('laas'),
+     fejl=document.getElementById('fejl'), ud=document.getElementById('ud'),
+     port=document.getElementById('port'), glem=document.getElementById('glem');
+ function b2a(s){var r=atob(s),a=new Uint8Array(r.length);
+   for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+ function gem(k){try{localStorage.setItem(NOEGLE,k);}catch(e){}}
+ function hent(){try{return localStorage.getItem(NOEGLE)||'';}catch(e){return '';}}
+
+ async function laasOp(kode, stille){
+  fejl.textContent='';
+  if(!kode){fejl.textContent='Skriv koden.';return;}
+  if(!(window.crypto&&crypto.subtle)){
+   fejl.textContent='Browseren kan ikke låse op her. Siden skal '+
+     'åbnes over https.';return;}
+  knap.disabled=true; knap.textContent='Låser op …';
+  try{
+   var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(kode),
+     'PBKDF2',false,['deriveKey']);
+   var key=await crypto.subtle.deriveKey(
+     {name:'PBKDF2',salt:b2a(SALT),iterations:ITER,hash:'SHA-256'},
+     km,{name:'AES-GCM',length:256},false,['decrypt']);
+   var klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:b2a(IV)},key,
+     b2a(DATA));
+   ud.innerHTML=new TextDecoder().decode(klar);
+   port.hidden=true; ud.hidden=false; glem.hidden=false;
+   gem(kode);
+  }catch(e){
+   fejl.textContent=stille?'':'Forkert kode.';
+   knap.disabled=false; knap.textContent='Lås op';
+   if(!stille)felt.select();
+  }
+ }
+ knap.addEventListener('click',function(){laasOp(felt.value.trim(),false);});
+ felt.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();laasOp(felt.value.trim(),false);}});
+ glem.addEventListener('click',function(){
+  try{localStorage.removeItem(NOEGLE);}catch(e){}
+  location.reload();});
+ var gemt=hent();
+ if(gemt){felt.value=gemt;laasOp(gemt,true);}
+})();
+</script></body></html>
