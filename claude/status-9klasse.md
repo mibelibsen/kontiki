@@ -102,6 +102,28 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 4. december 2026 · reglen om √1 på rødder-siden
+
+Brugeren bad om reglen om kvadratroden af 1 på **forklaringssiden**, ikke
+i lektierne. `roedder.html` har nu en **regel 5**.
+
+Det interessante er ikke, at √1 = 1, men konsekvensen: **1 er et
+kvadrattal, og 1 går op i alle tal.** Derfor finder man altid mindst ét
+kvadrattal, når man leder efter et at trække ud — og det hjælper ikke:
+√1 · √91 = √91.
+
+Dermed er reglen en **test**: er det største kvadrattal i tallet bare 1,
+kan roden ikke forenkles. √2, √5 og √91 er færdige. Og den anden vej:
+ender forenklingen i √1, var tallet selv et kvadrattal, og rodtegnet
+forsvinder — √36 = 6√1 = 6.
+
+Figuren viser 1, 4 og 9 i samme målestok, så 1 står som det kvadrattal,
+det er. Alle tal er regnet efter, også den trivielle påstand om, at 1 går
+op i alle tal — den bærer hele pointen.
+
+**Den nye udkast-regel gælder ikke her.** `roedder.html` er en
+forklaringsside, ikke et opgaveark, så den bygges direkte.
+
 ## Rettet 4. december 2026 · opgaven om rødder som potenser er ude
 
 Brugeren vurderede **opgave C · Lommeregneren som værktøj** over niveau,

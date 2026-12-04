@@ -83,6 +83,22 @@ assert F(math.isqrt(49), math.isqrt(4)) == F(7, 2)
 assert forenkl(50) == (5, 2)
 AFRUNDET = 7.07 ** 2
 
+# Regel 5: √1 = 1. Det interessante er ikke tallet, men konsekvensen —
+# 1 er et kvadrattal OG gaar op i alle tal, saa man finder altid mindst
+# ét kvadrattal, naar man leder. Er det stoerste man finder 1, kan roden
+# ikke forenkles. Her regnes det efter for de tal, teksten naevner.
+def _stoerste_kvadrat(n):
+    return max(k * k for k in range(1, math.isqrt(n) + 1) if n % (k * k) == 0)
+
+
+ETTAL = [2, 5, 91]                       # kan IKKE forenkles
+assert all(_stoerste_kvadrat(n) == 1 for n in ETTAL)
+assert 91 == 7 * 13                      # derfor er der intet kvadrattal i 91
+assert _stoerste_kvadrat(36) == 36 and math.isqrt(36) == 6
+assert math.isqrt(1) == 1 and 1 * 1 == 1
+# 1 gaar op i alle tal — tjekket, fordi hele pointen hviler paa det
+assert all(n % 1 == 0 for n in range(1, 201))
+
 TRIN = [
  ('En rod ganget med sig selv giver tallet',
   'Det er hele definitionen. √a er det tal, der giver a, når det ganges '
@@ -131,6 +147,25 @@ forenkles mere, for 2 har ingen kvadrattal i sig.<br><br>
 Prøv den anden vej med den afrundede 7,07: 7,07 · 7,07 = {dk(AFRUNDET, 4)}.
 Tæt på 50 — men ikke 50. Derfor skriver vi 5√2, når svaret skal være
 præcist.</div>'''),
+
+ ('Kvadratroden af 1 er 1 — og derfor kan nogle rødder ikke forenkles',
+  'Det er det eneste positive tal, der er sin egen kvadratrod. '
+  'Kvadratet med arealet 1 har siden 1.',
+  f'{rod(1)} = 1',
+  FG.kvadratrod([(1, FG.GRO), (4, FG.BLA), (9, FG.ORA)],
+                titel='1 er også et kvadrattal',
+                under=[f'{rod(1)} = 1', f'{rod(4)} = 2', f'{rod(9)} = 3']),
+  f'''<div class="note"><b>Det lyder ligegyldigt. Det er det ikke.</b>
+1 er et kvadrattal (1 = 1²), og 1 går op i <b>alle</b> tal. Derfor finder
+du <b>altid</b> mindst ét kvadrattal, når du leder efter et at trække ud
+— nemlig 1. Det hjælper bare ikke:
+{rod(1)} · {rod(91)} = 1 · {rod(91)} = {rod(91)}.<br><br>
+<b>Og dermed har du testen.</b> Er det største kvadrattal, du kan finde
+i tallet, bare 1 — så kan roden <b>ikke</b> forenkles, og du er færdig. {rod(2)}, {rod(5)} og {rod(91)} er allerede så enkle, som de
+bliver. 91 er 7 · 13, og der er ikke et kvadrattal i nærheden.<br><br>
+<b>Den anden vej rundt</b> ender forenklingen i {rod(1)}, når tallet selv
+er et kvadrattal: {rod(36)} = 6{rod(1)} = 6. Så forsvinder rodtegnet
+helt.</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser
