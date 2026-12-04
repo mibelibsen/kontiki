@@ -121,6 +121,17 @@ Figuren viser 1, 4 og 9 i samme målestok, så 1 står som det kvadrattal,
 det er. Alle tal er regnet efter, også den trivielle påstand om, at 1 går
 op i alle tal — den bærer hele pointen.
 
+**Og et gennemregnet eksempel** under reglen: √72 og √70 stillet op
+ved siden af hinanden i fire trin — hvilke kvadrattal går op, hvad er
+det største, træk roden ud, svar. 72 giver 6√2; 70 falder på 1 og kan
+ikke forenkles, fordi 70 = 2 · 5 · 7 og ingen af primtallene optræder
+to gange. Pointen med at vælge to nabotal er, at man **ikke** kan se på
+dem, hvem der er hvem. Der er et assert på, at de to tal ligger tæt.
+
+Tabellen fik sin egen klasse `.eks`: `.fn` gråtoner sidste kolonne,
+fordi den dér er en forklaring — her er den ét af de to tal, der
+sammenlignes, og de skal se lige vigtige ud.
+
 **Den nye udkast-regel gælder ikke her.** `roedder.html` er en
 forklaringsside, ikke et opgaveark, så den bygges direkte.
 

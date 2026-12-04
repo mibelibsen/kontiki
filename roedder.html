@@ -115,6 +115,12 @@ font-family:inherit;margin:6px 8px 0 0}
 .regel,.figur{box-shadow:none;break-inside:avoid}body{font-size:11pt}
 main{padding:0}@page{size:A4;margin:14mm}}
 sup{font-size:.72em}
+/* .fn gratoner sidste kolonne, fordi den dér er en forklaring. I
+   eksempeltabellen er sidste kolonne et af de to tal, der sammenlignes,
+   og de to skal se lige vigtige ud. */
+table.om.eks{max-width:none}
+table.om.eks th{background:var(--panel2);font-weight:700;text-align:left}
+table.om.eks td:first-child{color:var(--muted)}
 .regel h3 .lvl{margin-left:auto;font-weight:600;font-size:.72rem;
 letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
 background:var(--panel2);border:1px solid var(--line);border-radius:999px;
@@ -210,7 +216,30 @@ i tallet, bare 1 — så kan roden <b>ikke</b> forenkles, og du er færdig. √2
 bliver. 91 er 7 · 13, og der er ikke et kvadrattal i nærheden.<br><br>
 <b>Den anden vej rundt</b> ender forenklingen i √1, når tallet selv
 er et kvadrattal: √36 = 6√1 = 6. Så forsvinder rodtegnet
-helt.</div></section>
+helt.</div>
+<p class="naar"><b>Et eksempel.</b> To tal, der ligner hinanden til
+forveksling. Du kan ikke se på dem, hvem af dem der kan forenkles — du
+skal lede efter kvadrattallene.</p>
+<table class="om eks"><thead><tr><th>Trin</th>
+<th>√72</th><th>√70</th></tr></thead><tbody>
+<tr><td>Hvilke kvadrattal går op i tallet?</td>
+<td>1, 4, 9, 36</td><td>1</td></tr>
+<tr><td>Det største af dem</td>
+<td><b>36</b></td><td><b>1</b></td></tr>
+<tr><td>Træk roden af det ud foran</td>
+<td>√36 = 6</td><td>√1 = 1</td></tr>
+<tr><td>Svar</td>
+<td><b>6√2</b></td>
+<td><b>√70</b> — kan ikke forenkles</td></tr>
+</tbody></table>
+<div class="note">√70 faldt på det største kvadrattal: det
+er 1. 70 = 2 · 5 · 7, og de tre primtal står hver for sig —
+ingen af dem er der to af, så der er intet kvadrat at trække ud.<br><br>
+√72 havde derimod 36 i sig: 72 =
+36 · 2, og √36 =
+6. Tjek til sidst ved at gange op:
+6√2 · 6√2 =
+6 · 6 · 2 = 72 ✓</div></section>
 
 <h2 class="sec">Rødder og potenser er det samme</h2>
 <p class="naar">√9 · √9 = 9. Skriver vi √9 som en potens 9<sup>x</sup>, så

@@ -99,6 +99,28 @@ assert math.isqrt(1) == 1 and 1 * 1 == 1
 # 1 gaar op i alle tal — tjekket, fordi hele pointen hviler paa det
 assert all(n % 1 == 0 for n in range(1, 201))
 
+
+def _kvadrater_i(n):
+    # Alle kvadrattal, der gaar op i n. 1 er altid med — det er pointen.
+    ud = [k * k for k in range(1, math.isqrt(n) + 1) if n % (k * k) == 0]
+    assert ud and ud[0] == 1, n
+    return ud
+
+
+# Eksemplet til regel 5: to nabotal, hvor det ene kan forenkles og det
+# andet ikke. Man kan ikke se paa dem, hvem der er hvem — man skal lede.
+EKS = []
+for _n in (72, 70):
+    _kv = _kvadrater_i(_n)
+    _a, _b = forenkl(_n)
+    EKS.append({'n': _n, 'kvadrater': _kv, 'stoerste': _kv[-1],
+                'rod': math.isqrt(_kv[-1]), 'a': _a, 'b': _b})
+assert [e['kvadrater'] for e in EKS] == [[1, 4, 9, 36], [1]]
+assert EKS[0]['a'] == 6 and EKS[0]['b'] == 2 and 6 * 6 * 2 == 72
+assert EKS[1]['a'] == 1 and EKS[1]['b'] == 70
+assert 70 == 2 * 5 * 7 and 72 == 2 ** 3 * 3 ** 2
+assert abs(EKS[0]['n'] - EKS[1]['n']) == 2, 'de skal ligne hinanden'
+
 TRIN = [
  ('En rod ganget med sig selv giver tallet',
   'Det er hele definitionen. √a er det tal, der giver a, når det ganges '
@@ -165,7 +187,30 @@ i tallet, bare 1 — så kan roden <b>ikke</b> forenkles, og du er færdig. {rod
 bliver. 91 er 7 · 13, og der er ikke et kvadrattal i nærheden.<br><br>
 <b>Den anden vej rundt</b> ender forenklingen i {rod(1)}, når tallet selv
 er et kvadrattal: {rod(36)} = 6{rod(1)} = 6. Så forsvinder rodtegnet
-helt.</div>'''),
+helt.</div>
+<p class="naar"><b>Et eksempel.</b> To tal, der ligner hinanden til
+forveksling. Du kan ikke se på dem, hvem af dem der kan forenkles — du
+skal lede efter kvadrattallene.</p>
+<table class="om eks"><thead><tr><th>Trin</th>
+<th>{rod(EKS[0]['n'])}</th><th>{rod(EKS[1]['n'])}</th></tr></thead><tbody>
+<tr><td>Hvilke kvadrattal går op i tallet?</td>
+{''.join("<td>" + ", ".join(str(k) for k in e['kvadrater']) + "</td>" for e in EKS)}</tr>
+<tr><td>Det største af dem</td>
+{''.join("<td><b>" + str(e['stoerste']) + "</b></td>" for e in EKS)}</tr>
+<tr><td>Træk roden af det ud foran</td>
+{''.join("<td>" + rod(e['stoerste']) + " = " + str(e['rod']) + "</td>" for e in EKS)}</tr>
+<tr><td>Svar</td>
+<td><b>{EKS[0]['a']}{rod(EKS[0]['b'])}</b></td>
+<td><b>{rod(EKS[1]['n'])}</b> — kan ikke forenkles</td></tr>
+</tbody></table>
+<div class="note">{rod(EKS[1]['n'])} faldt på det største kvadrattal: det
+er 1. {EKS[1]['n']} = 2 · 5 · 7, og de tre primtal står hver for sig —
+ingen af dem er der to af, så der er intet kvadrat at trække ud.<br><br>
+{rod(EKS[0]['n'])} havde derimod 36 i sig: {EKS[0]['n']} =
+{EKS[0]['stoerste']} · {EKS[0]['b']}, og {rod(EKS[0]['stoerste'])} =
+{EKS[0]['rod']}. Tjek til sidst ved at gange op:
+{EKS[0]['a']}{rod(EKS[0]['b'])} · {EKS[0]['a']}{rod(EKS[0]['b'])} =
+{EKS[0]['a']} · {EKS[0]['a']} · {EKS[0]['b']} = {EKS[0]['n']} ✓</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser
@@ -577,6 +622,12 @@ _i = BR.index("CSS += '''") + 10
 CSS += BR[_i:BR.index("\n'''", _i)]      # samme udseende som brøkregningssiden
 CSS += '''
 sup{font-size:.72em}
+/* .fn gratoner sidste kolonne, fordi den dér er en forklaring. I
+   eksempeltabellen er sidste kolonne et af de to tal, der sammenlignes,
+   og de to skal se lige vigtige ud. */
+table.om.eks{max-width:none}
+table.om.eks th{background:var(--panel2);font-weight:700;text-align:left}
+table.om.eks td:first-child{color:var(--muted)}
 .regel h3 .lvl{margin-left:auto;font-weight:600;font-size:.72rem;
 letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
 background:var(--panel2);border:1px solid var(--line);border-radius:999px;
