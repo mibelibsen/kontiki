@@ -102,6 +102,25 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Rettet 4. december 2026 · opgaven om rødder som potenser er ude
+
+Brugeren vurderede **opgave C · Lommeregneren som værktøj** over niveau,
+og den er fjernet fra både lektiearket, rettearket og siden. Det, der var
+opgave D (Gulvet), hedder nu C. Arket er A-C og fylder nu 2 sider i
+stedet for 3.
+
+Det, der røg med, var potenser med brøkeksponent — a<sup>1/n</sup>,
+∛27 uden ∛-knap, og Excel-tabellen over √n. **Emnet står fortsat på
+`roedder.html`** med sit eget afsnit og en figur, så årsplanens andet
+mål for uge 49 («undersøge sammenhængen mellem rødder og potenser») er
+stadig dækket. Det er bare ikke længere en lektie, de skal aflevere på.
+
+**Lektierne til uge 49 har nu været igennem fire runder i dag** — ud med
+talmængderne, væk med lommeregnerforbuddet, udtryk i kasser, og nu ud
+med potenserne. Det er ikke spild: hver runde kom af, at brugeren så
+arket med elevernes øjne. Men det siger noget om, at et lektieark bør
+vises frem, før det bygges færdigt, ikke efter.
+
 ## Rettet 4. december 2026 · tegnsætning op ad matematik
 
 Brugeren: «kolon, semikolon og divisionstegn flyder sammen for børnene

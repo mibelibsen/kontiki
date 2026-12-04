@@ -18,8 +18,12 @@ der skrives noget.
 ikke en regel, man kan haandhaeve, naar de sidder alene hjemme — saa
 opgaverne er lavet om, saa en lommeregner ikke kan loese dem: eksakte
 svar paa formen a√b, tjek ved at gange op, find fejlen i en andens
-udregning, og forklaringer. Opgave C goer lommeregneren til selve
-emnet i stedet for at forbyde den.
+udregning, og forklaringer.
+
+Opgaven om roedder som potenser (a^(1/n)) laa som opgave C og er taget
+ud 4.12. — brugeren vurderede den over niveau. Emnet staar fortsat paa
+roedder.html, saa aarsplanens maal er daekket; det er bare ikke en
+lektie. Det, der var opgave D (Gulvet), hedder nu C.
 
 Og der afleveres i Word, saa skrivelinjerne og tegnepladserne er vaek.
 Arket er en opgavetekst, ikke en blanket.
@@ -102,26 +106,6 @@ FEJL = [
 assert math.isqrt(25) == 5 and math.isqrt(16) + math.isqrt(9) == 7
 assert 5 * 5 * 2 == 50 and 25 * 25 * 2 != 50
 assert (-4) ** 2 == 16 and 4 ** 2 == 16
-
-# --- Opgave C: lommeregneren som vaerktoej -----------------------------
-C_KUBIK = 27
-C_KUBIK_SVAR = round(C_KUBIK ** (1 / 3))
-assert C_KUBIK_SVAR ** 3 == C_KUBIK
-C_N = 20
-C_GAAR_OP = [n for n in range(1, C_N + 1) if math.isqrt(n) ** 2 == n]
-assert C_GAAR_OP == [1, 4, 9, 16]
-C_ROD2 = '1,414213562'
-C_ROD2_KVADRAT = 1.414213562 ** 2
-assert C_ROD2_KVADRAT != 2 and abs(C_ROD2_KVADRAT - 2) < 1e-8
-
-B3_SUM = math.isqrt(16 + 9)
-B3_HVER = math.isqrt(16) + math.isqrt(9)
-assert B3_SUM == 5 and B3_HVER == 7 and B3_SUM != B3_HVER
-
-C = [(36, 2, 6), (27, 3, 3), (16, 4, 2)]
-for tal, n, svar in C:
-    assert svar ** n == tal, (tal, n, svar)
-
 
 E_AREAL = 20
 E_A, E_B = forenkl(E_AREAL)
@@ -244,25 +228,7 @@ også sammen? Skriv de tre sidelængder i dit svar.</p>
     titel='16, 9 og 25 i samme målestok',
     under=['side = ?', 'side = ?', 'side = ?'])}</div></section>
 
-<section><h2>Opgave C · Lommeregneren som værktøj</h2>
-<p>Brug din lommeregner og et regneark. Skriv ned, <i>hvad</i> du gjorde
-— ikke kun hvad der kom ud.</p>
-<ol class="spm">
-<li>Din lommeregner har ingen ∛-knap. Hvordan får du alligevel
-∛{C_KUBIK} frem? Skriv tastetrykkene, og tjek svaret ved at gange det
-med sig selv tre gange.</li>
-<li>Skriv hvert af disse som en potens.
-{udtryk('√7', '∛10', '⁴√5')}</li>
-<li>Skriv hvert af disse som en rod.
-{udtryk(*[f"{t}<sup>1/{n}</sup>" for t, n, _ in C])}</li>
-<li>Lav i Excel en tabel med n og √n for n = 1 til {C_N}. Marker dem,
-der går glat op. Sæt tabellen ind i dit dokument, og skriv, hvad de
-markerede tal hedder.</li>
-<li>Lommeregneren siger √2 = {C_ROD2}. Gang tallet med sig selv.
-Hvad får du — og hvorfor er {C_ROD2} altså ikke svaret?</li>
-</ol></section>
-
-<section><h2>Opgave D · Gulvet</h2>
+<section><h2>Opgave C · Gulvet</h2>
 <p>Et kvadratisk gulv har arealet {E_AREAL} m².</p>
 <ol class="spm">
 <li>Hvor lang er siden? Giv svaret både <b>eksakt</b> (på formen a√b) og
@@ -283,7 +249,7 @@ AFLEVERING = (
     # Klassen staar ikke paa afleveringen: der afleveres i Teams, og
     # der er den registreret i forvejen.
     '<ul><li>Ét Word-dokument med dit navn øverst.</li>'
-    '<li>En overskrift pr. opgave (A, B, C, D) og delsvarene nummereret '
+    '<li>En overskrift pr. opgave (A, B, C) og delsvarene nummereret '
     'a, b, c, d — så er det til at følge.</li>'
     '<li><b>Vis mellemregningen.</b> Svaret alene tæller ikke. '
     'Det er fremgangsmåden, der rettes.</li>'
@@ -338,36 +304,7 @@ dok(f'facit-lektier-{DATO}-roedder', 'lektier', DATO, EMNE,
               'der skal deles op — og glemmer, at det er roden af '
               'kvadrattallet, der går ud foran. Se efter den.']),
 
-    ('h2', 'Opgave C · Lommeregneren som værktøj'),
-    ('tabel', [
-        (f'a) ∛{C_KUBIK}', str(C_KUBIK_SVAR),
-         f'Skriv {C_KUBIK} opløftet i (1/3). Tjek: {C_KUBIK_SVAR} · '
-         f'{C_KUBIK_SVAR} · {C_KUBIK_SVAR} = {C_KUBIK}'),
-        ('b) √7, ∛10, ⁴√5 som potens',
-         '7<sup>1/2</sup>, 10<sup>1/3</sup>, 5<sup>1/4</sup>',
-         'Den n-te rod er det samme som at opløfte i 1/n'),
-    ] + [(f'b) {t}<sup>1/{n}</sup> som rod',
-          ('√' if n == 2 else f'<sup>{n}</sup>√') + str(t) + f' = {svar}',
-          f'{svar}<sup>{n}</sup> = {t}') for t, n, svar in C]
-     + [(f'c) Går glat op fra 1 til {C_N}',
-         ', '.join(str(n) for n in C_GAAR_OP),
-         'Det er kvadrattallene'),
-        ('d) ' + C_ROD2 + ' ganget med sig selv',
-         dk(C_ROD2_KVADRAT, 9),
-         'Tæt på 2 — men ikke 2')]),
-    ('note', ['<b>a) Her er pointen, at lommeregneren ikke mangler noget.</b> '
-              'Den kan alle rødder, så snart man ved, at ∛a = a<sup>1/3</sup>. '
-              'Godkend både (1/3) og 0,333… som eksponent, men bemærk, at '
-              'den sidste er en afrunding.',
-              f'<b>c) Tabellen må gerne være et skærmklip fra Excel.</b> '
-              f'Formlen er =KVROD(A2) eller =A2^0,5. De markerede er '
-              f'{", ".join(str(n) for n in C_GAAR_OP)}.',
-              '<b>d) Det er hele svaret på, hvorfor vi skriver √2.</b> '
-              'Lommeregnerens tal er afkortet, og et afkortet tal ganget '
-              'med sig selv rammer ikke 2. Uanset hvor mange cifre den '
-              'viser, er der flere.']),
-
-    ('h2', 'Opgave D · Gulvet'),
+    ('h2', 'Opgave C · Gulvet'),
     ('tabel', [
         ('a) Siden, eksakt', f'{E_A}√{E_B} m',
          f'√{E_AREAL} = √{E_A * E_A} · √{E_B} = {E_A}√{E_B}'),
