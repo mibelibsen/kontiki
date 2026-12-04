@@ -102,6 +102,48 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Skrevet om 4. december 2026 · lektierne til uge 49
+
+Brugeren havde to indvendinger, og begge holdt:
+
+**«Uden lommeregner» kan ikke håndhæves, når de sidder alene hjemme.**
+Et forbud, ingen kan se bliver overholdt, er ikke en regel — det er en
+opfordring til at snyde. Løsningen er ikke en bedre formulering, men
+andre opgaver: opgaverne er lavet om, så en lommeregner ikke kan løse
+dem.
+
+- **A · Eksakte svar.** Forenkl til a√b, og *tjek ved at gange op*.
+  Lommeregneren giver 8,66 for √75 — den kan ikke give 5√3.
+- **B · Find fejlen.** Tre forkerte udregninger: roden af en sum delt
+  op, kvadrattallet i stedet for dets rod sat ud foran, og √16 = ±4.
+  Hvad er galt, hvad er rigtigt, og hvilken regel er brudt. En
+  lommeregner hjælper ikke med fremgangsmåde.
+- **C · Lommeregneren som værktøj.** I stedet for at forbyde den gøres
+  den til emnet: hvordan får du ∛27 frem uden en ∛-knap, lav tabellen
+  over √n i Excel, og hvorfor er 1,414213562 ikke √2?
+- **D · Gulvet** fik et ekstra spørgsmål: regn det igen med afrunding
+  undervejs, og sammenlign.
+
+**Der afleveres i Word, ikke på papir.** Skrivelinjerne (`linjer()`) og
+tegnepladserne (`.plads`) er væk — arket er en opgavetekst, ikke en
+blanket. Felterne til navn, klasse og dato er også fjernet fra
+web-udgaven. Øverst står en kort boks: ét Word-dokument, en overskrift
+pr. opgave, vis mellemregningen, figurer og tabeller sættes ind fra
+GeoGebra eller Excel.
+
+**To fælder, jeg selv lagde undervejs, og som skærmbillederne fangede:**
+
+1. **Eksemplet i opgave A var 5√3** — altså svaret på en af de fire
+   opgaver. Det er nu 2√3 (√12), og der er et assert på, at
+   eksempeltallet ikke er et af dem, der spørges om.
+2. **Figuren i opgave B skrev siderne på** (√16 = 4, √9 = 3, √25 = 5)
+   og gav dermed svaret til B a). Nu står der «side = ?», og de tre
+   strenge er føjet til listen over forbudte i vagten.
+
+**Lært:** når et forbud ikke kan håndhæves, er det opgaven, der skal
+laves om — ikke formuleringen. Og en figur, der hjælper, kan lige så
+godt være en, der svarer.
+
 ## Lavet 4. december 2026 · talmængder ud af lektierne, og lektierne udgivet
 
 **Opgave D om talmængder er taget ud** af både lektiearket

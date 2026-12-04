@@ -12,8 +12,17 @@ Begge mapper er udelukket i .vercelignore.
 
 **Kun aabne opgaver.** Ingen afkrydsning - det er reglen for lektier i
 dette fag. Hvert svar regnes efter her i filen med math og Fraction, foer
-der skrives noget. Opgaverne har tegnepladser: kvadrater med arealet paa
-og siden aaben.
+der skrives noget.
+
+**Skrevet om 4.12.** Arket sagde foer «udregn uden lommeregner». Det er
+ikke en regel, man kan haandhaeve, naar de sidder alene hjemme — saa
+opgaverne er lavet om, saa en lommeregner ikke kan loese dem: eksakte
+svar paa formen a√b, tjek ved at gange op, find fejlen i en andens
+udregning, og forklaringer. Opgave C goer lommeregneren til selve
+emnet i stedet for at forbyde den.
+
+Og der afleveres i Word, saa skrivelinjerne og tegnepladserne er vaek.
+Arket er en opgavetekst, ikke en blanket.
 
     python3 claude/byg_lektier_roedder.py
 """
@@ -45,28 +54,6 @@ def dk(x, cifre=2):
 
 # =========================================================== efterregning
 # Intet svar skrives ned uden at vaere regnet her.
-A1 = [16, 81, 144, 400]
-A1_SVAR = [math.isqrt(n) for n in A1]
-for n, s in zip(A1, A1_SVAR):
-    assert s * s == n, (n, s)
-
-A2 = [20, 25, 30, 36, 40, 49]
-A2_KVADRAT = [n for n in A2 if math.isqrt(n) ** 2 == n]
-assert A2_KVADRAT == [25, 36, 49]
-
-A3_AREAL = 169
-A3_SIDE = math.isqrt(A3_AREAL)
-assert A3_SIDE == 13 and A3_SIDE ** 2 == A3_AREAL
-
-B1 = [('√4 · √25', 2 * 5, '√4 = 2 og √25 = 5'),
-      ('√(9 · 16)', 12, '9 · 16 = 144, og √144 = 12 '
-       '— det samme som 3 · 4'),
-      ('√100 : √4', 10 // 2, '10 : 2, og det er √25')]
-assert math.sqrt(4) * math.sqrt(25) == 10
-assert math.sqrt(9 * 16) == 12 == math.sqrt(9) * math.sqrt(16)
-assert math.sqrt(100) / math.sqrt(4) == 5 == math.sqrt(100 / 4)
-
-
 def forenkl(n):
     """Stoerste kvadrattal i n, saa √n = a√b. Regnes, ikke gaettes."""
     a = max(k for k in range(1, math.isqrt(n) + 1) if n % (k * k) == 0)
@@ -75,8 +62,51 @@ def forenkl(n):
     return a, b
 
 
-B2 = [(n, *forenkl(n)) for n in (8, 18, 75)]
-assert B2 == [(8, 2, 2), (18, 3, 2), (75, 5, 3)]
+B2 = [(n, *forenkl(n)) for n in (8, 18, 75, 200)]
+assert B2 == [(8, 2, 2), (18, 3, 2), (75, 5, 3), (200, 10, 2)]
+# Afrundingen er med med vilje: den er det, lommeregneren giver, og
+# opgaven handler om, hvorfor 5√3 er et bedre svar end 8,66.
+B2_RUND = {n: round(math.sqrt(n), 2) for n, _, _ in B2}
+assert B2_RUND[75] == 8.66
+
+# Eksemplet i opgaveteksten. Det SKAL vaere et andet tal end de fire, der
+# spoerges om — ellers staar et af svarene i opgaven.
+A_VIS = 12
+A_VIS_A, A_VIS_B = forenkl(A_VIS)
+A_VIS_RUND = round(math.sqrt(A_VIS), 2)
+assert (A_VIS_A, A_VIS_B) == (2, 3) and A_VIS_RUND == 3.46
+assert A_VIS not in [n for n, _, _ in B2], 'eksemplet er en af opgaverne'
+
+# --- Opgave B: tre forkerte udregninger. Baade fejlen og det rigtige svar
+#     regnes her, saa rettearket ikke kan sige noget andet end opgaven.
+FEJL = [
+    ('√(16 + 9) = √16 + √9 = 4 + 3 = 7',
+     math.isqrt(16 + 9), 4 + 3,
+     'Roden af en <b>sum</b> må ikke deles op — det må kun gange og '
+     'dividere. 16 + 9 = 25, og √25 = 5.'),
+    ('√50 = √(25 · 2) = 25√2',
+     '5√2', '25√2',
+     'Opdelingen er rigtig, men det er <b>roden</b> af kvadrattallet, '
+     'der går ud foran — ikke kvadrattallet selv. √25 = 5, så √50 = 5√2.'),
+    ('√16 = ±4',
+     math.isqrt(16), '±4',
+     'Rodtegnet giver <b>ét</b> tal, og det er aldrig negativt. '
+     'Det er ligningen x² = 16, der har to løsninger.'),
+]
+assert math.isqrt(25) == 5 and math.isqrt(16) + math.isqrt(9) == 7
+assert 5 * 5 * 2 == 50 and 25 * 25 * 2 != 50
+assert (-4) ** 2 == 16 and 4 ** 2 == 16
+
+# --- Opgave C: lommeregneren som vaerktoej -----------------------------
+C_KUBIK = 27
+C_KUBIK_SVAR = round(C_KUBIK ** (1 / 3))
+assert C_KUBIK_SVAR ** 3 == C_KUBIK
+C_N = 20
+C_GAAR_OP = [n for n in range(1, C_N + 1) if math.isqrt(n) ** 2 == n]
+assert C_GAAR_OP == [1, 4, 9, 16]
+C_ROD2 = '1,414213562'
+C_ROD2_KVADRAT = 1.414213562 ** 2
+assert C_ROD2_KVADRAT != 2 and abs(C_ROD2_KVADRAT - 2) < 1e-8
 
 B3_SUM = math.isqrt(16 + 9)
 B3_HVER = math.isqrt(16) + math.isqrt(9)
@@ -111,13 +141,9 @@ h2{font-size:1.06rem;margin:18px 0 6px;padding-bottom:4px;
 border-bottom:2px solid #1f6fd6;break-after:avoid;page-break-after:avoid}
 ol.spm{margin:0 0 6px;padding-left:22px;list-style:lower-alpha}
 ol.spm>li{margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
-.linje{border-bottom:1px solid #cfd6e4;height:9mm}
-.linjer .linje:last-child{margin-bottom:4px}
 .figur{border:1px solid #e3e8f0;border-radius:8px;padding:8px;margin:8px 0;
 text-align:center;break-inside:avoid;page-break-inside:avoid}
 .figur svg{max-width:100%;height:auto}
-.plads{border:1px dashed #cfd6e4;border-radius:8px;height:42mm;margin:8px 0}
-.plads.lav{height:28mm}
 table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}
 th,td{border:1px solid #cfd6e4;padding:6px 9px;text-align:left}
 th{background:#f4f6fb}
@@ -127,7 +153,15 @@ color:#586074;font-size:.8rem}
 /* Hele opgaven blev foer holdt samlet, og saa laa der en halv tom side
    efter hver. Nu er det overskriften, figuren og det enkelte
    delspoergsmaal, der ikke maa brydes - resten maa gerne loebe videre. */
-table,.linjer{break-inside:avoid;page-break-inside:avoid}
+table{break-inside:avoid;page-break-inside:avoid}
+.aflever{border:1px solid #cfd6e4;border-radius:8px;padding:10px 14px;
+margin:0 0 18px;font-size:.92rem;background:#fff}
+.aflever b{display:block;margin-bottom:5px}
+.aflever ul{margin:0;padding-left:20px}
+.aflever li{margin:0 0 4px}
+.udreg{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.95em;
+background:#f4f6fb;border:1px solid #e3e8f0;border-radius:6px;
+padding:7px 10px;margin:2px 0 4px}
 @page{size:A4;margin:14mm}
 '''
 
@@ -152,46 +186,51 @@ border:0;background:#1f6fd6;color:#fff;cursor:pointer;margin:0 0 18px}
 '''
 
 
-def linjer(n):
-    return '<div class="linjer">' + '<div class="linje"></div>' * n + '</div>'
-
+FEJL_HTML = ''.join(
+    f'<li><div class="udreg">{t}</div></li>' for t, _, _, _ in FEJL)
 
 OPGAVER = f'''
-<section><h2>Opgave A · Kvadratrødder og kvadrattal</h2>
+<section><h2>Opgave A · Eksakte svar</h2>
+<p>Et eksakt svar står på formen a√b. Din lommeregner giver dig
+{dk(A_VIS_RUND)} for √{A_VIS} — den kan ikke give dig {A_VIS_A}√{A_VIS_B}.
+Det er derfor, opgaven beder om det eksakte svar <i>og</i> om tjekket.</p>
 <ol class="spm">
-<li>Udregn: {", ".join("√" + str(n) for n in A1)}</li>
-<li>Hvilke af tallene {", ".join(str(n) for n in A2)} er kvadrattal?
-Skriv for hvert af dem, hvordan du kan se det.</li>
-<li>Et kvadrat har arealet {A3_AREAL} cm². Hvor lang er siden?
-Skriv målet på tegningen.</li>
-</ol>
-<div class="figur">{FG.kvadratrod([A3_AREAL], under=['side = ?'])}</div>
-{linjer(3)}</section>
-
-<section><h2>Opgave B · Regnereglerne</h2>
-<ol class="spm">
-<li>Udregn uden lommeregner, og vis mellemregningen:
-{"; ".join(o for o, _, _ in B1)}</li>
 <li>Forenkl, så svaret står på formen a√b:
 {", ".join("√" + str(n) for n, _, _ in B2)}</li>
-<li>Er √(16 + 9) det samme som √16 + √9? Regn begge dele ud.
-Skriv siderne på de tre kvadrater, og forklar med figuren, hvorfor
-svaret er, som det er.</li>
-</ol>
+<li>Tjek hvert af dine fire svar ved at gange op. Skriv tjekket —
+fx «{A_VIS_A}√{A_VIS_B} · {A_VIS_A}√{A_VIS_B} = {A_VIS_A} · {A_VIS_A} · {A_VIS_B} = {A_VIS} ✓».</li>
+<li>Skriv to-tre linjer om, hvorfor det eksakte svar er bedre end en
+afrunding. Hvad går tabt?</li>
+</ol></section>
+
+<section><h2>Opgave B · Find fejlen</h2>
+<p>Tre elever har regnet forkert. For <b>hver</b> af dem: skriv hvad der
+er galt, hvad det rigtige svar er, og hvilken regel der er brudt.
+Her hjælper en lommeregner dig ikke — fejlen er i fremgangsmåden.</p>
+<ol class="spm">{FEJL_HTML}</ol>
+<p>Brug figuren til at forklare den første. Arealerne lægges sammen
+(16 + 9 = 25). Hvad er siderne i de tre kvadrater — og lægges <i>de</i>
+også sammen? Skriv de tre sidelængder i dit svar.</p>
 <div class="figur">{FG.kvadratrod(
     [(16, FG.BLA), (9, FG.ORA), (25, FG.GRO)],
-    under=['side = ?', 'side = ?', 'side = ?'])}</div>
-{linjer(4)}</section>
+    titel='16, 9 og 25 i samme målestok',
+    under=['side = ?', 'side = ?', 'side = ?'])}</div></section>
 
-<section><h2>Opgave C · Rødder og potenser</h2>
+<section><h2>Opgave C · Lommeregneren som værktøj</h2>
+<p>Brug din lommeregner og et regneark. Skriv ned, <i>hvad</i> du gjorde
+— ikke kun hvad der kom ud.</p>
 <ol class="spm">
-<li>Skriv som potens: √7, ∛10, ⁴√5</li>
-<li>Skriv som rod: 36<sup>1/2</sup>, 27<sup>1/3</sup>, 16<sup>1/4</sup></li>
-<li>Udregn de tre tal fra b.</li>
-<li>Forklar med dine egne ord, hvorfor √a betyder det samme som
-a<sup>1/2</sup>. Brug gerne, at √a · √a = a.</li>
-</ol>
-{linjer(4)}</section>
+<li>Din lommeregner har ingen ∛-knap. Hvordan får du alligevel
+∛{C_KUBIK} frem? Skriv tastetrykkene, og tjek svaret ved at gange det
+med sig selv tre gange.</li>
+<li>Skriv som potens: √7, ∛10, ⁴√5. Og som rod:
+{", ".join(f"{t}<sup>1/{n}</sup>" for t, n, _ in C)}</li>
+<li>Lav i Excel en tabel med n og √n for n = 1 til {C_N}. Marker dem,
+der går glat op. Sæt tabellen ind i dit dokument, og skriv, hvad de
+markerede tal hedder.</li>
+<li>Lommeregneren siger √2 = {C_ROD2}. Gang tallet med sig selv.
+Hvad får du — og hvorfor er {C_ROD2} altså ikke svaret?</li>
+</ol></section>
 
 <section><h2>Opgave D · Gulvet</h2>
 <p>Et kvadratisk gulv har arealet {E_AREAL} m².</p>
@@ -199,13 +238,25 @@ a<sup>1/2</sup>. Brug gerne, at √a · √a = a.</li>
 <li>Hvor lang er siden? Giv svaret både <b>eksakt</b> (på formen a√b) og
 afrundet til to decimaler.</li>
 <li>Der skal sættes en liste hele vejen rundt langs de fire sider.
-Hvor mange meter liste er det?</li>
+Hvor mange meter liste er det? Svar eksakt og afrundet.</li>
 <li>Listen sælges kun i hele meter. Hvor mange skal du købe, og hvor
 meget bliver der til overs?</li>
+<li>Regn b igen, men rund siden af til to decimaler <b>først</b>, og
+gang så med 4. Sammenlign med dit eksakte svar. Hvilket af dem ville du
+stole på, hvis gulvet var ti gange så stort?</li>
 </ol>
-<div class="figur">{FG.kvadratrod([E_AREAL], under=['side = ?'])}</div>
-{linjer(4)}</section>
+<div class="figur">{FG.kvadratrod([E_AREAL], under=['areal = ' + str(E_AREAL) + ' m²'])}</div></section>
 '''
+
+AFLEVERING = (
+    '<div class="aflever"><b>Sådan afleverer du</b>'
+    '<ul><li>Ét Word-dokument. Navn og klasse øverst.</li>'
+    '<li>En overskrift pr. opgave (A, B, C, D) og delsvarene nummereret '
+    'a, b, c, d — så er det til at følge.</li>'
+    '<li><b>Vis mellemregningen.</b> Svaret alene tæller ikke. '
+    'Det er fremgangsmåden, der rettes.</li>'
+    '<li>Figurer og tabeller sættes ind fra GeoGebra eller Excel.</li>'
+    '</ul></div>')
 
 LEKTIE_HTML = (
     '<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
@@ -214,6 +265,7 @@ LEKTIE_HTML = (
     f'<p class="meta">9. klasse matematik · uge 49 · gives '
     f'{dansk_dato(DATO)}</p>'
     f'<div class="metode">{METODE}</div>'
+    f'{AFLEVERING}'
     f'{OPGAVER}'
     '<footer>Skriv altid hvad du regner, ikke kun hvad der kommer ud. '
     'Et eksakt svar på formen a√b er bedre end en afrunding, med mindre '
@@ -222,67 +274,89 @@ LEKTIE_HTML = (
 # ================================================================= rettearket
 dok(f'facit-lektier-{DATO}-roedder', 'lektier', DATO, EMNE,
     'Uge 49 · roedder.html', [
-    ('h2', 'Opgave A · Kvadratrødder og kvadrattal'),
-    ('tabel', [(f'a) √{n}', str(s), f'{s} · {s} = {n}')
-               for n, s in zip(A1, A1_SVAR)]
-     + [('b) Kvadrattal blandt ' + ', '.join(str(n) for n in A2),
-         ', '.join(str(n) for n in A2_KVADRAT),
-         '25 = 5², 36 = 6², 49 = 7². De tre andre har ingen hel rod'),
-        (f'c) Siden i et kvadrat med arealet {A3_AREAL} cm²',
-         f'{A3_SIDE} cm', f'{A3_SIDE} · {A3_SIDE} = {A3_AREAL}')]),
-    ('note', ['<b>Hvordan ser man et kvadrattal?</b> Prøv at tage roden. '
-              'Går den op i et helt tal, er det et kvadrattal. '
-              'De første er 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 — de bør '
-              'sidde fast.']),
+    ('h2', 'Opgave A · Eksakte svar'),
+    ('tabel', [(f'a) √{n}', f'{a}√{b}',
+                f'{n} = {a * a} · {b}, og √{a * a} = {a}')
+               for n, a, b in B2]
+     + [(f'b) Tjekket, fx √{B2[0][0]}',
+         f'{B2[0][1]}√{B2[0][2]} · {B2[0][1]}√{B2[0][2]} = {B2[0][0]}',
+         f'{B2[0][1]} · {B2[0][1]} · {B2[0][2]} = {B2[0][0]} ✓')]),
+    ('note', ['<b>c) Det, der går tabt.</b> En afrunding er et andet tal. '
+              f'√75 er ikke {dk(B2_RUND[75])} — gang {dk(B2_RUND[75])} med '
+              f'sig selv, og du får {dk(B2_RUND[75] ** 2, 4)}, ikke 75. '
+              'Det eksakte svar kan regnes videre på uden at blive '
+              'ringere; en afrunding kan ikke.',
+              '<b>Godkend også</b> en forklaring, der siger, at a√b '
+              'viser <i>hvilke</i> tal svaret er bygget af. 10√2 fortæller, '
+              'at der er en halvering af 200 i det — 14,14 fortæller '
+              'ingenting.']),
 
-    ('h2', 'Opgave B · Regnereglerne'),
-    ('tabel', [(f'a) {o}', str(sv), u) for o, sv, u in B1]
-     + [(f'b) √{n}', f'{a}√{b}',
-         f'{n} = {a*a} · {b}, og √{a*a} = {a}') for n, a, b in B2]
-     + [('c) √(16 + 9)', str(B3_SUM), '16 + 9 = 25, og √25 = 5'),
-        ('c) √16 + √9', str(B3_HVER), '4 + 3')]),
+    ('h2', 'Opgave B · Find fejlen'),
+    ('tabel', [(t, f'Rigtigt: {rigtigt}', forklaring)
+               for t, rigtigt, _forkert, forklaring in FEJL]),
     ('figur', (FG.kvadratrod([(16, FG.BLA), (9, FG.ORA), (25, FG.GRO)],
                              titel='Arealerne lægges sammen — '
                                    'siderne gør ikke'),
-               'Det er svaret på c. Arealerne lægger sig sammen '
-               '(16 + 9 = 25), men siderne gør ikke (4 + 3 er 7, ikke 5). '
-               'Derfor må roden aldrig deles op over et plusstykke.')),
-    ('note', ['<b>Det, der driller i b.</b> De finder et kvadrattal, men '
-              'ikke det største: √8 skrives som √4 · √2 = 2√2, ikke som '
-              '√2 · √4 og så videre. Spørg altid: kan der trækkes mere ud?',
-              '<b>Og i c.</b> Mange svarer «ja, det er det samme» uden at '
-              'regne. Lad dem regne begge tal, før de forklarer.']),
+      'Til den første: 16 + 9 = 25 holder for arealerne. Men siderne er '
+      '4, 3 og 5 — og 4 + 3 er ikke 5.')),
+    ('note', ['<b>Det er fremgangsmåden, der rettes her.</b> Et rigtigt '
+              'svar uden en forklaring på, hvilken regel der er brudt, er '
+              'ikke en hel besvarelse.',
+              '<b>Den anden fejl er den sjældne.</b> De fleste husker, at '
+              'der skal deles op — og glemmer, at det er roden af '
+              'kvadrattallet, der går ud foran. Se efter den.']),
 
-    ('h2', 'Opgave C · Rødder og potenser'),
-    ('kolonner', (['Spørgsmål', 'Svar'], [
-        ['a) √7, ∛10, ⁴√5 som potens',
-         '7<sup>1/2</sup>, 10<sup>1/3</sup>, 5<sup>1/4</sup>'],
-        ['b) 36<sup>1/2</sup>, 27<sup>1/3</sup>, 16<sup>1/4</sup> som rod',
-         '√36, ∛27, ⁴√16'],
-        ['c) Udregnet', ', '.join(str(s) for _, _, s in C)],
-        ['d) Hvorfor √a = a<sup>1/2</sup>',
-         'Fordi √a · √a = a. Skrives √a som a<sup>x</sup>, bliver '
-         'a<sup>x</sup> · a<sup>x</sup> = a<sup>2x</sup>, og det skal give '
-         'a<sup>1</sup>. Altså er 2x = 1, og x = ½.'],
-    ])),
+    ('h2', 'Opgave C · Lommeregneren som værktøj'),
+    ('tabel', [
+        (f'a) ∛{C_KUBIK}', str(C_KUBIK_SVAR),
+         f'Skriv {C_KUBIK} opløftet i (1/3). Tjek: {C_KUBIK_SVAR} · '
+         f'{C_KUBIK_SVAR} · {C_KUBIK_SVAR} = {C_KUBIK}'),
+        ('b) √7, ∛10, ⁴√5 som potens',
+         '7<sup>1/2</sup>, 10<sup>1/3</sup>, 5<sup>1/4</sup>',
+         'Den n-te rod er det samme som at opløfte i 1/n'),
+    ] + [(f'b) {t}<sup>1/{n}</sup> som rod',
+          ('√' if n == 2 else f'<sup>{n}</sup>√') + str(t) + f' = {svar}',
+          f'{svar}<sup>{n}</sup> = {t}') for t, n, svar in C]
+     + [(f'c) Går glat op fra 1 til {C_N}',
+         ', '.join(str(n) for n in C_GAAR_OP),
+         'Det er kvadrattallene'),
+        ('d) ' + C_ROD2 + ' ganget med sig selv',
+         dk(C_ROD2_KVADRAT, 9),
+         'Tæt på 2 — men ikke 2')]),
+    ('note', ['<b>a) Her er pointen, at lommeregneren ikke mangler noget.</b> '
+              'Den kan alle rødder, så snart man ved, at ∛a = a<sup>1/3</sup>. '
+              'Godkend både (1/3) og 0,333… som eksponent, men bemærk, at '
+              'den sidste er en afrunding.',
+              f'<b>c) Tabellen må gerne være et skærmklip fra Excel.</b> '
+              f'Formlen er =KVROD(A2) eller =A2^0,5. De markerede er '
+              f'{", ".join(str(n) for n in C_GAAR_OP)}.',
+              '<b>d) Det er hele svaret på, hvorfor vi skriver √2.</b> '
+              'Lommeregnerens tal er afkortet, og et afkortet tal ganget '
+              'med sig selv rammer ikke 2. Uanset hvor mange cifre den '
+              'viser, er der flere.']),
 
     ('h2', 'Opgave D · Gulvet'),
     ('tabel', [
-        (f'a) Siden, eksakt', f'{E_A}√{E_B} m',
-         f'√{E_AREAL} = √{E_A*E_A} · √{E_B} '
-         f'= {E_A}√{E_B}'),
+        ('a) Siden, eksakt', f'{E_A}√{E_B} m',
+         f'√{E_AREAL} = √{E_A * E_A} · √{E_B} = {E_A}√{E_B}'),
         ('a) Siden, afrundet', f'{dk(E_SIDE)} m',
          f'{E_A} · {dk(math.sqrt(E_B), 4)}'),
-        ('b) Liste hele vejen rundt', f'8√{E_B} m ≈ '
-         f'{dk(E_OMKREDS)} m', f'4 · {E_A}√{E_B}'),
+        ('b) Liste hele vejen rundt', f'8√{E_B} m ≈ {dk(E_OMKREDS)} m',
+         f'4 · {E_A}√{E_B}'),
         ('c) Køb i hele meter', f'{E_KOEB} m',
          f'{dk(E_OMKREDS)} rundes op. Til overs: '
          f'{dk(E_KOEB - E_OMKREDS)} m'),
+        ('d) Afrundet først', f'{dk(4 * round(E_SIDE, 2))} m',
+         f'4 · {dk(E_SIDE)} — ikke det samme som {dk(E_OMKREDS)}'),
     ]),
-    ('note', ['<b>Her falder de over afrundingen.</b> Runder man siden af '
-              'til 4,47 først og ganger med 4, får man 17,88 — og så '
-              'rækker 18 m stadig, men svaret er ikke det samme. '
-              'Regn eksakt hele vejen, og rund af til sidst.']),
+    ('note', ['<b>d) er opgavens egentlige spørgsmål.</b> Forskellen er '
+              f'kun {dk(E_OMKREDS - 4 * round(E_SIDE, 2), 4)} m her, og '
+              'begge svar fører til 18 m liste. Men fejlen vokser med '
+              'tallene: ti gange så stort gulv giver ti gange så stor '
+              'afvigelse. Regn eksakt hele vejen, og rund af til sidst.',
+              '<b>Godkend svaret, selv om de runder undervejs</b> — hvis '
+              'de selv opdager og skriver, at det er en kilde til fejl. '
+              'Det er indsigten, der tælles.']),
 ])
 
 
@@ -297,11 +371,10 @@ SIDE_HTML = (
     f'<div class="ark"><span class="uge">Uge 49 · {PERIODE}</span>'
     f'<h1>Lektier · {EMNE}</h1>'
     f'<p class="meta">9. klasse matematik · givet {dansk_dato(DATO)}</p>'
-    '<div class="felter"><span>Navn:</span><span>Klasse:</span>'
-    '<span>Dato:</span></div>'
     '<button class="printbtn" onclick="window.print()">Print opgavearket'
     '</button>'
     f'<div class="metode">{METODE}</div>'
+    f'{AFLEVERING}'
     f'{OPGAVER}'
     '<footer>Skriv altid hvad du regner, ikke kun hvad der kommer ud. '
     'Et eksakt svar på formen a√b er bedre end en afrunding, med mindre '
@@ -328,7 +401,13 @@ def skriv_lektieark():
     forbudte = ['facit', 'Facit']
     forbudte += [f'{a}√{b}' for _n, a, b in B2]        # 2√2, 3√2, 5√3
     forbudte += [f'{E_A}√{E_B}', f'8√{E_B}']           # 2√5, 8√5
-    forbudte += [f'{A3_SIDE} cm', f'{dk(E_SIDE)} m']
+    forbudte += [f'{dk(E_SIDE)} m', f'{dk(E_OMKREDS)} m']
+    # figuren i opgave B skrev foer siderne paa (√16 = 4 osv.) og gav
+    # dermed svaret til B a). Nu staar der «side = ?».
+    forbudte += ['√16 = 4', '√9 = 3', '√25 = 5']
+    # 2√3 staar MED VILJE i opgaveteksten som eksempel. Det er ikke et af
+    # svarene — der er et assert ovenfor paa, at A_VIS ikke er en af de
+    # fire, der spoerges om.
     for forbudt in forbudte:
         assert forbudt not in LEKTIE_HTML, f'{forbudt!r} staar paa arket'
         assert forbudt not in SIDE_HTML, f'{forbudt!r} staar paa den udgivne side'
