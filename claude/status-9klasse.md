@@ -118,8 +118,13 @@ stadig dækket. Det er bare ikke længere en lektie, de skal aflevere på.
 **Lektierne til uge 49 har nu været igennem fire runder i dag** — ud med
 talmængderne, væk med lommeregnerforbuddet, udtryk i kasser, og nu ud
 med potenserne. Det er ikke spild: hver runde kom af, at brugeren så
-arket med elevernes øjne. Men det siger noget om, at et lektieark bør
-vises frem, før det bygges færdigt, ikke efter.
+arket med elevernes øjne.
+
+**Det blev til en regel.** Brugeren sagde ja til, at opgavetekster
+fremover vises i Code som udkast, før der bygges lektieark, retteark og
+side. Reglen står i `CLAUDE.md` under «VIS UDKASTET, FØR DU BYGGER» og
+gælder alt, der stilles for — lektier, opgaveark og prøver, men ikke
+forklaringssider.
 
 ## Rettet 4. december 2026 · tegnsætning op ad matematik
 

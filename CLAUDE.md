@@ -49,6 +49,21 @@ Lektier er **altid** åbne opgaver — multiple choice er aldrig lektier. Intet
 udgives før den dag, lektien gives; kommende lektier ligger i `kommende/`.
 Begge mapper er udelukket i `.vercelignore`.
 
+## VIS UDKASTET, FØR DU BYGGER
+
+Et opgaveark bygges **aldrig** færdigt i ét hug. Skriv **opgaveteksten i
+Code først** — kun teksten, ingen filer — og vent på et ja. Først derefter
+bygges lektieark, retteark og side.
+
+Det gælder alt, der stilles for: lektier, opgaveark og prøver. Ikke
+forklaringssider.
+
+Aftalt 4.12.2026, efter at lektierne til uge 49 var igennem fire runder på
+én dag — talmængderne ud, lommeregnerforbuddet væk, udtrykkene i kasser,
+potenserne ud. Hver runde kostede en fuld genbygning af tre filer, fordi
+arket var færdigt, før nogen havde set opgaverne. Brugeren kan se arket med
+elevernes øjne; det kan byggescriptet ikke.
+
 ## ALTID VISUELLE EKSEMPLER
 
 Hver opgave og hver forklaring skal have en figur. Et boksplot, en sumkurve, et
