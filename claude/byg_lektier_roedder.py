@@ -250,7 +250,9 @@ stole på, hvis gulvet var ti gange så stort?</li>
 
 AFLEVERING = (
     '<div class="aflever"><b>Sådan afleverer du</b>'
-    '<ul><li>Ét Word-dokument. Navn og klasse øverst.</li>'
+    # Klassen staar ikke paa afleveringen: der afleveres i Teams, og
+    # der er den registreret i forvejen.
+    '<ul><li>Ét Word-dokument med dit navn øverst.</li>'
     '<li>En overskrift pr. opgave (A, B, C, D) og delsvarene nummereret '
     'a, b, c, d — så er det til at følge.</li>'
     '<li><b>Vis mellemregningen.</b> Svaret alene tæller ikke. '
