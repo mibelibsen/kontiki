@@ -24,6 +24,12 @@ emnet i stedet for at forbyde den.
 Og der afleveres i Word, saa skrivelinjerne og tegnepladserne er vaek.
 Arket er en opgavetekst, ikke en blanket.
 
+**Regel for tegnsaetning i opgaveteksten.** Saet aldrig flere udtryk paa
+stribe adskilt af komma eller semikolon, og saet aldrig et kolon lige
+foran matematik: ungerne kan ikke se forskel paa et skilletegn og et
+regnetegn, naar de staar side om side. Brug `udtryk()`, som giver hvert
+udtryk sin egen kasse. Divisionstegn skrives `/`, aldrig `:`.
+
     python3 claude/byg_lektier_roedder.py
 """
 import math
@@ -159,6 +165,10 @@ margin:0 0 18px;font-size:.92rem;background:#fff}
 .aflever b{display:block;margin-bottom:5px}
 .aflever ul{margin:0;padding-left:20px}
 .aflever li{margin:0 0 4px}
+.udtryk{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 2px}
+.udtryk span{font-family:Consolas,"SF Mono",Menlo,monospace;
+font-size:1.05em;background:#f4f6fb;border:1px solid #cfd6e4;
+border-radius:7px;padding:6px 13px;white-space:nowrap}
 .udreg{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.95em;
 background:#f4f6fb;border:1px solid #e3e8f0;border-radius:6px;
 padding:7px 10px;margin:2px 0 4px}
@@ -186,6 +196,24 @@ border:0;background:#1f6fd6;color:#fff;cursor:pointer;margin:0 0 18px}
 '''
 
 
+def udtryk(*dele):
+    """Hvert matematisk udtryk i sin egen kasse.
+
+    Udtrykkene stod foer som en stribe adskilt af komma eller semikolon,
+    med et kolon lige foran: «... paa formen a√b: √8, √18, √75, √200».
+    Brugeren meldte 4.12., at kolon, semikolon og divisionstegn floed
+    sammen for ungerne — og det er rigtigt: tegnsaetning og regnetegn
+    ligner hinanden, naar de staar side om side i en formel.
+
+    Loesningen er ikke et andet skilletegn, men INGEN skilletegn:
+    kasserne skiller udtrykkene ad, og saa kan ingen streg laeses som
+    en regneoperation.
+    """
+    assert dele, 'der skal vaere mindst ét udtryk'
+    return ('<div class="udtryk">'
+            + ''.join(f'<span>{d}</span>' for d in dele) + '</div>')
+
+
 FEJL_HTML = ''.join(
     f'<li><div class="udreg">{t}</div></li>' for t, _, _, _ in FEJL)
 
@@ -195,8 +223,8 @@ OPGAVER = f'''
 {dk(A_VIS_RUND)} for √{A_VIS} — den kan ikke give dig {A_VIS_A}√{A_VIS_B}.
 Det er derfor, opgaven beder om det eksakte svar <i>og</i> om tjekket.</p>
 <ol class="spm">
-<li>Forenkl, så svaret står på formen a√b:
-{", ".join("√" + str(n) for n, _, _ in B2)}</li>
+<li>Forenkl hvert af disse tal, så svaret står på formen a√b.
+{udtryk(*["√" + str(n) for n, _, _ in B2])}</li>
 <li>Tjek hvert af dine fire svar ved at gange op. Skriv tjekket —
 fx «{A_VIS_A}√{A_VIS_B} · {A_VIS_A}√{A_VIS_B} = {A_VIS_A} · {A_VIS_A} · {A_VIS_B} = {A_VIS} ✓».</li>
 <li>Skriv to-tre linjer om, hvorfor det eksakte svar er bedre end en
@@ -223,8 +251,10 @@ også sammen? Skriv de tre sidelængder i dit svar.</p>
 <li>Din lommeregner har ingen ∛-knap. Hvordan får du alligevel
 ∛{C_KUBIK} frem? Skriv tastetrykkene, og tjek svaret ved at gange det
 med sig selv tre gange.</li>
-<li>Skriv som potens: √7, ∛10, ⁴√5. Og som rod:
-{", ".join(f"{t}<sup>1/{n}</sup>" for t, n, _ in C)}</li>
+<li>Skriv hvert af disse som en potens.
+{udtryk('√7', '∛10', '⁴√5')}</li>
+<li>Skriv hvert af disse som en rod.
+{udtryk(*[f"{t}<sup>1/{n}</sup>" for t, n, _ in C])}</li>
 <li>Lav i Excel en tabel med n og √n for n = 1 til {C_N}. Marker dem,
 der går glat op. Sæt tabellen ind i dit dokument, og skriv, hvad de
 markerede tal hedder.</li>

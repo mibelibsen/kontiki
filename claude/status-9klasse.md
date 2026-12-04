@@ -102,6 +102,32 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Rettet 4. december 2026 · tegnsætning op ad matematik
+
+Brugeren: «kolon, semikolon og divisionstegn flyder sammen for børnene
+her». Det holdt. Opgaverne stillede flere udtryk på stribe, adskilt af
+komma, med et kolon lige foran matematikken:
+
+> Forenkl, så svaret står på formen a√b**:** √8**,** √18**,** √75
+
+Et kolon, et semikolon og et divisionstegn ligner hinanden, når de står
+side om side med regnetegn. **Løsningen er ikke et andet skilletegn, men
+intet skilletegn:** ny hjælper `udtryk()` sætter hvert udtryk i sin egen
+kasse, så der ikke er en eneste streg tilbage, der kan læses som en
+regneoperation. Opgave C b er samtidig delt i to (skriv som potens ·
+skriv som rod), så en delopgave kun beder om én ting.
+
+Reglen står nu i byggescriptets dokumentation: ingen udtryk på stribe,
+intet kolon lige foran matematik, og divisionstegn skrives `/`, aldrig
+`:`.
+
+**Og en fejlmåling, jeg selv lavede:** mit tjek af den live side hentede
+en «Vercel Security Checkpoint»-side i stedet for sitet og rapporterede
+derfor, at ingen overskrifter fandtes. Det så ud som et fund og var en
+måling af ingenting. Et `curl` mod 321flyv.com kan ramme bot-værnet —
+sammenlign altid byte for byte mod den byggede fil, og tjek at svaret
+overhovedet er siden, før indholdet vurderes.
+
 ## Skrevet om 4. december 2026 · lektierne til uge 49
 
 Brugeren havde to indvendinger, og begge holdt:
