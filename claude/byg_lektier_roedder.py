@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Bygger lektiearket og rettearket til uge 49 — Roedder og talmaengder.
+"""Bygger lektiearket og rettearket til uge 49 — Kvadratroedder.
+
+Opgave D om talmaengder er taget ud 4.12. paa brugerens anmodning;
+talmaengderne har faaet deres egen side og gennemgaas fredag. Det,
+der var opgave E, hedder nu D.
 
   lektieark/lektier-2026-11-30-roedder.pdf        uddeles, uden facit
   facit/facit-lektier-2026-11-30-roedder.pdf      retteark, maa aldrig udgives
@@ -9,7 +13,7 @@ Begge mapper er udelukket i .vercelignore.
 **Kun aabne opgaver.** Ingen afkrydsning - det er reglen for lektier i
 dette fag. Hvert svar regnes efter her i filen med math og Fraction, foer
 der skrives noget. Opgaverne har tegnepladser: kvadrater med arealet paa
-og siden aaben, og talmaengdekasserne tomme.
+og siden aaben.
 
     python3 claude/byg_lektier_roedder.py
 """
@@ -26,7 +30,7 @@ import figurer as FG                                            # noqa: E402
 from facit import byg, dansk_dato, dok                          # noqa: E402
 
 DATO = '2026-11-30'
-EMNE = 'Rødder og talmængder'
+EMNE = 'Kvadratrødder'
 LEKTIEARK = os.path.join(ROD, 'lektieark', f'lektier-{DATO}-roedder.pdf')
 METODE = ('Lav udregninger i Word med Geogebra eller Excel og vis din '
           'metode.')
@@ -82,20 +86,6 @@ C = [(36, 2, 6), (27, 3, 3), (16, 4, 2)]
 for tal, n, svar in C:
     assert svar ** n == tal, (tal, n, svar)
 
-D_TAL = [
-    ('12', 'ℕ ℤ ℚ ℝ', 'Et tælletal.'),
-    ('−7', 'ℤ ℚ ℝ', 'Negativt, så ikke naturligt.'),
-    ('0', 'ℤ ℚ ℝ',
-     'Nul er helt, men ikke et tælletal.'),
-    ('⅔', 'ℚ ℝ', 'En brøk.'),
-    ('0,25', 'ℚ ℝ', '= ¼, altså en brøk.'),
-    ('√36', 'ℕ ℤ ℚ ℝ',
-     '√36 = 6. Rodtegnet gør ikke tallet irrationalt.'),
-    ('√5', 'ℝ', 'Kan ikke skrives som brøk.'),
-    ('π', 'ℝ', 'Heller ikke en brøk.'),
-]
-assert math.isqrt(36) == 6 and F(25, 100) == F(1, 4)
-assert math.isqrt(5) ** 2 != 5          # √5 gaar ikke op
 
 E_AREAL = 20
 E_A, E_B = forenkl(E_AREAL)
@@ -141,18 +131,29 @@ table,.linjer{break-inside:avoid;page-break-inside:avoid}
 @page{size:A4;margin:14mm}
 '''
 
+# Kun til den udgivne side. PDF'en til uddeling skal ikke have knapper og
+# udfyldningsfelter paa skaermen - den har papiret.
+WCSS = '''
+body{background:#eef1f7;padding:18px 14px 40px}
+.ark{background:#fff;max-width:820px;padding:26px 30px 30px;
+border-radius:14px;box-shadow:0 1px 3px rgba(20,30,60,.10)}
+.uge{display:inline-block;font-size:.76rem;font-weight:700;
+letter-spacing:.05em;text-transform:uppercase;color:#1f6fd6;
+background:#eaf2fd;border-radius:999px;padding:5px 11px;margin:0 0 10px}
+.felter{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+.felter span{flex:1;min-width:150px;border-bottom:1px solid #cfd6e4;
+padding:0 0 6px;color:#586074;font-size:.9rem}
+.printbtn{font:600 .95rem/1 inherit;padding:11px 18px;border-radius:10px;
+border:0;background:#1f6fd6;color:#fff;cursor:pointer;margin:0 0 18px}
+@media print{body{background:#fff;padding:0}
+ .ark{box-shadow:none;border-radius:0;padding:0;max-width:none}
+ .printbtn{display:none}}
+@media(max-width:560px){.ark{padding:20px 16px 24px}}
+'''
+
 
 def linjer(n):
     return '<div class="linjer">' + '<div class="linje"></div>' * n + '</div>'
-
-
-def tomt_skema():
-    r = ['<table><tr><th>Tal</th><th>ℕ</th><th>ℤ</th>'
-         '<th>ℚ</th><th>ℝ</th></tr>']
-    for t, _, _ in D_TAL:
-        r.append(f'<tr><td class="ud">{t}</td><td></td><td></td>'
-                 f'<td></td><td></td></tr>')
-    return ''.join(r) + '</table>'
 
 
 OPGAVER = f'''
@@ -192,24 +193,7 @@ a<sup>1/2</sup>. Brug gerne, at √a · √a = a.</li>
 </ol>
 {linjer(4)}</section>
 
-<section><h2>Opgave D · Talmængderne</h2>
-<ol class="spm">
-<li>Sæt kryds i skemaet ved hver mængde, tallet hører til.</li>
-</ol>
-{tomt_skema()}
-<ol class="spm" start="2">
-<li>Giv et eksempel på et tal, der er rationalt, men ikke et helt tal.
-Og et, der er reelt, men ikke rationalt.</li>
-<li>Passer påstanden «alle tal med rodtegn er irrationale»?
-Giv et modeksempel, hvis den ikke gør.</li>
-<li>Skriv to tal ind i hver kasse på tegningen.</li>
-</ol>
-<div class="figur">{FG.talmaengder([
-    ('ℕ', 'naturlige tal', ''), ('ℤ', 'hele tal', ''),
-    ('ℚ', 'rationale tal', ''), ('ℝ', 'reelle tal', '')])}</div>
-{linjer(3)}</section>
-
-<section><h2>Opgave E · Gulvet</h2>
+<section><h2>Opgave D · Gulvet</h2>
 <p>Et kvadratisk gulv har arealet {E_AREAL} m².</p>
 <ol class="spm">
 <li>Hvor lang er siden? Giv svaret både <b>eksakt</b> (på formen a√b) og
@@ -237,7 +221,7 @@ LEKTIE_HTML = (
 
 # ================================================================= rettearket
 dok(f'facit-lektier-{DATO}-roedder', 'lektier', DATO, EMNE,
-    'Uge 49 · roedder-og-talmaengder.html', [
+    'Uge 49 · roedder.html', [
     ('h2', 'Opgave A · Kvadratrødder og kvadrattal'),
     ('tabel', [(f'a) √{n}', str(s), f'{s} · {s} = {n}')
                for n, s in zip(A1, A1_SVAR)]
@@ -282,26 +266,7 @@ dok(f'facit-lektier-{DATO}-roedder', 'lektier', DATO, EMNE,
          'a<sup>1</sup>. Altså er 2x = 1, og x = ½.'],
     ])),
 
-    ('h2', 'Opgave D · Talmængderne'),
-    ('kolonner', (['Tal', 'Ligger i', 'Hvorfor'],
-                  [[t, m, n] for t, m, n in D_TAL])),
-    ('figur', (FG.talmaengder([
-        ('ℕ', 'naturlige tal', '1, 2, 3, 17, 100'),
-        ('ℤ', 'hele tal', '−3, −2, −1, 0 og alle ℕ'),
-        ('ℚ', 'rationale tal', '⅔, 0,25, −½ og alle ℤ'),
-        ('ℝ', 'reelle tal', '√5, π — og alle de andre')]),
-      'Svaret på d. Kasserne ligger inden i hinanden: et naturligt tal er '
-      'også helt, rationalt og reelt.')),
-    ('note', ['<b>b)</b> Fx ⅔ eller 0,25 — rationalt, men ikke helt. '
-              'Og √5 eller π — reelt, men ikke rationalt.',
-              '<b>c) Påstanden er forkert.</b> √36 = 6 er både naturligt og '
-              'rationalt. Modeksemplet er nok til at vælte påstanden — det '
-              'er pointen med et modeksempel.',
-              '<b>Bemærk:</b> 0 regnes her <b>ikke</b> med til de naturlige '
-              'tal. Det er den aftale, siden bruger — nogle bøger gør det '
-              'modsatte, og så skal det siges højt.']),
-
-    ('h2', 'Opgave E · Gulvet'),
+    ('h2', 'Opgave D · Gulvet'),
     ('tabel', [
         (f'a) Siden, eksakt', f'{E_A}√{E_B} m',
          f'√{E_AREAL} = √{E_A*E_A} · √{E_B} '
@@ -321,6 +286,35 @@ dok(f'facit-lektier-{DATO}-roedder', 'lektier', DATO, EMNE,
 ])
 
 
+SIDE = os.path.join(ROD, 'lektier-uge49-roedder.html')
+PERIODE = '30.11 – 04.12'
+
+SIDE_HTML = (
+    '<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    f'<title>Lektier · uge 49 · {EMNE}</title>'
+    f'<style>{LCSS}{WCSS}</style></head><body>'
+    f'<div class="ark"><span class="uge">Uge 49 · {PERIODE}</span>'
+    f'<h1>Lektier · {EMNE}</h1>'
+    f'<p class="meta">9. klasse matematik · givet {dansk_dato(DATO)}</p>'
+    '<div class="felter"><span>Navn:</span><span>Klasse:</span>'
+    '<span>Dato:</span></div>'
+    '<button class="printbtn" onclick="window.print()">Print opgavearket'
+    '</button>'
+    f'<div class="metode">{METODE}</div>'
+    f'{OPGAVER}'
+    '<footer>Skriv altid hvad du regner, ikke kun hvad der kommer ud. '
+    'Et eksakt svar på formen a√b er bedre end en afrunding, med mindre '
+    'opgaven selv beder om decimaler. '
+    '<a href="roedder.html">Kvadratrødder</a> · '
+    '<a href="matematik.html">Matematik</a></footer></div></body></html>')
+
+
+def skriv_side():
+    open(SIDE, 'w', encoding='utf-8').write(SIDE_HTML)
+    print('skrevet: ', os.path.relpath(SIDE, ROD))
+
+
 def skriv_lektieark():
     os.makedirs(os.path.dirname(LEKTIEARK), exist_ok=True)
     h = LEKTIEARK.replace('.pdf', '.html')
@@ -337,9 +331,11 @@ def skriv_lektieark():
     forbudte += [f'{A3_SIDE} cm', f'{dk(E_SIDE)} m']
     for forbudt in forbudte:
         assert forbudt not in LEKTIE_HTML, f'{forbudt!r} staar paa arket'
+        assert forbudt not in SIDE_HTML, f'{forbudt!r} staar paa den udgivne side'
     print('skrevet: ', os.path.relpath(LEKTIEARK, ROD))
 
 
 if __name__ == '__main__':
     skriv_lektieark()
+    skriv_side()
     byg(f'facit-lektier-{DATO}-roedder')

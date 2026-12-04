@@ -1,6 +1,6 @@
 # Arbejdslog · 9. klasse-sitet
 
-Sidst opdateret: 2026-12-02
+Sidst opdateret: 2026-12-04
 
 Læs denne fil først i en ny session, og opdatér den til sidst.
 
@@ -101,6 +101,29 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Lavet 4. december 2026 · talmængder ud af lektierne, og lektierne udgivet
+
+**Opgave D om talmængder er taget ud** af både lektiearket
+(`lektieark/lektier-2026-11-30-roedder.pdf`) og rettearket. Talmængderne
+har fået deres egen side og gennemgås i dag, fredag — de hørte ikke
+hjemme i en lektie, der blev givet mandag. Det, der var opgave E
+(Gulvet), hedder nu D, så arket har A-D. Emnet hedder `Kvadratrødder`
+i stedet for `Rødder og talmængder`, og rettearkets henvisning peger nu
+på `roedder.html`.
+
+**Lektierne er udgivet** som `lektier-uge49-roedder.html` med kort på
+matematikforsiden — samme mønster som uge 33, 34, 36, 38, 39 og 44.
+Siden bygges af de samme `OPGAVER` som PDF'en, så de to ikke kan drive
+fra hinanden: PDF'en til uddeling og siden på nettet er ét sted i koden.
+Web-udgaven lægger kun sidens chrome ovenpå — ugemærkat, felter til
+navn, klasse og dato, printknap og links tilbage til kvadratrødderne og
+matematik.
+
+**Vagten mod facit er udvidet** til også at gælde den udgivne side.
+Listen over forbudte strenge bygges stadig af de svar, der faktisk er
+regnet i scriptet — nu kontrolleres både `LEKTIE_HTML` og `SIDE_HTML`
+mod den.
 
 ## Lavet 2. december 2026 · plakat, tidsstyret udgivelse og regnearksgrafik
 
