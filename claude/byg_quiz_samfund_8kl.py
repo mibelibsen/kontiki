@@ -124,19 +124,22 @@ DEL_C = [
   1, 'Folketinget: «Ministre i regeringen» (tilgået 9. december 2026). '
   'Regeringen dannet 3. juni 2026',
   'https://www.ft.dk/da/medlemmer/regeringen', 'tjek'),
- ('Hvad hedder den nye fond, regeringen vil oprette til forebyggelse?',
+ ('I regeringsgrundlaget vil regeringen oprette en ny fond, der skal '
+  'støtte forebyggelse. Hvad hedder den?',
   ['Sundhedsfonden', 'Forebyggelsesfonden', 'Folkesundhedspuljen',
    'Den Nationale Sundhedsfond'], 1,
   RG + ', s. 29: «Etablere en ny Forebyggelsesfond, der skal understøtte '
   'investeringer i forebyggelse med dokumenteret effekt»', RG_URL, 'pdf'),
- ('Hvem får vederlagsfri tandpleje først — og hvornår?',
+ ('Regeringsgrundlaget har som mål, at tandpleje på sigt bliver gratis '
+  'for hele befolkningen. Hvem får det først, og fra hvornår?',
   ['Alle under 25 fra 2026',
    'Førtidspensionister og udsatte grupper fra 2027',
    'Folkepensionister fra 2028',
    'Hele befolkningen fra 2030'], 1,
   RG + ', s. 33: «Indfasningen påbegyndes fra 2027, hvor '
   'førtidspensionister og udsatte grupper … omfattes»', RG_URL, 'pdf'),
- ('Hvad gjorde Folketinget i december 2023 om tilskud til fedmemedicin?',
+ ('I december 2023 behandlede Folketinget et forslag fra Dansk '
+  'Folkeparti om tilskud til fedmemedicin. Hvad endte det med?',
   ['Indførte tilskud med det samme',
    'Vedtog V 23 om at afvente Lægemiddelstyrelsens vurdering',
    'Forbød Wegovy',
@@ -213,7 +216,7 @@ DEL_C = [
   'Venstre: «Sundhedspolitik» (tilgået 9. december 2026): «Patienterne '
   'skal have klare rettigheder – såsom behandlingsgarantien …»',
   'https://www.venstre.dk/politik/politik-a-aa/sundhedspolitik', 'ok'),
- ('Hvad er «kronikerpakker»?',
+ ('Med sundhedsreformen indføres «kronikerpakker». Hvad er det?',
   ['Et tilskud til medicin',
    'Faste pakkeforløb for kroniske sygdomme, inspireret af kræftpakkerne',
    'En sundhedsforsikring',
@@ -232,7 +235,7 @@ DEL_C = [
   'SF: «Sundhed» (tilgået 9. december 2026): «Alle mennesker har ret til '
   'et sundhedsvæsen af høj kvalitet – uanset indkomst, uddannelse eller '
   'postnummer.»', 'https://sf.dk/det-vil-vi/sundhed/', 'ok'),
- ('Hvad vil Radikale Venstre sætte mere fokus på?',
+ ('Hvad vil Radikale Venstre sætte mere fokus på i sundhedspolitikken?',
   ['Flere sengepladser',
    'Forebyggelse — bl.a. gratis, sund skolemad til alle børn',
    'Flere privathospitaler',
@@ -254,14 +257,20 @@ DEL_C = [
   'https://danmarksdemokraterne.dk/forside/sundhed/', 'ok'),
 ]
 
-DELE = [('A', 'Tilskud til vægttabsmedicin', DEL_A),
-        ('B', 'Politisk ideologi', DEL_B),
-        ('C', 'Partiernes sundhedspolitik', DEL_C)]
+# Fjerde felt er en kort ramme over delen. Del C kraever den: man kan
+# ikke spoerge «hvem faar tandpleje foerst» uden foerst at sige, hvis
+# plan det er.
+DELE = [('A', 'Tilskud til vægttabsmedicin', '', DEL_A),
+        ('B', 'Politisk ideologi', '', DEL_B),
+        ('C', 'Partiernes sundhedspolitik',
+         'Spørgsmål 16-19 handler om <b>regeringens eget program</b> — '
+         'regeringsgrundlaget fra juni 2026. Spørgsmål 20-30 handler om, '
+         'hvad de <b>enkelte partier</b> mener.', DEL_C)]
 
 # ---------------------------------------------------------------- vagterne
-ALLE = [s for _, _, liste in DELE for s in liste]
+ALLE = [s for _, _, _, liste in DELE for s in liste]
 assert len(ALLE) == 30, len(ALLE)
-assert [len(l) for _, _, l in DELE] == [10, 5, 15]
+assert [len(l) for _, _, _, l in DELE] == [10, 5, 15]
 for _spm, _valg, _rigtig, _kilde, _url, _st in ALLE:
     assert len(_valg) == 4, _spm
     assert len(set(_valg)) == 4, f'to ens svarmuligheder: {_spm}'
@@ -289,8 +298,8 @@ def _blandet(liste):
     return ud
 
 
-DELE = [(b, n, _blandet(l)) for b, n, l in DELE]
-ALLE = [s for _, _, liste in DELE for s in liste]
+DELE = [(b, n, r, _blandet(l)) for b, n, r, l in DELE]
+ALLE = [s for _, _, _, liste in DELE for s in liste]
 
 # Ingen placering maa dominere: med 30 spoergsmaal og fire pladser er
 # fire forekomster af hver et rimeligt gulv.
@@ -322,6 +331,7 @@ border-radius:8px;padding:9px 13px;margin:0 0 14px;font-size:.9rem}
 color:#586074;font-size:.88rem}
 h2{font-size:1.02rem;margin:16px 0 7px;padding-bottom:3px;
 border-bottom:2px solid #1f6fd6;break-after:avoid;page-break-after:avoid}
+.ramme{margin:0 0 8px;color:#586074;font-size:.88rem}
 .spm{margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
 .spm>p{margin:0 0 4px;font-weight:600}
 .nr{display:inline-block;min-width:1.5em;color:#1f6fd6}
@@ -353,8 +363,10 @@ padding:9px 13px;margin:0 0 14px;font-size:.88rem}
 def ark(svar):
     nr = 0
     ud = []
-    for bogstav, navn, liste in DELE:
+    for bogstav, navn, ramme, liste in DELE:
         ud.append(f'<h2>Del {bogstav} · {html.escape(navn)}</h2>')
+        if ramme:
+            ud.append(f'<p class="ramme">{ramme}</p>')
         for spm, valg, rigtig, kilde, url, st in liste:
             nr += 1
             ud.append(f'<div class="spm"><p><span class="nr">{nr}.</span>'
@@ -491,11 +503,16 @@ def docx(svar):
         v.add_run('Der er præcis ét rigtigt svar.')
 
     nr = 0
-    for bogstav, navn, liste in DELE:
+    for bogstav, navn, ramme, liste in DELE:
         h = d.add_paragraph()
         hr = h.add_run(f'Del {bogstav} · {navn}')
         hr.bold, hr.font.size = True, Pt(12)
         h.paragraph_format.space_before = Pt(12)
+        if ramme:
+            rp = d.add_paragraph()
+            rr = rp.add_run(_ren(ramme))
+            rr.font.size, rr.italic = Pt(9.5), True
+            rr.font.color.rgb = RGBColor(0x58, 0x60, 0x74)
         for spm, valg, rigtig, kilde, url, st in liste:
             nr += 1
             p = d.add_paragraph()
