@@ -102,6 +102,45 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 9. december 2026 · quiz til 8. klasse, og en sammenligning med Gemini
+
+Brugeren har fået en 8. klasse og ville have en skriftlig, printbar quiz om
+Wegovy-teksten: 10 spørgsmål om teksten, 5 om ideologi, 15 om konkret
+partipolitik, med svarark med kilder.
+
+**Vi lod Gemini og mig lave den samme opgave og sammenlignede.** Jeg skrev
+en neutral prompt til Gemini med link til teksten og samme kildekrav.
+**Gemini vandt**, og det er værd at skrive ned hvorfor:
+
+- 14 kildelinks. 11 svarede 200; de tre var botværn på ft.dk og
+  enhedslisten.dk, ikke døde links.
+- **9 af 9 testbare citater stod ordret på de levende sider** — tjekket
+  med curl og tekstsøgning. Heller ikke «FriHospitaler», som jeg havde
+  udpeget som den mest sandsynlige hallucination, var opdigtet.
+- Begge citater fra regeringsgrundlaget stod i PDF'en, og `stm.dk`-linket
+  var byte for byte samme fil som regeringen.dk.
+- Rigtig regering, og meget bredere partidækning end min egen: syv partier
+  mod mine tre oppositionspartier.
+
+**Hvorfor jeg tabte:** jeg har ingen hentetool i denne session. Jeg måtte
+gå gennem en underagent, der kun kunne gengive 125 tegn ad gangen fra
+partisiderne. Min dækning blev derfor skæv — grundig på regeringsgrundlaget,
+som jeg kunne læse selv, tynd på oppositionen. **Det var en større
+begrænsning, end jeg vurderede på forhånd.** Og af de syv indvendinger, jeg
+rejste mod Geminis ark, holdt kun to, da jeg tjekkede dem efter.
+
+**Filerne ligger i `vejledning/`** som både .docx og .pdf. Mappen er
+udelukket i `.vercelignore`, så de kommer ikke på 321flyv.com.
+
+**Repoet er offentligt, og det blev rejst og afgjort.** Et push gør både
+quiz og svarark læsbare på GitHub. Brugerens svar: «Det er bare et papir.
+Det er ikke den store hemmelighed.» Afgjort — rejs det ikke igen for denne
+quiz.
+
+**Lært:** når en opgave står og falder med at kunne åbne kilder, er
+værktøjsadgang vigtigere end formuleringsevne. Og en mistanke om en
+hallucination er ikke et fund — den skal efterprøves, før den siges højt.
+
 ## Lavet 9. december 2026 · regel 6 på rødder-siden: rødder af decimaltal
 
 Brugeren spurgte, hvordan man finder kvadratroden af 1 med decimaltal.
