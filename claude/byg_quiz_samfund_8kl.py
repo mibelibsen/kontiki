@@ -13,6 +13,10 @@ herfra, se arbejdsloggen). Brugeren bad 9.12. om multiple choice.
 **Multiple choice er tilladt her** — reglen om kun aabne opgaver gaelder
 lektier, og det her er en quiz.
 
+Quizzen er en **test af, hvad de husker** fra forloebet i sidste uge.
+Eleverne har ikke teksten foran sig, og arket beder dem derfor ikke om
+at slaa op i den. Laereren gennemgaar resultaterne bagefter.
+
 Kildernes status er kontrolleret 9.12.2026 med curl og tekstsoegning:
 11 af 14 links svarede 200, og 9 af 9 testbare citater stod ordret paa
 siden. ft.dk og enhedslisten.dk afviser maskinel hentning; de er
@@ -248,7 +252,8 @@ DEL_C = [
   'https://danmarksdemokraterne.dk/forside/sundhed/', 'ok'),
 ]
 
-DELE = [('A', 'Teksten', DEL_A), ('B', 'Politisk ideologi', DEL_B),
+DELE = [('A', 'Tilskud til vægttabsmedicin', DEL_A),
+        ('B', 'Politisk ideologi', DEL_B),
         ('C', 'Partiernes sundhedspolitik', DEL_C)]
 
 # ---------------------------------------------------------------- vagterne
@@ -377,8 +382,8 @@ ELEV = (
     '<p class="meta">Samfundsfag · 8. klasse · 30 spørgsmål</p>'
     '<div class="felter"><span>Navn:</span><span>Dato:</span></div>'
     '<div class="vejl"><b>Sæt ét kryds ved hvert spørgsmål.</b> '
-    'Der er præcis ét rigtigt svar. Brug elevteksten «Skal staten betale '
-    'for vægttabsmedicin?» til Del A.</div>'
+    'Der er præcis ét rigtigt svar. Svar ud fra det, du husker fra '
+    'forløbet — du skal ikke slå op i teksten.</div>'
     + ark(False) +
     '<footer>Gæt hellere end at lade et felt stå tomt — der trækkes ikke '
     'fra for forkerte svar.</footer></div></body></html>')
