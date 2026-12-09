@@ -51,12 +51,14 @@ DEL_A = [
    'Ca. 29 % med grundskole mod 11-18 % med en videregående uddannelse',
    'Omvendt — flest blandt de højtuddannede',
    'Lige mange i alle uddannelsesgrupper'], 1, TEKST, '', 'tekst'),
- ('Hvad menes der med, at «kroppen bliver en markør for klasse»?',
-  ['At overvægt skyldes dovenskab',
-   'At overvægt følger levevilkår, men stadig regnes som den enkeltes '
-   'eget ansvar',
-   'At tynde mennesker tjener mere',
-   'At BMI er et mål for social status'], 1, TEKST, '', 'tekst'),
+ ('Teksten skriver, at «kroppen bliver en markør for klasse». '
+  'Hvad betyder det?',
+  ['At overvægt skyldes manglende viljestyrke',
+   'At overvægt er en social markør for lav socioøkonomisk status — '
+   'klasse kan aflæses på kroppen',
+   'At overvægt rammer tilfældigt på tværs af uddannelse og indkomst',
+   'At læger bruger BMI til at måle, hvor rig en patient er'], 1,
+  TEKST, '', 'tekst'),
  ('Hvad koster en årsbehandling med Wegovy uden tilskud?',
   ['2.993 kr.', '9.937 kr.', '29.937 kr.', '82.020 kr.'], 2, TEKST, '',
   'tekst'),
