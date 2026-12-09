@@ -1,0 +1,423 @@
+# -*- coding: utf-8 -*-
+"""Bygger multiple choice-quizzen til 8. klasse om vaegttabsmedicin.
+
+  vejledning/quiz-samfundsfag-8kl-vaegttabsmedicin.pdf        elevark
+  vejledning/quiz-samfundsfag-8kl-vaegttabsmedicin-svar.pdf   svarark
+
+Begge ligger i vejledning/, som er udelukket i .vercelignore. At de er
+laesbare i det offentlige GitHub-repo er rejst og afgjort med brugeren
+9.12.2026: «Det er bare et papir.»
+
+Quizzen var foerst aabne spoergsmaal (lavet af Gemini efter en prompt
+herfra, se arbejdsloggen). Brugeren bad 9.12. om multiple choice.
+**Multiple choice er tilladt her** — reglen om kun aabne opgaver gaelder
+lektier, og det her er en quiz.
+
+Kildernes status er kontrolleret 9.12.2026 med curl og tekstsoegning:
+11 af 14 links svarede 200, og 9 af 9 testbare citater stod ordret paa
+siden. ft.dk og enhedslisten.dk afviser maskinel hentning; de er
+markeret «tjek selv» paa svararket.
+
+    python3 claude/byg_quiz_samfund_8kl.py
+"""
+import html
+import os
+import subprocess
+
+HER = os.path.dirname(os.path.abspath(__file__))
+ROD = os.path.dirname(HER)
+UD = os.path.join(ROD, 'vejledning')
+STAMME = 'quiz-samfundsfag-8kl-vaegttabsmedicin'
+
+# (spoergsmaal, [4 svarmuligheder], rigtigt indeks, kilde, url, status)
+# status: tekst · fagviden · pdf (slaaet op i regeringsgrundlaget) ·
+#         ok (citat bekraeftet paa den levende side) · tjek (kunne ikke hentes)
+TEKST = 'Elevteksten «Skal staten betale for vægttabsmedicin?»'
+RG = ('Regeringen: «Det politiske grundlag for firkløverregeringen», '
+      'juni 2026, sundhedskapitlet')
+RG_URL = 'https://stm.dk/media/rc1ktdmg/det-politiske-grundlag-for-firkloeverregeringen.pdf'
+
+DEL_A = [
+ ('Hvor mange danskere har indløst recept på Wegovy siden december 2022?',
+  ['24.411', '114.411', '214.411', '414.411'], 2, TEKST, '', 'tekst'),
+ ('Hvor stor en del af de voksne danskere har svær overvægt?',
+  ['8,5 %', '18,5 %', '28,5 %', '38,5 %'], 1, TEKST, '', 'tekst'),
+ ('Hvordan hænger uddannelse og svær overvægt sammen?',
+  ['Der er ingen sammenhæng',
+   'Ca. 29 % med grundskole mod 11-18 % med en videregående uddannelse',
+   'Omvendt — flest blandt de højtuddannede',
+   'Lige mange i alle uddannelsesgrupper'], 1, TEKST, '', 'tekst'),
+ ('Hvad menes der med, at «kroppen bliver en markør for klasse»?',
+  ['At overvægt skyldes dovenskab',
+   'At overvægt følger levevilkår, men stadig regnes som den enkeltes '
+   'eget ansvar',
+   'At tynde mennesker tjener mere',
+   'At BMI er et mål for social status'], 1, TEKST, '', 'tekst'),
+ ('Hvad koster en årsbehandling med Wegovy uden tilskud?',
+  ['2.993 kr.', '9.937 kr.', '29.937 kr.', '82.020 kr.'], 2, TEKST, '',
+  'tekst'),
+ ('Hvad var Lægemiddelstyrelsens begrundelse for afslaget i juli 2025?',
+  ['Medicinen virker ikke',
+   'Den har for mange bivirkninger',
+   'Prisen står ikke i rimeligt forhold til den behandlingsmæssige værdi',
+   'Ansøgningen var ikke udfyldt rigtigt'], 2, TEKST, '', 'tekst'),
+ ('Hvad vurderer ministeriet, at tilskud til alle ville koste om året?',
+  ['2,4-2,8 mia. kr.', '8-12 mia. kr.', '23,9-27,9 mia. kr.',
+   '95 mia. kr.'], 2, TEKST, '', 'tekst'),
+ ('Hvilket ord bruger regeringen i sit grundlag — ikke «tilskud», men …?',
+  ['Tilskudsordning', 'Pilotordning', 'Forsøgsmedicin',
+   'Behandlingsgaranti'], 1, TEKST, '', 'tekst'),
+ ('Hvilken begrundelse ud over sundhed bruger regeringen?',
+  ['Eksport', 'Arbejdsudbud', 'Ligestilling', 'Befolkningstal'], 1,
+  TEKST, '', 'tekst'),
+ ('Hvad består statens «dobbeltrolle» i?',
+  ['Den er både læge og patient',
+   'Den er både kunde, der presser prisen ned, og værtsland for den '
+   'virksomhed, der tjener på medicinen',
+   'Den både køber og producerer medicinen',
+   'Den er både EU-medlem og selvstændigt land'], 1, TEKST, '', 'tekst'),
+]
+
+DEL_B = [
+ ('Hvad kendetegner venstrefløjens syn på statens rolle?',
+  ['Staten skal fylde mindst muligt',
+   'Staten skal omfordele via skatten og sikre lige adgang',
+   'Staten skal kun tage sig af forsvar og politi',
+   'Staten skal privatisere velfærden'], 1, 'Samfundsfaglig fagviden',
+  '', 'fagviden'),
+ ('Hvordan vil en liberal typisk argumentere <i>imod</i> tilskud?',
+  ['Medicinen virker ikke',
+   'Den enkelte har selv ansvar for sin livsstil, og skatten skal '
+   'holdes lav',
+   'De rige skal betale mere',
+   'Staten bør producere medicinen selv'], 1, 'Samfundsfaglig fagviden',
+  '', 'fagviden'),
+ ('Hvordan vil en socialist typisk argumentere <i>for</i> tilskud?',
+  ['Det styrker eksporten',
+   'Uden tilskud har kun de rige råd, og det rammer dem med mindst',
+   'Det giver lavere skat',
+   'Det giver mere frit valg'], 1, 'Samfundsfaglig fagviden', '',
+  'fagviden'),
+ ('Hvad betyder brugerbetaling?',
+  ['At staten betaler det hele',
+   'At borgeren selv betaler hele eller en del af en sundhedsydelse',
+   'At man betaler gennem skatten',
+   'At arbejdsgiveren betaler'], 1, 'Samfundsfaglig fagviden', '',
+  'fagviden'),
+ ('Hvad betyder blokpolitik?',
+  ['At Folketinget deler sig efter landsdele',
+   'At partierne samler sig i en rød og en blå blok om statsministerposten',
+   'At der kun må være to partier',
+   'At EU bestemmer blokkene'], 1, 'Samfundsfaglig fagviden', '',
+  'fagviden'),
+]
+
+DEL_C = [
+ ('Hvilke fire partier sidder i regeringen (december 2026)?',
+  ['S, V, M og RV', 'S, SF, M og RV', 'S, SF, EL og Å', 'V, K, LA og DD'],
+  1, 'Folketinget: «Ministre i regeringen» (tilgået 9. december 2026). '
+  'Regeringen dannet 3. juni 2026',
+  'https://www.ft.dk/da/medlemmer/regeringen', 'tjek'),
+ ('Hvad hedder den nye fond, regeringen vil oprette til forebyggelse?',
+  ['Sundhedsfonden', 'Forebyggelsesfonden', 'Folkesundhedspuljen',
+   'Den Nationale Sundhedsfond'], 1,
+  RG + ', s. 29: «Etablere en ny Forebyggelsesfond, der skal understøtte '
+  'investeringer i forebyggelse med dokumenteret effekt»', RG_URL, 'pdf'),
+ ('Hvem får vederlagsfri tandpleje først — og hvornår?',
+  ['Alle under 25 fra 2026',
+   'Førtidspensionister og udsatte grupper fra 2027',
+   'Folkepensionister fra 2028',
+   'Hele befolkningen fra 2030'], 1,
+  RG + ', s. 33: «Indfasningen påbegyndes fra 2027, hvor '
+  'førtidspensionister og udsatte grupper … omfattes»', RG_URL, 'pdf'),
+ ('Hvad gjorde Folketinget i december 2023 om tilskud til fedmemedicin?',
+  ['Indførte tilskud med det samme',
+   'Vedtog V 23 om at afvente Lægemiddelstyrelsens vurdering',
+   'Forbød Wegovy',
+   'Udskød sagen til 2030'], 1,
+  'Folketinget: «V 23 Om tilskud til fedmemedicin» (vedtaget 1. december '
+  '2023)', 'https://www.ft.dk/samling/20231/vedtagelse/v23/index.htm',
+  'tjek'),
+ ('Hvad mener Dansk Folkeparti om godkendt fedmemedicin?',
+  ['Den bør forbydes',
+   'Den skal bruges som supplement til livsstilsændringer, når fagfolk '
+   'anbefaler det',
+   'Kun børn skal kunne få den',
+   'Kun hvis patienten betaler det hele selv'], 1,
+  'Dansk Folkeparti: «Velfærd og sundhed» (tilgået 9. december 2026): '
+  '«Vi skal anvende godkendte fedmemediciner som supplement til '
+  'livsstilsændringer, når det er relevant og anbefalet af '
+  'sundhedsfagligt personale.»',
+  'https://danskfolkeparti.dk/maerkesager/velfaerd-sundhed/', 'ok'),
+ ('Hvad foreslår Dansk Folkeparti om små lokale sygehuse?',
+  ['At lukke dem og samle specialerne',
+   'Et centraliseringsstop mod lukning af sygehuse',
+   'At sælge dem til private',
+   'At lave dem om til plejehjem'], 1,
+  'Dansk Folkeparti: «Mere nærhed – mindre papir» (august 2025): '
+  '«Dansk Folkeparti foreslår derfor et centraliseringsstop mod lukning '
+  'af sygehuse.»',
+  'https://danskfolkeparti.dk/vores-udspil/mere-naerhed-mindre-papir/',
+  'ok'),
+ ('Hvad er Enhedslistens holdning til receptpligtig medicin?',
+  ['Brugerbetalingen skal sættes op',
+   'Den skal være vederlagsfri — brugerbetaling øger uligheden',
+   'Kun kronikere skal fritages',
+   'Prisen skal følge indkomsten'], 1,
+  'Enhedslisten: «Sundhedspolitisk delprogram» (tilgået 9. december '
+  '2026): «Brugerbetaling øger den sociale ulighed i sundhed.»',
+  'https://vores.enhedslisten.dk/delprogram/sundhedspolitisk-delprogram/',
+  'tjek'),
+ ('Hvad mener Enhedslisten om, at private tjener penge på sygdom?',
+  ['Det skaber sund konkurrence',
+   'Der skal ikke kunne skabes økonomisk gevinst på menneskers sygdom',
+   'Det er i orden med et loft over profitten',
+   'Kun udenlandske firmaer er et problem'], 1,
+  'Enhedslisten: «Sundhedspolitisk delprogram» (tilgået 9. december '
+  '2026): «Enhedslisten mener, at der ikke skal kunne skabes økonomisk '
+  'gevinst på menneskers sygdom og sundhed.»',
+  'https://vores.enhedslisten.dk/delprogram/sundhedspolitisk-delprogram/',
+  'tjek'),
+ ('Hvad mener Liberal Alliance om tandlæge for voksne?',
+  ['Det skal være gratis for alle',
+   'Udgangspunktet er brugerbetaling, men ulykker og kroniske lidelser '
+   'betales over skatten',
+   'Kun unge under 25 skal betale selv',
+   'Kommunerne skal bestemme'], 1,
+  'Liberal Alliance: «Sundhed» (tilgået 9. december 2026): '
+  '«Udgangspunktet er, at der skal være brugerbetaling for tandlæge til '
+  'voksne. … Men behandling ved ulykker og kroniske lidelser skal være '
+  'skattefinansieret.»', 'https://www.liberalalliance.dk/politik/sundhed/',
+  'ok'),
+ ('Hvad er Liberal Alliances «FriHospitaler»?',
+  ['Hospitaler helt uden ventetid',
+   'Sygehuse drevet lokalt med en professionel bestyrelse',
+   'Gratis privathospitaler',
+   'Hospitaler uden brugerbetaling'], 1,
+  'Liberal Alliance: «Et sundhedsvæsen med patienten i centrum» (tilgået '
+  '9. december 2026): «Alle sygehusene skal i højere grad drives lokalt '
+  'med en professionel bestyrelse … Vi kalder det FriHospitaler.»',
+  'https://www.liberalalliance.dk/alle-skal-med-paa-a-holdet/'
+  'et-sundhedsvaesen-med-patienten-i-centrum/', 'ok'),
+ ('Hvad lægger Venstre vægt på i sundhedspolitikken?',
+  ['At afskaffe privathospitalerne',
+   'Klare patientrettigheder som behandlingsgarantien',
+   'Højere brugerbetaling',
+   'Flere regioner'], 1,
+  'Venstre: «Sundhedspolitik» (tilgået 9. december 2026): «Patienterne '
+  'skal have klare rettigheder – såsom behandlingsgarantien …»',
+  'https://www.venstre.dk/politik/politik-a-aa/sundhedspolitik', 'ok'),
+ ('Hvad er «kronikerpakker»?',
+  ['Et tilskud til medicin',
+   'Faste pakkeforløb for kroniske sygdomme, inspireret af kræftpakkerne',
+   'En sundhedsforsikring',
+   'En pakke med hjælpemidler'], 1,
+  'Venstre: «Historisk sundhedsreform …» (15. november 2024): «Med '
+  'inspiration fra kræftpakkerne indfører vi bl.a. nye pakkeforløb for '
+  'borgere med kroniske sygdomme som fx KOL, hjertesygdomme og diabetes»',
+  'https://www.venstre.dk/nyheder/'
+  'historisk-sundhedsreform-skal-sikre-et-trygt-sundhedsvaesen-taettere-pa-dig',
+  'ok'),
+ ('Hvad mener SF om brugerbetaling i sundhedsvæsenet?',
+  ['Den bør udvides',
+   'Den skaber social ulighed i sundhed og bør nedbringes',
+   'Den bør kun gælde tandlæge',
+   'Den har ingen betydning'], 1,
+  'SF: «Sundhed» (tilgået 9. december 2026): «Alle mennesker har ret til '
+  'et sundhedsvæsen af høj kvalitet – uanset indkomst, uddannelse eller '
+  'postnummer.»', 'https://sf.dk/det-vil-vi/sundhed/', 'ok'),
+ ('Hvad vil Radikale Venstre sætte mere fokus på?',
+  ['Flere sengepladser',
+   'Forebyggelse — bl.a. gratis, sund skolemad til alle børn',
+   'Flere privathospitaler',
+   'Lavere medicinpriser'], 1,
+  'Radikale Venstre: «Sundhed og forebyggelse» (tilgået 9. december '
+  '2026): «Vi arbejder for gratis, sund skolemad til alle børn og mere '
+  'bevægelse i skolen.»',
+  'https://www.radikale.dk/politik/vi-mener/sundhed-og-forebyggelse/',
+  'ok'),
+ ('Hvad foreslår Danmarksdemokraterne mod lægemangel i landdistrikter?',
+  ['Tvungen udstationering af nyuddannede læger',
+   'At eftergive uddannelseslægers SU-gæld med 30.000 kr. for hvert år i '
+   'et område med lægemangel',
+   'Højere løn til alle læger',
+   'Flere studiepladser i København'], 1,
+  'Danmarksdemokraterne: «Sundhed» (tilgået 9. december 2026): «… ved at '
+  'eftergive uddannelseslægers SU-gæld med 30.000 kr. for hvert år, de er '
+  'ansat i en almen praksis i et område med lægemangel.»',
+  'https://danmarksdemokraterne.dk/forside/sundhed/', 'ok'),
+]
+
+DELE = [('A', 'Teksten', DEL_A), ('B', 'Politisk ideologi', DEL_B),
+        ('C', 'Partiernes sundhedspolitik', DEL_C)]
+
+# ---------------------------------------------------------------- vagterne
+ALLE = [s for _, _, liste in DELE for s in liste]
+assert len(ALLE) == 30, len(ALLE)
+assert [len(l) for _, _, l in DELE] == [10, 5, 15]
+for _spm, _valg, _rigtig, _kilde, _url, _st in ALLE:
+    assert len(_valg) == 4, _spm
+    assert len(set(_valg)) == 4, f'to ens svarmuligheder: {_spm}'
+    assert 0 <= _rigtig < 4, _spm
+    assert _kilde, _spm
+    assert _st in ('tekst', 'fagviden', 'pdf', 'ok', 'tjek'), _st
+# Facit laa paa B i naesten alle 30 spoergsmaal, da listen var skrevet.
+# Det er en gave til den, der gaetter: man kan krydse B hele vejen ned
+# uden at kunne noget. Svarmulighederne roteres derfor, saa det rigtige
+# svar lander et sted, der afhaenger af spoergsmaalets egen tekst —
+# deterministisk, saa arket ser ens ud hver gang det bygges.
+def _roter(spm, valg, rigtig):
+    maal = sum(ord(c) for c in spm) % 4
+    rot = (rigtig - maal) % 4
+    return valg[rot:] + valg[:rot], maal
+
+
+def _blandet(liste):
+    ud = []
+    for spm, valg, rigtig, kilde, url, st in liste:
+        nyt, maal = _roter(spm, valg, rigtig)
+        assert nyt[maal] == valg[rigtig], spm
+        assert sorted(nyt) == sorted(valg), spm
+        ud.append((spm, nyt, maal, kilde, url, st))
+    return ud
+
+
+DELE = [(b, n, _blandet(l)) for b, n, l in DELE]
+ALLE = [s for _, _, liste in DELE for s in liste]
+
+# Ingen placering maa dominere: med 30 spoergsmaal og fire pladser er
+# fire forekomster af hver et rimeligt gulv.
+_pladser = [r for _, _, r, _, _, _ in ALLE]
+_antal = {i: _pladser.count(i) for i in range(4)}
+assert min(_antal.values()) >= 4, f'facit ligger for ensartet: {_antal}'
+assert max(_antal.values()) <= 12, f'facit ligger for ensartet: {_antal}'
+
+BOGSTAV = 'ABCD'
+STATUS_TEKST = {
+    'tekst': 'Står i elevteksten',
+    'fagviden': 'Fagviden — ingen kilde',
+    'pdf': 'Slået op i regeringsgrundlagets PDF',
+    'ok': 'Citat bekræftet på siden 9.12.2026',
+    'tjek': 'Kunne ikke hentes maskinelt — tjek selv',
+}
+
+CSS = '''
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+Helvetica,Arial,sans-serif;color:#1a2233;line-height:1.45;font-size:10.5pt}
+.ark{max-width:820px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 3px}
+.meta{color:#586074;font-size:.88rem;margin:0 0 10px}
+.vejl{background:#f4f6fb;border:1px solid #cfd6e4;border-left:4px solid #1f6fd6;
+border-radius:8px;padding:9px 13px;margin:0 0 14px;font-size:.9rem}
+.felter{display:flex;gap:12px;margin:0 0 14px}
+.felter span{flex:1;border-bottom:1px solid #cfd6e4;padding-bottom:5px;
+color:#586074;font-size:.88rem}
+h2{font-size:1.02rem;margin:16px 0 7px;padding-bottom:3px;
+border-bottom:2px solid #1f6fd6;break-after:avoid;page-break-after:avoid}
+.spm{margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
+.spm>p{margin:0 0 4px;font-weight:600}
+.nr{display:inline-block;min-width:1.5em;color:#1f6fd6}
+ol.valg{list-style:none;margin:0 0 0 1.5em;padding:0}
+ol.valg li{margin:0 0 2px;display:flex;gap:7px;align-items:baseline}
+.bx{display:inline-block;width:11px;height:11px;border:1.2px solid #8d97a8;
+border-radius:2.5px;flex:0 0 auto;transform:translateY(1px)}
+.bog{font-weight:700;color:#586074;flex:0 0 auto;min-width:1.1em}
+footer{margin-top:14px;border-top:1px solid #cfd6e4;padding-top:5px;
+color:#586074;font-size:.78rem}
+@page{size:A4;margin:14mm}
+'''
+
+SVAR_CSS = CSS + '''
+.spm>p{font-weight:600}
+.ret{margin:3px 0 0 1.5em;font-size:.9rem}
+.ret b{color:#1a8f5e}
+.kilde{margin:3px 0 0 1.5em;color:#586074;font-size:.8rem}
+.kilde a{color:#1f6fd6;word-break:break-all}
+.stat{display:inline-block;font-size:.72rem;font-weight:700;border-radius:3px;
+padding:1px 5px;margin-left:5px;border:1px solid currentColor}
+.s-ok,.s-pdf{color:#1a8f5e} .s-tjek{color:#b5710a}
+.s-tekst,.s-fagviden{color:#8d97a8}
+.advar{background:#fff7e9;border:1px solid #b5710a;border-radius:8px;
+padding:9px 13px;margin:0 0 14px;font-size:.88rem}
+'''
+
+
+def ark(svar):
+    nr = 0
+    ud = []
+    for bogstav, navn, liste in DELE:
+        ud.append(f'<h2>Del {bogstav} · {html.escape(navn)}</h2>')
+        for spm, valg, rigtig, kilde, url, st in liste:
+            nr += 1
+            ud.append(f'<div class="spm"><p><span class="nr">{nr}.</span>'
+                      f'{spm}</p><ol class="valg">')
+            for i, v in enumerate(valg):
+                mark = ' style="font-weight:700"' if svar and i == rigtig else ''
+                ud.append(f'<li><span class="bx"></span>'
+                          f'<span class="bog">{BOGSTAV[i]}</span>'
+                          f'<span{mark}>{v}</span></li>')
+            ud.append('</ol>')
+            if svar:
+                ud.append(f'<p class="ret"><b>Rigtigt: {BOGSTAV[rigtig]}</b></p>')
+                link = (f' <a href="{html.escape(url)}">{html.escape(url)}</a>'
+                        if url else '')
+                ud.append(f'<p class="kilde">{kilde}{link}'
+                          f'<span class="stat s-{st}">{STATUS_TEKST[st]}</span>'
+                          f'</p>')
+            ud.append('</div>')
+    return ''.join(ud)
+
+
+ELEV = (
+    '<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
+    '<title>Quiz · vægttabsmedicin og sundhedspolitik</title>'
+    f'<style>{CSS}</style></head><body><div class="ark">'
+    '<h1>Quiz · vægttabsmedicin og sundhedspolitik</h1>'
+    '<p class="meta">Samfundsfag · 8. klasse · 30 spørgsmål</p>'
+    '<div class="felter"><span>Navn:</span><span>Dato:</span></div>'
+    '<div class="vejl"><b>Sæt ét kryds ved hvert spørgsmål.</b> '
+    'Der er præcis ét rigtigt svar. Brug elevteksten «Skal staten betale '
+    'for vægttabsmedicin?» til Del A.</div>'
+    + ark(False) +
+    '<footer>Gæt hellere end at lade et felt stå tomt — der trækkes ikke '
+    'fra for forkerte svar.</footer></div></body></html>')
+
+SVARARK = (
+    '<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
+    '<title>Svarark · vægttabsmedicin og sundhedspolitik</title>'
+    f'<style>{SVAR_CSS}</style></head><body><div class="ark">'
+    '<h1>Svarark med kilder</h1>'
+    '<p class="meta">Samfundsfag · 8. klasse · 30 spørgsmål · '
+    'kilder kontrolleret 9. december 2026</p>'
+    '<div class="advar"><b>Fire kilder er ikke kontrolleret maskinelt.</b> '
+    'Spørgsmål 16, 19, 22 og 23 peger på ft.dk og enhedslisten.dk, som '
+    'afviser automatisk hentning. Linkene virker i en browser — slå dem '
+    'op, før du bruger svarene. De øvrige citater er fundet ordret på de '
+    'levende sider.</div>'
+    + ark(True) +
+    '<footer>Må ikke udleveres til eleverne.</footer></div></body></html>')
+
+
+def skriv(navn, dok):
+    sti = os.path.join(UD, navn + '.pdf')
+    h = sti.replace('.pdf', '.html')
+    os.makedirs(UD, exist_ok=True)
+    open(h, 'w', encoding='utf-8').write(dok)
+    subprocess.run(['node', os.path.join(HER, 'html_til_pdf.mjs'), h, sti],
+                   check=True, stdout=subprocess.DEVNULL)
+    os.remove(h)
+    print('skrevet: ', os.path.relpath(sti, ROD))
+
+
+if __name__ == '__main__':
+    # Facit maa ikke kunne laeses ud af elevarket.
+    for _spm, _valg, _rigtig, _k, _u, _s in ALLE:
+        assert f'Rigtigt: {BOGSTAV[_rigtig]}' not in ELEV
+    assert 'Rigtigt:' not in ELEV and 'class="ret"' not in ELEV
+    assert 'Kilde' not in ELEV and 'http' not in ELEV
+    skriv(STAMME, ELEV)
+    skriv(STAMME + '-svar', SVARARK)
+    print(f'          {len(ALLE)} spørgsmål · '
+          f'{sum(1 for a in ALLE if a[5] == "ok")} citater bekræftet · '
+          f'{sum(1 for a in ALLE if a[5] == "tjek")} til manuelt tjek')

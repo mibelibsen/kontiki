@@ -129,8 +129,25 @@ som jeg kunne læse selv, tynd på oppositionen. **Det var en større
 begrænsning, end jeg vurderede på forhånd.** Og af de syv indvendinger, jeg
 rejste mod Geminis ark, holdt kun to, da jeg tjekkede dem efter.
 
-**Filerne ligger i `vejledning/`** som både .docx og .pdf. Mappen er
-udelukket i `.vercelignore`, så de kommer ikke på 321flyv.com.
+**Lavet om til multiple choice 9.12.** Brugeren bad om det kort efter.
+Det er tilladt her: reglen om kun åbne opgaver gælder **lektier**, og
+det her er en quiz. Quizzen bygges nu af
+`claude/byg_quiz_samfund_8kl.py` → HTML → PDF, så elevark og svarark
+har én fælles kilde og ikke kan drive fra hinanden. Filerne ligger i
+`vejledning/`, som er udelukket i `.vercelignore`.
+
+**En fejl, mit eget assert fangede:** da svarmulighederne var skrevet,
+stod facit på **B i næsten alle 30 spørgsmål**. Man kunne krydse B hele
+vejen ned uden at kunne noget. Svarmulighederne roteres nu, så det
+rigtige svar lander et sted, der afhænger af spørgsmålets egen tekst —
+deterministisk, så arket ser ens ud hver gang. Fordelingen er nu
+4/11/9/6 på A-D, og der er assert på, at ingen placering må bruges
+færre end fire eller flere end tolv gange.
+
+Det gamle spørgsmål om regeringspartiernes placering på
+højre-venstre-skalaen er droppet: det lå i Del A, men teksten dækker
+det ikke. I stedet er der kommet et spørgsmål om Forebyggelsesfonden,
+som står ordret i regeringsgrundlaget side 29.
 
 **Repoet er offentligt, og det blev rejst og afgjort.** Et push gør både
 quiz og svarark læsbare på GitHub. Brugerens svar: «Det er bare et papir.
