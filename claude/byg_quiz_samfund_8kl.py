@@ -14,8 +14,8 @@ herfra, se arbejdsloggen). Brugeren bad 9.12. om multiple choice.
 lektier, og det her er en quiz.
 
 Quizzen er en **test af, hvad de husker** fra forloebet i sidste uge.
-Eleverne har ikke teksten foran sig, og arket beder dem derfor ikke om
-at slaa op i den. Laereren gennemgaar resultaterne bagefter.
+Eleverne har ikke teksten foran sig. Arket naevner den slet ikke:
+instrukser, brugeren ikke har bedt om, hoerer ikke til paa hans ark.
 
 Kildernes status er kontrolleret 9.12.2026 med curl og tekstsoegning:
 11 af 14 links svarede 200, og 9 af 9 testbare citater stod ordret paa
@@ -382,8 +382,7 @@ ELEV = (
     '<p class="meta">Samfundsfag · 8. klasse · 30 spørgsmål</p>'
     '<div class="felter"><span>Navn:</span><span>Dato:</span></div>'
     '<div class="vejl"><b>Sæt ét kryds ved hvert spørgsmål.</b> '
-    'Der er præcis ét rigtigt svar. Svar ud fra det, du husker fra '
-    'forløbet — du skal ikke slå op i teksten.</div>'
+    'Der er præcis ét rigtigt svar.</div>'
     + ark(False) +
     '<footer>Gæt hellere end at lade et felt stå tomt — der trækkes ikke '
     'fra for forkerte svar.</footer></div></body></html>')
@@ -415,6 +414,137 @@ def skriv(navn, dok):
     print('skrevet: ', os.path.relpath(sti, ROD))
 
 
+
+
+# ============================================================ Word-udgaven
+# Brugeren vil kunne rette i arket selv. PDF'en er til print; .docx'en er
+# til at skrive om i. Begge bygges af de SAMME lister ovenfor, saa de ikke
+# kan komme til at sige hver sit.
+#
+# Kraever python3.13 — python-docx findes ikke i 3.11:
+#     python3.13 claude/byg_quiz_samfund_8kl.py
+
+def _link(afsnit, tekst, url):
+    """python-docx har ingen hyperlink-API; den skal skrives i XML."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+    rid = afsnit.part.relate_to(
+        url,
+        'http://schemas.openxmlformats.org/officeDocument/2006/'
+        'relationships/hyperlink', is_external=True)
+    h = OxmlElement('w:hyperlink')
+    h.set(qn('r:id'), rid)
+    r = OxmlElement('w:r')
+    pr = OxmlElement('w:rPr')
+    for navn, vaerdi in (('w:color', '1F6FD6'), ('w:u', 'single')):
+        e = OxmlElement(navn)
+        e.set(qn('w:val'), 'single' if navn == 'w:u' else vaerdi)
+        pr.append(e)
+    r.append(pr)
+    t = OxmlElement('w:t')
+    t.text = tekst
+    r.append(t)
+    h.append(r)
+    afsnit._p.append(h)
+
+
+def _ren(s):
+    """Fjerner den smule HTML, spoergsmaalsteksterne har (<i> i Del B)."""
+    import re as _re
+    return _re.sub(r'<[^>]+>', '', s)
+
+
+def docx(svar):
+    from docx import Document
+    from docx.shared import Pt, Mm, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+    d = Document()
+    for sek in d.sections:
+        sek.page_width, sek.page_height = Mm(210), Mm(297)
+        sek.top_margin = sek.bottom_margin = Mm(14)
+        sek.left_margin = sek.right_margin = Mm(14)
+    nd = d.styles['Normal']
+    nd.font.name, nd.font.size = 'Calibri', Pt(10.5)
+
+    t = d.add_paragraph()
+    r = t.add_run('Svarark med kilder' if svar
+                  else 'Quiz · vægttabsmedicin og sundhedspolitik')
+    r.bold, r.font.size = True, Pt(17)
+    m = d.add_paragraph()
+    mr = m.add_run('Samfundsfag · 8. klasse · 30 spørgsmål'
+                   + (' · kilder kontrolleret 9. december 2026' if svar else ''))
+    mr.font.size, mr.font.color.rgb = Pt(9.5), RGBColor(0x58, 0x60, 0x74)
+
+    if svar:
+        a = d.add_paragraph()
+        ar = a.add_run('Fire kilder er ikke kontrolleret maskinelt. '
+                       'Spørgsmål 16, 19, 22 og 23 peger på ft.dk og '
+                       'enhedslisten.dk, som afviser automatisk hentning. '
+                       'Slå dem op, før du bruger svarene.')
+        ar.font.size, ar.italic = Pt(9.5), True
+    else:
+        d.add_paragraph('Navn: ______________________________    '
+                        'Dato: ______________________')
+        v = d.add_paragraph()
+        v.add_run('Sæt ét kryds ved hvert spørgsmål. ').bold = True
+        v.add_run('Der er præcis ét rigtigt svar.')
+
+    nr = 0
+    for bogstav, navn, liste in DELE:
+        h = d.add_paragraph()
+        hr = h.add_run(f'Del {bogstav} · {navn}')
+        hr.bold, hr.font.size = True, Pt(12)
+        h.paragraph_format.space_before = Pt(12)
+        for spm, valg, rigtig, kilde, url, st in liste:
+            nr += 1
+            p = d.add_paragraph()
+            p.paragraph_format.space_after = Pt(2)
+            p.add_run(f'{nr}. ').bold = True
+            p.add_run(_ren(spm)).bold = True
+            for i, v in enumerate(valg):
+                o = d.add_paragraph()
+                o.paragraph_format.left_indent = Mm(8)
+                o.paragraph_format.space_after = Pt(0)
+                o.add_run(f'☐ {BOGSTAV[i]}  ')
+                run = o.add_run(v)
+                if svar and i == rigtig:
+                    run.bold = True
+            if svar:
+                s = d.add_paragraph()
+                s.paragraph_format.left_indent = Mm(8)
+                s.paragraph_format.space_after = Pt(0)
+                sr = s.add_run(f'Rigtigt: {BOGSTAV[rigtig]}')
+                sr.bold = True
+                sr.font.color.rgb = RGBColor(0x1A, 0x8F, 0x5E)
+                k = d.add_paragraph()
+                k.paragraph_format.left_indent = Mm(8)
+                kr = k.add_run(kilde + ('  ' if url else ''))
+                kr.font.size = Pt(8.5)
+                kr.font.color.rgb = RGBColor(0x58, 0x60, 0x74)
+                if url:
+                    _link(k, url, url)
+                st_r = k.add_run('   [' + STATUS_TEKST[st] + ']')
+                st_r.font.size = Pt(8)
+                st_r.font.color.rgb = (RGBColor(0xB5, 0x71, 0x0A)
+                                       if st == 'tjek'
+                                       else RGBColor(0x8D, 0x97, 0xA8))
+
+    if not svar:
+        f = d.add_paragraph()
+        fr = f.add_run('Gæt hellere end at lade et felt stå tomt — der '
+                       'trækkes ikke fra for forkerte svar.')
+        fr.font.size, fr.italic = Pt(8.5), True
+        fr.font.color.rgb = RGBColor(0x58, 0x60, 0x74)
+    return d
+
+
+def skriv_docx(navn, svar):
+    sti = os.path.join(UD, navn + '.docx')
+    docx(svar).save(sti)
+    print('skrevet: ', os.path.relpath(sti, ROD))
+
+
 if __name__ == '__main__':
     # Facit maa ikke kunne laeses ud af elevarket.
     for _spm, _valg, _rigtig, _k, _u, _s in ALLE:
@@ -423,6 +553,8 @@ if __name__ == '__main__':
     assert 'Kilde' not in ELEV and 'http' not in ELEV
     skriv(STAMME, ELEV)
     skriv(STAMME + '-svar', SVARARK)
+    skriv_docx(STAMME, False)
+    skriv_docx(STAMME + '-svar', True)
     print(f'          {len(ALLE)} spørgsmål · '
           f'{sum(1 for a in ALLE if a[5] == "ok")} citater bekræftet · '
           f'{sum(1 for a in ALLE if a[5] == "tjek")} til manuelt tjek')
