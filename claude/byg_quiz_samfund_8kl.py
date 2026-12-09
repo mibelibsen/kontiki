@@ -385,9 +385,7 @@ ELEV = (
     '<div class="felter"><span>Navn:</span><span>Dato:</span></div>'
     '<div class="vejl"><b>Sæt ét kryds ved hvert spørgsmål.</b> '
     'Der er præcis ét rigtigt svar.</div>'
-    + ark(False) +
-    '<footer>Gæt hellere end at lade et felt stå tomt — der trækkes ikke '
-    'fra for forkerte svar.</footer></div></body></html>')
+    + ark(False) + '</div></body></html>')
 
 SVARARK = (
     '<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
@@ -532,12 +530,6 @@ def docx(svar):
                                        if st == 'tjek'
                                        else RGBColor(0x8D, 0x97, 0xA8))
 
-    if not svar:
-        f = d.add_paragraph()
-        fr = f.add_run('Gæt hellere end at lade et felt stå tomt — der '
-                       'trækkes ikke fra for forkerte svar.')
-        fr.font.size, fr.italic = Pt(8.5), True
-        fr.font.color.rgb = RGBColor(0x58, 0x60, 0x74)
     return d
 
 
@@ -553,6 +545,11 @@ if __name__ == '__main__':
         assert f'Rigtigt: {BOGSTAV[_rigtig]}' not in ELEV
     assert 'Rigtigt:' not in ELEV and 'class="ret"' not in ELEV
     assert 'Kilde' not in ELEV and 'http' not in ELEV
+    # Brugeren har to gange bedt om at faa fjernet vejledende tekst, jeg
+    # selv havde skrevet. Elevarket siger nu kun det noedvendige.
+    for _tilfoejet in ('Gæt hellere', 'husker fra forløbet',
+                       'Brug elevteksten'):
+        assert _tilfoejet not in ELEV, _tilfoejet
     skriv(STAMME, ELEV)
     skriv(STAMME + '-svar', SVARARK)
     skriv_docx(STAMME, False)
