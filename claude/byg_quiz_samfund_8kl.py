@@ -406,11 +406,6 @@ SVARARK = (
     '<h1>Svarark med kilder</h1>'
     '<p class="meta">Samfundsfag · 8. klasse · 30 spørgsmål · '
     'kilder kontrolleret 9. december 2026</p>'
-    '<div class="advar"><b>Fire kilder er ikke kontrolleret maskinelt.</b> '
-    'Spørgsmål 16, 19, 22 og 23 peger på ft.dk og enhedslisten.dk, som '
-    'afviser automatisk hentning. Linkene virker i en browser — slå dem '
-    'op, før du bruger svarene. De øvrige citater er fundet ordret på de '
-    'levende sider.</div>'
     + ark(True) +
     '<footer>Må ikke udleveres til eleverne.</footer></div></body></html>')
 
@@ -488,14 +483,7 @@ def docx(svar):
                    + (' · kilder kontrolleret 9. december 2026' if svar else ''))
     mr.font.size, mr.font.color.rgb = Pt(9.5), RGBColor(0x58, 0x60, 0x74)
 
-    if svar:
-        a = d.add_paragraph()
-        ar = a.add_run('Fire kilder er ikke kontrolleret maskinelt. '
-                       'Spørgsmål 16, 19, 22 og 23 peger på ft.dk og '
-                       'enhedslisten.dk, som afviser automatisk hentning. '
-                       'Slå dem op, før du bruger svarene.')
-        ar.font.size, ar.italic = Pt(9.5), True
-    else:
+    if not svar:
         d.add_paragraph('Navn: ______________________________    '
                         'Dato: ______________________')
         v = d.add_paragraph()
@@ -567,6 +555,10 @@ if __name__ == '__main__':
     for _tilfoejet in ('Gæt hellere', 'husker fra forløbet',
                        'Brug elevteksten'):
         assert _tilfoejet not in ELEV, _tilfoejet
+    # Og paa svararket: forbeholdet om de fire ukontrollerede kilder stod
+    # i en kasse oeverst. Brugeren kender det fra Code og bad ikke om det
+    # paa arket. Maerket ved hver kilde bliver staaende.
+    assert 'ikke kontrolleret maskinelt' not in SVARARK
     skriv(STAMME, ELEV)
     skriv(STAMME + '-svar', SVARARK)
     skriv_docx(STAMME, False)
