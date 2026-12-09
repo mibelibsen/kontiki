@@ -3434,3 +3434,107 @@ def regneark_diagram(vals, kats, titel='', ynavn='', serie='', enhed='',
                 f'foerste kolonne')
     s.append('</svg>')
     return ''.join(s)
+
+
+def rodpile(tal, lo=0, hi=4.5, trin=0.5, titel='', W=580):
+    """Tallinje med en bue fra hvert tal til dets kvadratrod.
+
+    Den viser det, der er svaert at sige med ord: kvadratroden traekker
+    ALTID tallet hen mod 1. Over 1 gaar buen til venstre, under 1 gaar
+    den til hoejre, og 1 selv staar stille. Saa er baade «roden goer tal
+    mindre» og undtagelsen under 1 forklaret med én tegning.
+
+    tal   [vaerdi] — roden regnes her, ikke af kalderen
+    """
+    assert tal, 'der skal vaere mindst ét tal'
+    par = [(a, math.sqrt(a)) for a in tal]
+    for a, r in par:
+        assert lo <= a <= hi and lo <= r <= hi, f'{a} eller {r} er uden for linjen'
+        assert abs(r * r - a) < 1e-9
+        # buen peger mod 1 — det er figurens paastand, saa den tjekkes
+        if a > 1:
+            assert 1 < r < a, (a, r)
+        elif a < 1:
+            assert a < r < 1, (a, r)
+
+    X0, X1 = 34.0, W - 34.0
+    TOP = 22 if titel else 8
+    # Buerne starter og ender PAA linjen, saa man kan se hvor tallene
+    # sidder. De stables i hoejden i stedet: det bredeste spring faar den
+    # hoejeste bue, saa de mindre ligger inden i og intet skaerer.
+    BASE, GAB = 16.0, 20.0
+    YB = TOP + BASE + GAB * len(par) + 6
+    H = YB + 46
+
+    def X(v):
+        return X0 + (v - lo) / (hi - lo) * (X1 - X0)
+
+    s = [f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" '
+         f'style="max-width:{W}px" xmlns="http://www.w3.org/2000/svg" '
+         f'role="img" aria-label="Tallinje med en bue fra hvert tal til '
+         f'dets kvadratrod: '
+         f'{"; ".join(f"{_dk(a)} til {_dk(r)}" for a, r in par)}. '
+         f'Alle buer peger hen mod 1." {FONT}>']
+    if titel:
+        s.append(f'<text x="{W / 2:.1f}" y="14" text-anchor="middle" '
+                 f'fill="{INK}" font-weight="700" font-size="12.5">'
+                 f'{titel}</text>')
+    s.append(f'<defs><marker id="rp" markerWidth="7" markerHeight="7" '
+             f'refX="6" refY="3" orient="auto">'
+             f'<path d="M0,0 L6,3 L0,6 z" fill="{MUT}"/></marker></defs>')
+
+    # 1 er vendepunktet og markeres med en lodret streg hele vejen op
+    x1 = X(1)
+    s.append(f'<line x1="{x1:.1f}" y1="{TOP + 4:.1f}" x2="{x1:.1f}" '
+             f'y2="{YB + 6:.1f}" stroke="{GRO}" stroke-width="1.3" '
+             f'stroke-dasharray="3 3"/>')
+
+    # buerne: bredeste spring faar den hoejeste bue
+    sorteret = sorted(par, key=lambda p: -abs(p[0] - p[1]))
+    n = len(sorteret)
+    for i, (a, r) in enumerate(sorteret):
+        xa, xr = X(a), X(r)
+        y0 = YB - 5                      # begge ender lige over linjen
+        h = BASE + GAB * (n - i)
+        farve = BLA if a > 1 else ORA
+        s.append(f'<path d="M{xa:.1f},{y0:.1f} Q{(xa + xr) / 2:.1f},'
+                 f'{y0 - h * 1.6:.1f} {xr:.1f},{y0:.1f}" fill="none" '
+                 f'stroke="{farve}" stroke-width="1.5" '
+                 f'marker-end="url(#rp)"/>')
+        # maerkaten staar i buens top; de ligger i hver sin hoejde, saa
+        # to maerkater kan ikke lande oven i hinanden
+        s.append(f'<text x="{(xa + xr) / 2:.1f}" y="{y0 - h + 1:.1f}" '
+                 f'text-anchor="middle" fill="{farve}" font-weight="700" '
+                 f'font-size="11" stroke="#fff" stroke-width="3" '
+                 f'paint-order="stroke">√{_dk(a)} = {_dk(r)}</text>')
+        s.append(f'<circle cx="{xa:.1f}" cy="{YB:.1f}" r="3.4" '
+                 f'fill="{farve}" fill-opacity="0.45" stroke="{farve}" '
+                 f'stroke-width="1.2"/>')
+
+    # tallinjen
+    s.append(f'<line x1="{X0:.1f}" y1="{YB:.1f}" x2="{X1:.1f}" '
+             f'y2="{YB:.1f}" stroke="{INK}" stroke-width="1.4"/>')
+    v = lo
+    while v <= hi + 1e-9:
+        x = X(v)
+        hel = abs(v - round(v)) < 1e-9
+        s.append(f'<line x1="{x:.1f}" y1="{YB - (5 if hel else 3):.1f}" '
+                 f'x2="{x:.1f}" y2="{YB + (5 if hel else 3):.1f}" '
+                 f'stroke="{MUT}" stroke-width="1.1"/>')
+        if hel:
+            s.append(f'<text x="{x:.1f}" y="{YB + 18:.1f}" '
+                     f'text-anchor="middle" fill="{MUT}" font-size="10.5">'
+                     f'{_dk(v)}</text>')
+        v += trin
+    # roedderne markeres paa linjen
+    for a, r in par:
+        s.append(f'<circle cx="{X(r):.1f}" cy="{YB:.1f}" r="4" '
+                 f'fill="{BLA if a > 1 else ORA}" stroke="#fff" '
+                 f'stroke-width="1.3"/>')
+    s.append(f'<circle cx="{x1:.1f}" cy="{YB:.1f}" r="4.6" fill="{GRO}" '
+             f'stroke="#fff" stroke-width="1.4"/>')
+    s.append(f'<text x="{x1:.1f}" y="{YB + 33:.1f}" text-anchor="middle" '
+             f'fill="{GRO}" font-weight="700" font-size="11">'
+             f'1 står stille</text>')
+    s.append('</svg>')
+    return ''.join(s)

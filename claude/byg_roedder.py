@@ -121,6 +121,34 @@ assert EKS[1]['a'] == 1 and EKS[1]['b'] == 70
 assert 70 == 2 * 5 * 7 and 72 == 2 ** 3 * 3 ** 2
 assert abs(EKS[0]['n'] - EKS[1]['n']) == 2, 'de skal ligne hinanden'
 
+# ---- Regel 6: roedder af decimaltal ---------------------------------
+# Roden traekker ALTID tallet hen mod 1. Over 1 bliver den mindre, under
+# 1 bliver den stoerre, og 1 selv staar stille. Det tjekkes her for hele
+# figurens og tabellens indhold, for det er hele reglens paastand.
+DEC_PILE = [F(1, 4), F(81, 100), F(9, 4), F(4)]
+for _a in DEC_PILE:
+    _r = F(math.isqrt(_a.numerator * _a.denominator), _a.denominator)
+    assert _r * _r == _a, _a
+    if _a > 1:
+        assert _a > _r > 1, _a
+    elif _a < 1:
+        assert _a < _r < 1, _a
+
+# Decimaltal, hvor roden gaar glat op. Antallet af decimaler halveres.
+DEC_TABEL = []
+for _d in ('0,01', '0,04', '0,25', '0,81', '1,44', '2,25'):
+    _x = F(_d.replace(',', '.'))
+    _r = F(math.isqrt(_x.numerator * _x.denominator), _x.denominator)
+    assert _r * _r == _x, _d
+    _rs = str(float(_r)).replace('.', ',')
+    _nd, _nr = len(_d.split(',')[1]), len(_rs.split(',')[1])
+    assert _nd == 2 * _nr, (_d, _rs)        # decimalerne halveres
+    DEC_TABEL.append((_d, _rs, _nd, _nr))
+assert len(DEC_TABEL) == 6
+
+# Kun 0 og 1 er deres egen kvadratrod: x² = x giver x(x − 1) = 0.
+assert [x for x in range(0, 50) if x * x == x] == [0, 1]
+
 TRIN = [
  ('En rod ganget med sig selv giver tallet',
   'Det er hele definitionen. √a er det tal, der giver a, når det ganges '
@@ -211,6 +239,37 @@ ingen af dem er der to af, så der er intet kvadrat at trække ud.<br><br>
 {EKS[0]['rod']}. Tjek til sidst ved at gange op:
 {EKS[0]['a']}{rod(EKS[0]['b'])} · {EKS[0]['a']}{rod(EKS[0]['b'])} =
 {EKS[0]['a']} · {EKS[0]['a']} · {EKS[0]['b']} = {EKS[0]['n']} ✓</div>'''),
+
+ ('Rødder af decimaltal — 1 er vendepunktet',
+  'Kvadratroden trækker <b>altid</b> tallet hen mod 1. Er tallet større '
+  'end 1, bliver roden mindre. Er tallet mindre end 1, bliver roden '
+  '<b>større</b>. Og 1 selv står stille.',
+  f'{rod("0,25")} = 0,5',
+  FG.rodpile([0.25, 0.81, 2.25, 4],
+             titel='Kvadratroden trækker tallet hen mod 1'),
+  f'''<div class="note"><b>Her tager næsten alle fejl.</b> «En kvadratrod
+gør tal mindre» holder kun over 1. Under 1 gør den tallet
+<b>større</b>: {rod("0,25")} = 0,5, og 0,5 er mere end 0,25. Se på
+figuren — de orange buer peger til højre, de blå til venstre, og begge
+ender ved 1.<br><br>
+<b>Sådan regner du den.</b> Lav decimaltallet om til en brøk, og brug
+regel 3:
+{rod("0,25")} = {rod("(25/100)")} = {rod(25)} / {rod(100)} = 5 / 10 =
+<b>0,5</b>. Tjek: 0,5 · 0,5 = 0,25 ✓<br><br>
+<b>Og genvejen:</b> antallet af decimaler <b>halveres</b>. Det virker
+kun, når antallet af decimaler er lige, og cifrene danner et kvadrattal
+— ellers går roden ikke op, præcis som med hele tal.</div>
+<table class="om eks"><thead><tr><th>Tal</th><th>Decimaler</th>
+<th>Rod</th><th>Decimaler</th></tr></thead><tbody>
+{''.join("<tr><td>" + rod(d) + "</td><td>" + str(nd) + "</td><td><b>"
+         + r + "</b></td><td>" + str(nr) + "</td></tr>"
+         for d, r, nd, nr in DEC_TABEL)}
+</tbody></table>
+<div class="note"><b>Og 1 er det eneste positive tal, der er sin egen
+kvadratrod.</b> Leder du efter et decimaltal lige ved siden af, der også
+giver 1, findes det ikke: x · x = x kan kun løses af 0 og 1. Derfor er
+1 ikke bare et tal på linjen — det er det punkt, alle andre tal bliver
+trukket hen imod.</div>'''),
 ]
 
 # ------------------------------------------------------- roedder som potenser

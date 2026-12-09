@@ -1,6 +1,6 @@
 # Arbejdslog · 9. klasse-sitet
 
-Sidst opdateret: 2026-12-04
+Sidst opdateret: 2026-12-09
 
 Læs denne fil først i en ny session, og opdatér den til sidst.
 
@@ -101,6 +101,35 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Lavet 9. december 2026 · regel 6 på rødder-siden: rødder af decimaltal
+
+Brugeren spurgte, hvordan man finder kvadratroden af 1 med decimaltal.
+Svaret er, at der ikke findes et decimaltal ved siden af — x · x = x har
+kun løsningerne 0 og 1. Men spørgsmålet åbnede for det, der er værd at
+lære, og det blev til **regel 6**.
+
+**Grebet er ikke «større eller mindre», men retning: kvadratroden
+trækker altid tallet hen mod 1.** Over 1 bliver roden mindre, under 1
+bliver den større, og 1 står stille. Det forklarer begge halvdele med én
+sætning — og fjerner den fejl, næsten alle laver: at en kvadratrod «gør
+tal mindre». Det holder kun over 1.
+
+Resten af reglen: lav decimaltallet om til en brøk og brug regel 3
+(√0,25 = √25 / √100 = 0,5), og genvejen om at antallet af decimaler
+halveres — med forbeholdet om, at det kun virker ved et lige antal
+decimaler og cifre, der danner et kvadrattal.
+
+**Ny figur `rodpile()`:** en tallinje med en bue fra hvert tal til dets
+rod. Buerne starter og ender *på* linjen, og det bredeste spring får den
+højeste bue, så de mindre ligger inden i og intet skærer. Figuren
+asserter sin egen påstand: for hvert tal tjekkes, at roden ligger mellem
+tallet og 1.
+
+**Første udgave var forkert tegnet:** buerne lå og svævede over linjen
+med start- og slutpunkter i luften, så man ikke kunne se, hvor 4 og 2,25
+sad. Rettet, så begge ender sidder på tallinjen, og mærkaten står i
+buens top.
 
 ## Lavet 4. december 2026 · reglen om √1 på rødder-siden
 
