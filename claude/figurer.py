@@ -2582,12 +2582,17 @@ def afsaet(spoergsmaal, konkrete, W=640, H=215, farve=None,
 #  SAMFUNDSFAG: Folketinget og det politiske landskab
 # ============================================================================
 
-def folketingssal(partier, titel='', W=640, raekker=5, flertal=None):
+def folketingssal(partier, titel='', W=640, raekker=5, flertal=None,
+                  ramme=None, rammenavn=''):
     """Folketingssalen som en halvcirkel af sæder - ét sæde pr. mandat.
 
     partier  [(navn, mandater, farve)] fra venstre mod højre i salen.
     flertal  antal mandater, der udgør et flertal. Tegnes som en streg
              gennem buen dér, hvor flertallet er nået talt fra venstre.
+    ramme    navnene paa de partier, der skal have en ramme om sig — fx
+             regeringens. De SKAL ligge i forlaengelse af hinanden i
+             listen, ellers er der ingen sammenhaengende bue at tegne,
+             og der rejses en fejl i stedet for at tegne noget forkert.
 
     Alle sædepladser er **beregnet**, ikke sat i hånden: rækkerne får sæder
     efter deres radius (den yderste række er længst og får flest), resten
@@ -2625,6 +2630,8 @@ def folketingssal(partier, titel='', W=640, raekker=5, flertal=None):
     sr = 0.40 * min(buespring, raekkespring)
 
     mg = 14
+    if ramme:
+        mg = 30            # plads til rammens maerkat uden for buen
     skala = (W - 2 * mg) / (2 * (R_UD + sr))
     cx, cy = W / 2, mg + (R_UD + sr) * skala
     LEGH = 22 * ((len(partier) + 2) // 3) + 10
@@ -2639,6 +2646,60 @@ def folketingssal(partier, titel='', W=640, raekker=5, flertal=None):
                  f'font-size="13" font-weight="bold">{titel}</text>')
     g = f'<g transform="translate(0 {ty})">'
     s.append(g)
+
+    if ramme:
+        # Rammen skal daekke praecis de saeder, partierne har. Foerst
+        # tjekkes, at partierne sidder i forlaengelse af hinanden —
+        # ellers er der ingen sammenhaengende gruppe at tegne om.
+        navne = [n for n, _, _ in partier]
+        for r in ramme:
+            assert r in navne, f'{r} er ikke i salen'
+        idx = sorted(navne.index(r) for r in ramme)
+        assert idx == list(range(idx[0], idx[-1] + 1)), (
+            'partierne i rammen sidder ikke ved siden af hinanden: '
+            + ', '.join(ramme))
+        foer = sum(m for _, m, _ in partier[:idx[0]])
+        antal_r = sum(partier[i][1] for i in idx)
+
+        # Én lige radial kant duer ikke: raekkerne har forskelligt antal
+        # saeder, saa partiskellet ligger i sin egen vinkel i hver raekke.
+        # Et forsoeg paa at tegne én sektor skar tvaers gennem naboernes
+        # prikker. Derfor beregnes baandet raekke for raekke af de saeder,
+        # der faktisk ligger der.
+        eget = {}
+        for k in range(foer, foer + antal_r):
+            v, r = pladser[k]
+            eget.setdefault(round(r, 6), []).append(v)
+        for r_, vs in sorted(eget.items()):
+            k_raekke = antal[radier.index(
+                min(radier, key=lambda x: abs(x - r_)))]
+            halv = 90.0 / k_raekke          # halvdelen af saedeafstanden
+            v0, v1 = max(vs) + halv, min(vs) - halv
+            ri = (r_ - raekkespring * 0.5) * skala
+            ro = (r_ + raekkespring * 0.5) * skala
+            a0, a1 = math.radians(v0), math.radians(v1)
+            px = lambda rr, aa: (cx + rr * math.cos(aa), cy - rr * math.sin(aa))
+            p1, p2, p3, p4 = px(ri, a0), px(ro, a0), px(ro, a1), px(ri, a1)
+            s.append(
+                f'<path d="M{p1[0]:.1f},{p1[1]:.1f} L{p2[0]:.1f},{p2[1]:.1f} '
+                f'A{ro:.1f},{ro:.1f} 0 0 1 {p3[0]:.1f},{p3[1]:.1f} '
+                f'L{p4[0]:.1f},{p4[1]:.1f} '
+                f'A{ri:.1f},{ri:.1f} 0 0 0 {p1[0]:.1f},{p1[1]:.1f} Z" '
+                f'fill="{INK}" fill-opacity="0.10" stroke="none"/>')
+        if rammenavn:
+            v_m = (max(pladser[foer][0], pladser[foer + antal_r - 1][0])
+                   + min(pladser[foer][0], pladser[foer + antal_r - 1][0])) / 2
+            # Maerkaten laa foer inde i baandet: baandets yderkant gaar
+            # til R_UD + raekkespring/2, og det er laengere ude end
+            # R_UD + 2·sr. Den skal uden for DEN kant, ikke uden for buen.
+            am = math.radians(v_m)
+            r_ud = (R_UD + raekkespring * 0.5) * skala + 13
+            mx = cx + r_ud * math.cos(am)
+            my = cy - r_ud * math.sin(am) + 4
+            s.append(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="middle" '
+                     f'fill="{INK}" font-size="11.5" font-weight="700" '
+                     f'stroke="#fff" stroke-width="3.5" paint-order="stroke">'
+                     f'{rammenavn} {antal_r}</text>')
 
     i = 0
     for navn, m, farve in partier:
