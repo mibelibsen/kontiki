@@ -222,7 +222,7 @@ font-size:9pt;line-height:1.38;break-before:page;page-break-before:always}
 .kilder h2{font-size:11pt;margin:0 0 2mm}
 .kilder ol{margin:0;padding-left:5mm}
 .kilder li{margin:0 0 1.4mm}
-.kilder .url{color:#444;font-style:italic}
+.kilder .url{color:#444;font-style:italic;overflow-wrap:anywhere}
 .fod{margin-top:4mm;color:#444;font-size:8.5pt;font-style:italic}
 .figur{margin:3mm 0 4mm;text-align:center;break-inside:avoid;
 page-break-inside:avoid}

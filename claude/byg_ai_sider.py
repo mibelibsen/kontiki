@@ -107,10 +107,27 @@ KORT = [
 ]
 
 
+CSS_EKSTRA = """
+.fakta{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:16px 22px;
+margin:18px 0;max-width:74ch}
+.fakta h3{margin:0 0 8px;font-size:1.05rem}
+.fakta p{margin:0 0 8px}
+.fakta ul{margin:0 0 8px;padding-left:20px}
+.fakta li{margin:0 0 6px}
+.fakta>*:last-child{margin-bottom:0}
+@media print{.fakta{break-inside:avoid;page-break-inside:avoid}}
+/* en lang kilde-URL kunne ikke brydes og skubbede siden 28 px ud
+   til højre på en telefon */
+ol.kilder .url{overflow-wrap:anywhere}
+"""
+
+
 def main():
     ud = []
     for navn, titel, k in SIDER:
         doc = S.side(titel, 'samfundsfag', k)
+        doc = doc.replace('</style>', CSS_EKSTRA + '</style>', 1)
         # Siderne skal vaere selvbaerende: intet hentes fra sitets rod.
         assert not re.search(r'(href|src)="/', doc), f'{navn} henter fra roden'
         assert '<svg' in doc, f'{navn} mangler figurer'

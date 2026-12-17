@@ -119,6 +119,22 @@ FIG_TEST = FG.procesdiagram([
     ('Så må den ikke gøres tilgængelig for almenheden', '', 'svar'),
 ], W=600, farver={'test': FG.BLA, 'svar': FG.ROD})
 
+FAKTA = """
+<div class="fakta"><h3>Hvad er en forordning?</h3>
+<p>EU laver to slags regler:</p>
+<ul>
+<li><b>En forordning</b> gælder direkte i alle 27 lande fra den dag, den
+træder i anvendelse. Folketinget stemmer ikke om den og kan ikke ændre et
+ord i den. AI-forordningen er en af dem.</li>
+<li><b>Et direktiv</b> sætter kun et mål. Hvert land skriver selv den lov,
+der skal nå målet, og bestemmer hvordan.</li>
+</ul>
+<p>Dertil kommer <b>de danske love</b>. Dem vedtager Folketinget alene, og
+de gælder kun her. En <i>supplerende lov</i> udfylder det, forordningen
+overlader til landene selv: hvem der skal føre tilsyn, og hvad det koster
+at bryde reglerne.</p></div>
+"""
+
 BROEDTEKST = f"""
 <h1>Hvem bestemmer over kunstig intelligens?</h1>
 <p class="und">En juridisk, politisk og økonomisk belysning af
@@ -132,12 +148,15 @@ rettighed, Folketinget selv har vedtaget: retten til deres eget ansigt og
 deres egen stemme.<sup>8</sup> Rapporten undersøger, hvem der laver
 reglerne om AI, hvad de kræver, og hvem der skal håndhæve dem.</p>
 
+{FAKTA}
+
 <h2>Jura: en forordning gælder af sig selv</h2>
-<p>En forordning er ikke et direktiv. Den «gælder umiddelbart i hver
-medlemsstat», og derfor er hele forordningsteksten kun trykt som bilag til
-det danske lovforslag «udelukkende begrundet i praktiske
-hensyn».<sup>5</sup> Folketinget kan ikke ændre en linje i den. Reglerne
-kom i etaper, og tre af dem er allerede trådt i kraft:</p>
+<p>Man kan se det i det danske lovforslag. Hele forordningsteksten er
+trykt som bilag til det — men kun «udelukkende begrundet i
+praktiske hensyn», for den «gælder umiddelbart i hver medlemsstat»
+alligevel.<sup>5</sup> Bilaget er en serviceoplysning, ikke en
+vedtagelse. Reglerne kom i etaper, og tre af dem er allerede trådt i
+kraft:</p>
 
 <div class="figur bred">{FIG_TID}
 <p class="figtekst">Afstanden mellem punkterne er beregnet af datoerne, så
@@ -221,6 +240,9 @@ def anslag(html_):
     # derfor klippes ud, FOER taggene fjernes - ellers taeller teksten
     # inde i en SVG med.
     t = re.sub(r'(?s)<div class="figur[^"]*">.*?</div>', '', html_)
+    # faktaboksen er en boks, ikke løbende brødtekst - den tæller ikke
+    # med i normalsiderne, ligesom figurerne ikke gør
+    t = re.sub(r'(?s)<div class="fakta">.*?</div>', '', t)
     t = re.sub(r'<[^>]+>', '', t)
     t = t.replace('&nbsp;', ' ')
     return len(' '.join(t.split()))
@@ -241,8 +263,16 @@ font-size:9pt;line-height:1.38;break-before:page;page-break-before:always}
 .kilder h2{font-size:11pt;margin:0 0 2mm}
 .kilder ol{margin:0;padding-left:5mm}
 .kilder li{margin:0 0 1.4mm}
-.kilder .url{color:#444;font-style:italic}
+.kilder .url{color:#444;font-style:italic;overflow-wrap:anywhere}
 .fod{margin-top:4mm;color:#444;font-size:8.5pt;font-style:italic}
+.fakta{border:1px solid #666;border-left:4px solid #1a2233;
+border-radius:2mm;padding:4mm 6mm 3mm;margin:4mm 0 5mm;
+background:#f4f6fb;break-inside:avoid;page-break-inside:avoid}
+.fakta h3{font-size:11.5pt;margin:0 0 2mm}
+.fakta p{margin:0 0 2mm;text-align:left}
+.fakta ul{margin:0 0 2mm;padding-left:5mm}
+.fakta li{margin:0 0 1.5mm}
+.fakta>*:last-child{margin-bottom:0}
 .figur{margin:3mm 0 4mm;text-align:center;break-inside:avoid;
 page-break-inside:avoid}
 .figur svg{max-width:112mm;height:auto}
@@ -262,7 +292,8 @@ DOK = ('<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8">'
        f'<div class="kilder"><h2>Kilder</h2><ol>{kilder_html}</ol>'
        f'<p class="fod">Alle kilder er primære og hentet 17. december 2026. '
        f'Brødteksten er {{anslag}} anslag inkl. mellemrum, svarende til '
-       f'{{sider}} normalsider à 2.000 anslag. Kildelisten tæller ikke med.'
+       f'{{sider}} normalsider à 2.000 anslag. Kildelisten og faktaboksen '
+       f'tæller ikke med.'
        f'</p></div></div></body></html>')
 
 

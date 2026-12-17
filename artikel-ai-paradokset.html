@@ -113,6 +113,19 @@ ol.kilder .url{font-style:italic}
 @media print{header.top,.printbtn,.btnlink{display:none!important}
 main{padding:0}body{font-size:11pt}@page{size:A4;margin:16mm}
 .opg,blockquote,table.k{break-inside:avoid}}
+
+.fakta{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:16px 22px;
+margin:18px 0;max-width:74ch}
+.fakta h3{margin:0 0 8px;font-size:1.05rem}
+.fakta p{margin:0 0 8px}
+.fakta ul{margin:0 0 8px;padding-left:20px}
+.fakta li{margin:0 0 6px}
+.fakta>*:last-child{margin-bottom:0}
+@media print{.fakta{break-inside:avoid;page-break-inside:avoid}}
+/* en lang kilde-URL kunne ikke brydes og skubbede siden 28 px ud
+   til højre på en telefon */
+ol.kilder .url{overflow-wrap:anywhere}
 </style></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html">321flyv · <span>9. klasse</span></a><nav class="tabs"><a class="" href="matematik.html">Matematik</a><a class="active" href="samfundsfag.html">Samfundsfag</a><a class="" href="tysk.html">Tysk</a><a class="" href="fysik.html">Fysik</a></div></header><main><section class="hero"><span class="pill">Samfundsfag · artikel</span><h1>AI-paradokset, læst efter i sømmene</h1><p>Et opslag fra december 2026 siger, at danske virksomheder bruger AI tre gange så meget som amerikanske. Noget af det er dokumenteret, noget af det kan slet ikke måles på den måde. En øvelse i at læse tal, der ser sikre ud.</p><button class="printbtn" onclick="window.print()">Print siden</button><a class="btnlink ghost" href="rapport-ai-forordningen.html">Læs rapporten om AI-lovene</a><a class="btnlink ghost" href="samfundsfag.html">Tilbage til samfundsfag</a></section><div class="rap">
 <h1>Er Danmark verdensmester i kunstig intelligens?</h1>
 <p class="und">Et opslag, fire grafer — og en øvelse i at læse tal</p>
