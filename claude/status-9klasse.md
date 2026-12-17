@@ -132,6 +132,18 @@ Den stablede sammenligningstabel på telefon mistede sine
 kolonneoverskrifter, så tre svar stod anonymt under hinanden. Cellerne
 bærer nu ideologiens navn i dens egen farve via `::before`.
 
+**Øveafsnit** med 18 udsagn, seks fra hver. Facit bestemmes i Python;
+JavaScript sammenligner kun et indeks med et indeks. Tre værn i
+scriptet: ingen ideologi må kunne gættes på et ord, der kun står i dens
+egne udsagn (det fangede, at «skat» og «marked» kun optrådte ét sted),
+der må ikke stå tre ens svar i træk, og hver ideologi skal være spredt
+over listen. Første blandingsnøgle — en sum af tegnværdier — lagde alle
+seks liberale udsagn sidst; nu er nøglen en md5 af udsagnet.
+
+Brugeren fangede en formulering, der ikke forklarede noget:
+«konservatismen er ikke bare liberalisme med fart på bremsen». Den er
+skrevet om til, hvor de to faktisk begynder hvert sit sted.
+
 ## Lavet 17. december 2026 · to AI-tekster til samfundsfag
 
 **Rapporten «Hvem bestemmer over kunstig intelligens?»** — to normalsider

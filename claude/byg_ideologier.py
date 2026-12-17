@@ -21,7 +21,9 @@ samfundsfagssiderne ser ens ud.
 
     python3 claude/byg_ideologier.py
 """
+import hashlib
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -187,6 +189,157 @@ akse_tabel = (
             f'<td>{lav}</td><td>{hoej}</td></tr>'
             for navn, sp, lav, hoej, *_ in AKSER) + '</tbody></table>')
 
+# ============================================== det interaktive oeveafsnit
+# Facit bestemmes HER. JavaScript faar en faerdig liste og afgoer intet
+# selv: det sammenligner et indeks med et indeks.
+UDSAGN = [
+ ('Skatten skal ned. Folk ved bedst selv, hvad deres penge skal bruges til.',
+  'lib', 'Lav skat og lille stat: pengene gør mest gavn, hvor de er tjent.'),
+ ('Et forbud skal begrundes. Friheden behøver ingen begrundelse.',
+  'lib', 'Frihed er udgangspunktet — det er indgrebet, der skal forsvares.'),
+ ('Staten skal sikre, at alle kan komme i gang — ikke at alle ender samme '
+  'sted.', 'lib', 'Lige chancer, ikke lige resultat.'),
+ ('Lad virksomhederne konkurrere. Konkurrence giver bedre varer til lavere '
+  'pris, end et ministerium gør.', 'lib', 'Markedet fordeler bedst.'),
+ ('Også et flertal skal holde sig inden for loven.', 'lib',
+  'Retsstat: magten er bundet af loven, også når flertallet vil noget '
+  'andet. En konservativ kan sige det samme — men det er liberalismens '
+  'kernetanke.'),
+ ('Hvad voksne mennesker gør ved sig selv, skal politikerne holde sig fra.',
+  'lib', 'Personlig frihed: den enkelte bestemmer over sit eget liv.'),
+ ('Lad os prøve det af i det små først. Store reformer ødelægger tit noget, '
+  'der virkede.', 'kons', 'Forandring lidt ad gangen.'),
+ ('Familien og foreningslivet løser opgaver, som staten aldrig kommer til '
+  'at løse lige så godt.', 'kons', 'Fællesskaber før staten.'),
+ ('Man skylder det samfund, man er vokset op i, noget. Rettigheder kommer '
+  'med pligter.', 'kons', 'Pligt fylder lige så meget som ret.'),
+ ('Der skal være ro og orden i gaderne. Uden tryghed er friheden ikke meget '
+  'værd.', 'kons', 'Lov og orden: tryghed er en forudsætning for frihed.'),
+ ('Vi har fået skolen i arv. Den skal afleveres i ordentlig stand til dem '
+  'efter os.', 'kons', 'Det nedarvede har en værdi i sig selv.'),
+ ('Markedet er fint, men det skal ikke bestemme, hvordan vores land ser ud.',
+  'kons', 'Marked, ja — men bundet af moral og af nationens interesse.'),
+ ('Sundhed skal ikke afhænge af, hvad du har på kontoen.', 'soc',
+  'Skole og sundhed skal være gratis, når man står med behovet.'),
+ ('Det er ikke dovenskab. Det er vilkår — se på, hvor de fattige børn bor.',
+  'soc', 'Mennesket formes af sine vilkår; uligheden skyldes indretningen.'),
+ ('Skatten skal stige med indkomsten. De bredeste skuldre skal bære de '
+  'tungeste byrder.', 'soc', 'Solidaritet: den stærke betaler for den '
+  'svage, for man kunne selv have byttet plads.'),
+ ('Det nytter ikke at tale om frihed, hvis man ikke har råd til at bruge '
+  'den.', 'soc',
+  'Frihed <i>til</i> faktisk at kunne — ikke kun frihed fra tvang.'),
+ ('Dem, der arbejder på fabrikken, skal også have indflydelse på, hvad '
+  'overskuddet går til.', 'soc', 'Arbejdet skaber værdien.'),
+ ('Energi og transport er for vigtige til at overlade til et marked, der '
+  'skal tjene på dem.', 'soc',
+  'Fællesskabet skal styre det, alle afhænger af.'),
+]
+_NAVN = {'lib': 'Liberalisme', 'kons': 'Konservatisme', 'soc': 'Socialisme'}
+NOEGLE = ['lib', 'kons', 'soc']           # knappernes faste rækkefølge
+
+assert len(set(u for u, _, _ in UDSAGN)) == len(UDSAGN), 'ens udsagn'
+for _h in NOEGLE:
+    _n = sum(1 for _, h, _ in UDSAGN if h == _h)
+    assert _n == 6, f'{_h} har {_n} udsagn, ikke 6'
+# ingen ideologi maa kunne gaettes paa et ord, der kun staar i dens egne
+for _ord in ('skat', 'frihed', 'marked'):
+    _hvem = {h for u, h, _ in UDSAGN if _ord in u.lower()}
+    assert len(_hvem) >= 2, f'«{_ord}» optræder kun hos {_hvem}'
+
+# Raekkefoelgen blandes HER og er den samme hver gang, saa to unger ved
+# siden af hinanden ser det samme. Noeglen er udsagnets egen tekst.
+BANK = sorted(
+    ({'u': u, 'svar': NOEGLE.index(h), 'hvorfor': hv}
+     for u, h, hv in UDSAGN),
+    key=lambda p: hashlib.md5(p['u'].encode()).hexdigest())
+# Blandingen skal faktisk blande. Foerste forsoeg sorterede efter en sum
+# af tegnvaerdier og lagde alle seks liberale udsagn sidst.
+_r = [p['svar'] for p in BANK]
+for _k in range(len(_r) - 2):
+    assert len(set(_r[_k:_k + 3])) > 1, f'tre ens svar i træk ved nr. {_k + 1}'
+for _h in range(3):
+    _plads = [i for i, v in enumerate(_r) if v == _h]
+    assert max(_plads) - min(_plads) >= 12, f'{NOEGLE[_h]} klumper sammen'
+
+_knapper = ''.join(
+    f'<button type="button" class="ovebtn" data-i="{i}" '
+    f'style="--ic:{f}">{_NAVN[n]}</button>'
+    for i, (n, f) in enumerate(zip(NOEGLE, (LIB, KONS, SOC))))
+
+OEVE_HTML = f'''
+<section class="ove" id="oev">
+<div class="ovehead"><span class="ovetag">Øv dig</span>
+<h3>Hvem siger hvad?</h3><span class="ovescore">0 / 0</span></div>
+<p class="ovesub">Læs udsagnet, og tryk på den ideologi, det passer bedst
+til. Flere af dem kunne godt siges af en anden — men ét af de tre svar
+passer bedst til principperne ovenfor.</p>
+<div class="oveopg"></div>
+<div class="oveknapper">{_knapper}</div>
+<div class="ovefb"></div>
+<div class="oveknap"><button type="button" class="ovebtn ny">Næste
+udsagn</button><button type="button" class="ovebtn nulstil">Start
+forfra</button></div>
+</section>'''
+
+OEVE_JS = '''
+(function(){
+ var B=OEVE.bank, N=OEVE.navne, n=B.length;
+ var sek=document.getElementById('oev');
+ if(!sek)return;
+ var opg=sek.querySelector('.oveopg'), fb=sek.querySelector('.ovefb'),
+     sc=sek.querySelector('.ovescore'),
+     knapper=[].slice.call(sek.querySelectorAll('.oveknapper .ovebtn')),
+     bNy=sek.querySelector('.ny'), bNul=sek.querySelector('.nulstil');
+ var raek=[], plads=0, rigtige=0, stillet=0, svaret=false;
+ function bland(){
+  raek=[];for(var i=0;i<n;i++)raek.push(i);
+  for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));
+   var t=raek[j];raek[j]=raek[k];raek[k]=t;}
+  plads=0;
+ }
+ function score(){sc.textContent=rigtige+' / '+stillet;}
+ function naeste(){
+  if(plads>=n)bland();
+  svaret=false;
+  var p=B[raek[plads]];
+  opg.innerHTML='<p class="udsagn">\\u00ab'+p.u+'\\u00bb</p>';
+  fb.className='ovefb';fb.innerHTML='';
+  knapper.forEach(function(b){b.className='ovebtn';b.disabled=false;});
+  bNy.disabled=true;
+ }
+ function svar(i){
+  if(svaret)return;
+  svaret=true;stillet++;
+  var p=B[raek[plads]], ret=p.svar;
+  knapper.forEach(function(b,j){
+   b.disabled=true;
+   if(j===ret)b.className='ovebtn rigtig';
+   else if(j===i)b.className='ovebtn forkert';
+  });
+  if(i===ret){rigtige++;
+   fb.className='ovefb ja';
+   fb.innerHTML='<b>Rigtigt \\u2014 '+N[ret]+'.</b> '+p.hvorfor;
+  }else{
+   fb.className='ovefb nej';
+   fb.innerHTML='<b>Nej, det er '+N[ret]+'.</b> '+p.hvorfor;
+  }
+  plads++;score();bNy.disabled=false;
+ }
+ knapper.forEach(function(b){
+  b.addEventListener('click',function(){svar(+b.dataset.i);});
+ });
+ bNy.addEventListener('click',naeste);
+ bNul.addEventListener('click',function(){
+  rigtige=0;stillet=0;bland();score();naeste();
+ });
+ bland();score();naeste();
+})();'''
+assert '</script' not in OEVE_JS
+
+OEVE_DATA = json.dumps({'bank': BANK, 'navne': [_NAVN[k] for k in NOEGLE]},
+                       ensure_ascii=False)
+
 KROP = f"""
 <section class="hero"><span class="pill">Samfundsfag · ideologier</span>
 <h1>De tre ideologier</h1>
@@ -195,6 +348,7 @@ hvad de mener. Her er principperne, de samme seks spørgsmål stillet til
 alle tre, og et edderkoppespind, der viser, hvor de trækker fra
 hinanden.</p>
 <button class="printbtn" onclick="window.print()">Print siden</button>
+<a class="btnlink ghost" href="#oev">Hop til øveafsnittet</a>
 <a class="btnlink ghost" href="folketinget.html">Se salen i Folketinget</a>
 <a class="btnlink ghost" href="samfundsfag.html">Tilbage til samfundsfag</a>
 </section>
@@ -238,13 +392,22 @@ kommunist er ikke enige, selv om begge kaldes socialister.</p></div>
 frihed, at ingen blander sig. For socialismen er frihed, at man faktisk
 har råd og mulighed. De to kan derfor begge sige «vi kæmper for friheden»
 og mene noget forskelligt.</li>
-<li><b>Konservatismen er ikke bare «liberalisme med fart på bremsen».</b>
-Den har sin egen begrundelse: fællesskabet og det nedarvede har en værdi i
-sig selv, også når det ikke kan betale sig.</li>
+<li><b>Konservatismen er ikke en langsom udgave af liberalismen.</b> De
+to begynder forskellige steder. Liberalismen begynder ved den enkelte og
+spørger, hvad staten må blande sig i. Konservatismen begynder ved det
+fællesskab, man er født ind i, og spørger, hvad man skylder det. Derfor
+kan en konservativ godt gå ind for et forbud, en liberal vil afvise — og
+forsvare en gammel ordning, selv om den ikke kan betale sig.</li>
 <li><b>Ingen af de tre findes rent.</b> Den danske velfærdsstat er bygget
 af socialdemokrater, men bruger markedet; og et liberalt parti i Danmark
 går ind for gratis skole. Ideologierne er pejlemærker, ikke partiprogrammer.</li>
 </ul>
+
+<h2 class="sec">Øv dig</h2>
+<p>Atten udsagn, seks fra hver. Du kan blive ved — rækkefølgen blandes,
+hver gang du har været hele vejen rundt. Øveafsnittet kommer ikke med,
+når siden printes.</p>
+{OEVE_HTML}
 
 <button class="printbtn" onclick="window.print()">Print siden</button>
 """
@@ -271,16 +434,58 @@ table.k.tre td{border:0;border-bottom:1px solid var(--line)}
 table.k.tre td:last-child{border-bottom:0}
 table.k.tre td[data-ideo]::before{content:attr(data-ideo) ": ";
 font-weight:700;color:var(--ic)}}
+.ove{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+padding:20px 22px;margin:18px 0}
+.ovehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ovehead h3{margin:0;font-size:1.12rem;flex:1}
+.ovetag{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+font-weight:700;color:var(--accent);background:var(--accent-soft);
+border-radius:999px;padding:4px 11px}
+.ovescore{font-variant-numeric:tabular-nums;font-weight:700;
+color:var(--muted);font-size:.95rem}
+.ovesub{color:var(--muted);font-size:.95rem;margin:8px 0 14px}
+.oveopg p.udsagn{background:var(--panel2);border:1px solid var(--line);
+border-radius:12px;padding:18px 20px;margin:0 0 14px;font-size:1.12rem;
+line-height:1.45}
+.oveknapper{display:flex;gap:10px;flex-wrap:wrap}
+.ovebtn{font-family:inherit;font-size:.97rem;font-weight:700;cursor:pointer;
+border:1px solid var(--line);background:#fff;color:var(--ink);
+border-radius:10px;padding:11px 18px}
+.oveknapper .ovebtn{border-color:var(--ic);color:var(--ic);flex:1 1 170px}
+.oveknapper .ovebtn:hover:not(:disabled){background:var(--ic);color:#fff}
+.oveknapper .ovebtn:disabled{cursor:default;opacity:.55}
+.oveknapper .ovebtn.rigtig{background:var(--good,#1a8f5e);border-color:
+var(--good,#1a8f5e);color:#fff;opacity:1}
+.oveknapper .ovebtn.forkert{background:#c23b4b;border-color:#c23b4b;
+color:#fff;opacity:1}
+.ovefb{margin:14px 0 0;padding:0;font-size:.98rem;line-height:1.5}
+.ovefb.ja,.ovefb.nej{padding:13px 16px;border-radius:11px;
+border-left:4px solid}
+.ovefb.ja{background:#eaf7f0;border-color:#1a8f5e}
+.ovefb.nej{background:#fdeef0;border-color:#c23b4b}
+.oveknap{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.oveknap .ovebtn:hover:not(:disabled){border-color:var(--accent);
+color:var(--accent)}
+.oveknap .ovebtn:disabled{opacity:.4;cursor:default}
+@media print{.ove{display:none!important}}
 '''
 
 
 def main():
     doc = S.side('De tre ideologier', 'ideologier', KROP)
     doc = doc.replace('</style>', CSS_EKSTRA + '</style>', 1)
+    doc = doc.replace(
+        '</body>',
+        f'<script>const OEVE={OEVE_DATA};{OEVE_JS}</script></body>', 1)
     # Siden skal vaere selvbaerende: intet hentes fra sitets rod.
     assert not re.search(r'(href|src)="/', doc), 'siden henter fra roden'
     assert doc.count('<h1>') == 1, 'kun én h1 på siden'
     assert '<svg' in doc and 'model, ikke en måling' in doc
+    assert doc.count('<script>') == 1 and '</script></body>' in doc
+    assert 'id="oev"' in doc, 'øveafsnittet mangler'
+    # JavaScript maa ikke afgoere noget selv - facit kommer faerdigt
+    for _p in BANK:
+        assert f'"{_p["u"]}"' in doc or _p['u'] in doc
     # ingen oprindelseshistorie - det var ikke det, der blev bedt om
     for navn in ('Locke', 'Burke', 'Marx', 'Adam Smith'):
         assert navn not in doc, f'{navn} hører til oprindelsen, ikke principperne'
