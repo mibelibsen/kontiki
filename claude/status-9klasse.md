@@ -1,6 +1,6 @@
 # Arbejdslog · 9. klasse-sitet
 
-Sidst opdateret: 2026-12-09
+Sidst opdateret: 2026-12-17
 
 Læs denne fil først i en ny session, og opdatér den til sidst.
 
@@ -36,7 +36,12 @@ spillet **Fyrtøjet** på `/fyrtoejet`, som har et kort på forsiden.
 
 **Samfundsfag** har årsplan, en tekstside med syv tekster og
 **rapportopgaven** (`samfundsfagsrapport-opgave.html`) med
-**eksempelrapporten** (`rapport-vaegttabsmedicin.html`) ved siden af. AI-ordbogen
+**eksempelrapporten** (`rapport-vaegttabsmedicin.html`) ved siden af.
+Dertil **salen i Folketinget** (`folketinget.html`) og to AI-tekster fra
+17.12.: **rapporten om AI-forordningen** (`rapport-ai-forordningen.html`)
+og **artiklen om AI-paradokset** (`artikel-ai-paradokset.html`). Begge
+findes også som PDF i `vejledning/` og bygges af samme script som siden,
+så de to ikke kan komme til at sige hver sit. AI-ordbogen
 og dataarket om digital socialisering ligger nu under teksterne og har
 ikke længere egne kort på fagsiden.
 
@@ -101,6 +106,46 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Lavet 17. december 2026 · to AI-tekster til samfundsfag
+
+**Rapporten «Hvem bestemmer over kunstig intelligens?»** — to normalsider
+om EU's AI-forordning og de fire danske love. Ti kilder, alle primære:
+forordningsteksten og lovforslagenes egne PDF'er fra retsinformation.dk.
+
+Det tog en runde at finde ud af, **hvilken lov brugeren mente**. Han bad om
+«den nye AI lov der træder i kraft til januar». Jeg ledte først efter en
+dansk rammelov og fandt kun L 111, der skulle have været i kraft 2. august
+2026, og L 3, der træder i kraft dagen efter Lovtidende — ingen af dem i
+januar. Jeg var ved at melde tilbage, at datoen ikke kunne belægges. Den
+rigtige lov var **L 49**: ændringen af ophavsretsloven om personlige
+kendetegn, vedtaget 3. december 2026, i kraft 1. januar 2027. Lære: når en
+dato ikke kan findes, er det lige så ofte den forkerte lov, der bliver søgt
+efter, som en forkert dato. Søg på datoen, ikke kun på emnet.
+
+**Artiklen «Er Danmark verdensmester i kunstig intelligens?»** — brugeren
+sendte et opslag om dansk AI-brug med fire grafikker. Eurostats tal
+(15.12.2026: EU 32,5 %, Danmark og Nederlandene 58,8 %) er hentet og læst.
+Resten — Accenture, OECD, AXA, Singapore, Ipsos — er gengivet som tal,
+opslaget henviser til, og det står i artiklen, at de ikke er efterprøvet.
+Byggescriptet håndhæver skelnen og kræver, at opslagets eget
+metodeforbehold citeres.
+
+**To nye figurer i `figurer.py`:**
+
+* `datolinje(punkter, …)` — x beregnes af `date.toordinal()`, og
+  etiketterne pakkes i baner efter deres beregnede bredde, så to kasser
+  ikke kan overlappe. 1. januar og 1. februar 2027 ligger 31 dage og ti
+  pixels fra hinanden og kolliderede i første forsøg.
+* `risikopyramide(niveauer, …)` — forordningens fire trin. Måtte være sin
+  egen funktion: `pyramide()` er en regnepyramide, der nummererer lagene
+  og skriver «Øverst gøres først», og her er der ingen rækkefølge, kun en
+  rangorden.
+
+**To fejl fanget, og værn sat op imod begge:** `str()` på en float skrev
+«16,799999999999997 procentpoint» i både siden og PDF'en — begge scripts
+afviser nu tal med mere end to decimaler. Og hero-overskriften gentog
+dokumentets egen `h1` — sidebyggeren afviser nu to ens `h1` på én side.
 
 ## Lavet 9. december 2026 · quiz til 8. klasse, og en sammenligning med Gemini
 
