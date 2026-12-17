@@ -27,6 +27,7 @@ Funktioner:
 Farverne foelger sitets palet. Figurerne saettes ind i en <div class="figur">
 med en forklarende <div class="figtekst"> under.
 """
+import datetime
 from fractions import Fraction as F
 import math
 
@@ -3597,5 +3598,157 @@ def rodpile(tal, lo=0, hi=4.5, trin=0.5, titel='', W=580):
     s.append(f'<text x="{x1:.1f}" y="{YB + 33:.1f}" text-anchor="middle" '
              f'fill="{GRO}" font-weight="700" font-size="11">'
              f'1 står stille</text>')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+_MDR = ('januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli',
+        'august', 'september', 'oktober', 'november', 'december')
+
+
+def _dansk_dato(d):
+    return f'{d.day}. {_MDR[d.month - 1]} {d.year}'
+
+
+def datolinje(punkter, W=880, i_dag=None, farver=None, legende=()):
+    """Tidslinje med rigtige datoer.
+
+    punkter  [(iso-dato, etiket, art)] - art vaelger farven.
+    i_dag    iso-dato, der tegnes som en stiplet streg. None = ingen streg.
+
+    X-positionen BEREGNES af datoen (date.toordinal()), ikke af raekkefoelgen,
+    saa to punkter, der ligger en maaned fra hinanden, ogsaa staar taet paa
+    tegningen. Etiketterne pakkes i baner efter deres beregnede bredde, saa
+    to kasser aldrig kan overlappe hinanden - heller ikke naar to datoer
+    ligger faa dage fra hinanden.
+    """
+    F_ = farver or {}
+    assert len(punkter) >= 2, 'en tidslinje skal have mindst to datoer'
+    datoer = [datetime.date.fromisoformat(iso) for iso, _, _ in punkter]
+    ord_ = [d.toordinal() for d in datoer]
+    lo, hi = min(ord_), max(ord_)
+    spand = hi - lo
+    assert spand > 0, 'alle datoerne er den samme dag'
+    M, BANE = 8, 38
+    X0, X1 = M + 54, W - M - 54
+    xs = [X0 + (o - lo) / spand * (X1 - X0) for o in ord_]
+
+    # etiketterne pakkes i baner - foerste bane, hvor der er plads
+    kasser, baner = [], []
+    for i, (_, etiket, _) in enumerate(punkter):
+        l1, l2 = _dansk_dato(datoer[i]), etiket
+        # Consolas fylder 0,60 em pr. tegn: datolinjen staar i 9,5 og
+        # etiketten i 10,5, saa de to linjer maales hver for sig
+        b = max(len(l1) * 5.7, len(l2) * 6.3) + 16
+        x = min(max(xs[i] - b / 2, M), W - M - b)
+        for n, slut in enumerate(baner):
+            if x > slut + 7:
+                baner[n] = x + b
+                break
+        else:
+            n = len(baner)
+            baner.append(x + b)
+        kasser.append((x, b, n, l1, l2))
+
+    TOP = 10 + (15 if i_dag else 0)      # oeverste band er reserveret til 'i dag'
+    YA = TOP + 4 + len(baner) * BANE                # aksens y
+    H = YA + 34 + (16 if legende else 0)
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" '
+         f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tidslinje '
+         f'med {len(punkter)} datoer fra {_dansk_dato(datoer[0])} til '
+         f'{_dansk_dato(datoer[-1])}." {FONT}>']
+
+    # nytaarsstreger, saa man kan se, hvor et aar slutter
+    for aar in range(datoer[0].year, datoer[-1].year + 2):
+        o = datetime.date(aar, 1, 1).toordinal()
+        if not lo <= o <= hi:
+            continue
+        x = X0 + (o - lo) / spand * (X1 - X0)
+        s.append(f'<line x1="{x:.1f}" y1="{YA - 7}" x2="{x:.1f}" y2="{YA + 7}" '
+                 f'stroke="{LIN}" stroke-width="1"/>')
+        s.append(f'<text x="{x:.1f}" y="{YA + 25}" text-anchor="middle" '
+                 f'fill="{MUT}" font-size="10">{aar}</text>')
+
+    s.append(f'<line x1="{M}" y1="{YA}" x2="{W - M}" y2="{YA}" '
+             f'stroke="{MUT}" stroke-width="2"/>')
+
+    if i_dag:
+        di = datetime.date.fromisoformat(i_dag)
+        assert lo <= di.toordinal() <= hi, 'i dag ligger uden for tidslinjen'
+        x = X0 + (di.toordinal() - lo) / spand * (X1 - X0)
+        s.append(f'<line x1="{x:.1f}" y1="2" x2="{x:.1f}" y2="{YA + 10}" '
+                 f'stroke="{MUT}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+        # 'i dag' staar i det tomme band over etiketterne - under aksen staar
+        # aarstallene, og mellem etiketterne og aksen loeber foererlinjerne
+        hoejre = x < W - 48
+        s.append(f'<text x="{x + (5 if hoejre else -5):.1f}" y="10" '
+                 f'text-anchor="{"start" if hoejre else "end"}" fill="{MUT}" '
+                 f'font-size="9.5" font-style="italic">i dag</text>')
+
+    for i, (iso, etiket, art) in enumerate(punkter):
+        x, b, bane, l1, l2 = kasser[i]
+        farve = F_.get(art, BLA)
+        y = TOP + bane * BANE
+        # foererlinje: ned fra kassen til punktet paa aksen
+        s.append(f'<path d="M {x + b / 2:.1f} {y + 28} L {x + b / 2:.1f} '
+                 f'{(y + 28 + YA) / 2:.1f} L {xs[i]:.1f} {(y + 28 + YA) / 2:.1f} '
+                 f'L {xs[i]:.1f} {YA}" fill="none" stroke="{LIN}" '
+                 f'stroke-width="1.4"/>')
+        s.append(f'<rect x="{x:.1f}" y="{y}" width="{b:.1f}" height="28" rx="5" '
+                 f'fill="{farve}"/>')
+        s.append(f'<text x="{x + b / 2:.1f}" y="{y + 12}" text-anchor="middle" '
+                 f'fill="#fff" font-size="9.5" fill-opacity="0.92">{l1}</text>')
+        s.append(f'<text x="{x + b / 2:.1f}" y="{y + 23}" text-anchor="middle" '
+                 f'fill="#fff" font-size="10.5" font-weight="700">{l2}</text>')
+        s.append(f'<circle cx="{xs[i]:.1f}" cy="{YA}" r="5" fill="{farve}" '
+                 f'stroke="#fff" stroke-width="1.5"/>')
+
+    if legende:
+        lx = M
+        for navn, art in legende:
+            s.append(f'<rect x="{lx}" y="{H - 13}" width="10" height="10" rx="3" '
+                     f'fill="{F_.get(art, BLA)}"/>')
+            s.append(f'<text x="{lx + 15}" y="{H - 4}" fill="{MUT}" '
+                     f'font-size="10">{navn}</text>')
+            lx += 26 + len(navn) * 6
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def risikopyramide(niveauer, W=560, nh=66):
+    """AI-forordningens risikotrin som en pyramide - det strengeste oeverst.
+
+    niveauer  [(overskrift, undertekst, farve)] - oeverst foerst.
+    Trapezerne beregnes, saa pyramiden bliver symmetrisk, hvert lag lige
+    hoejt, og bredden vokser jaevnt nedad. Til forskel fra regnepyramiden
+    er lagene ikke nummererede: her er der ingen raekkefoelge at goere
+    tingene i, kun en rangorden af, hvor haardt reglerne rammer.
+    """
+    n = len(niveauer)
+    H = 8 + n * nh + 6
+    top, bund = W * 0.34, W * 0.96
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" '
+         f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pyramide '
+         f'med {n} risikotrin; det strengeste oeverst." {FONT}>']
+    for i, (overskrift, under, farve) in enumerate(niveauer):
+        y = 6 + i * nh
+        b1 = top + (bund - top) * i / n
+        b2 = top + (bund - top) * (i + 1) / n
+        x1, x2 = (W - b1) / 2, (W - b2) / 2
+        s.append(f'<path d="M {x1:.1f} {y} L {x1 + b1:.1f} {y} '
+                 f'L {x2 + b2:.1f} {y + nh - 4} L {x2:.1f} {y + nh - 4} Z" '
+                 f'fill="{farve}"/>')
+        # skriften maales mod den smalleste kant af trapezen, ikke den
+        # bredeste - ellers staar teksten uden for figuren i toppen
+        smal = min(b1, b2)
+        st = _skrift(overskrift, smal, loft=13.5, gulv=8.5, luft=14)
+        s.append(f'<text x="{W / 2}" y="{y + (24 if under else nh / 2 + 2):.1f}" '
+                 f'text-anchor="middle" fill="#fff" font-weight="700" '
+                 f'font-size="{st:.1f}">{overskrift}</text>')
+        if under:
+            su = _skrift(under, smal, loft=10.5, gulv=7.0, luft=12)
+            s.append(f'<text x="{W / 2}" y="{y + 40:.1f}" text-anchor="middle" '
+                     f'fill="#fff" fill-opacity="0.93" font-size="{su:.1f}">'
+                     f'{under}</text>')
     s.append('</svg>')
     return ''.join(s)
