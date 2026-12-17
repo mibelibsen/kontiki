@@ -37,8 +37,8 @@ spillet **Fyrtøjet** på `/fyrtoejet`, som har et kort på forsiden.
 **Samfundsfag** har årsplan, en tekstside med syv tekster og
 **rapportopgaven** (`samfundsfagsrapport-opgave.html`) med
 **eksempelrapporten** (`rapport-vaegttabsmedicin.html`) ved siden af.
-Dertil **salen i Folketinget** (`folketinget.html`) og to AI-tekster fra
-17.12.: **rapporten om AI-forordningen** (`rapport-ai-forordningen.html`)
+Dertil **salen i Folketinget** (`folketinget.html`), **de tre ideologier**
+(`ideologier.html`) og to AI-tekster fra 17.12.: **rapporten om AI-forordningen** (`rapport-ai-forordningen.html`)
 og **artiklen om AI-paradokset** (`artikel-ai-paradokset.html`). Begge
 findes også som PDF i `vejledning/` og bygges af samme script som siden,
 så de to ikke kan komme til at sige hver sit. AI-ordbogen
@@ -106,6 +106,31 @@ Skal de bruges igen, printes de forfra med
 5. **Fyrtøjet linker ikke til `/dansk`.** Spillet står for sig selv med et
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
+
+## Lavet 17. december 2026 · siden om de tre ideologier
+
+`ideologier.html` — liberalisme, konservatisme og socialisme på
+principperne, ikke på oprindelsen. Byggescriptet afviser siden, hvis
+Locke, Burke, Marx eller Adam Smith optræder: det var udtrykkeligt ikke
+det, der blev bedt om.
+
+Seks akser, samme seks spørgsmål stillet til alle tre, og et
+edderkoppespind. **Tallene i spindet er en model, ikke en måling**, og
+det står på siden i en egen kasse. Teksten og figuren kan ikke drive fra
+hinanden: påstandene «socialismen ligger højest på skat»,
+«konservatismen på tradition», «liberalismen på frihed» og
+«konservatismen lavest på forandring» tjekkes mod tallene, før siden
+bygges.
+
+Ny figur `edderkoppespind(akser, serier, …)` i `figurer.py`. Alle
+hjørner beregnes af vinklen 360/n og værdien. To fejl undervejs: en
+toppetiket på to linjer blev klippet af, og bundetiketten skrev ind over
+signaturen — pladsen over og under spindet beregnes nu af de etiketter,
+der faktisk står der.
+
+Den stablede sammenligningstabel på telefon mistede sine
+kolonneoverskrifter, så tre svar stod anonymt under hinanden. Cellerne
+bærer nu ideologiens navn i dens egen farve via `::before`.
 
 ## Lavet 17. december 2026 · to AI-tekster til samfundsfag
 

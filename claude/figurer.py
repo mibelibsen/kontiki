@@ -3752,3 +3752,101 @@ def risikopyramide(niveauer, W=560, nh=66):
                      f'{under}</text>')
     s.append('</svg>')
     return ''.join(s)
+
+
+def edderkoppespind(akser, serier, W=620, R=152, maks=10, ringe=5,
+                    opacitet=0.16):
+    """Edderkoppespind (radardiagram) med flere serier oven i hinanden.
+
+    akser   [navn] eller [(linje1, linje2)] — én akse pr. navn
+    serier  [(navn, [vaerdier], farve)] — én vaerdi pr. akse, 0..maks
+
+    Alle punkter BEREGNES af vinklen 360/n og vaerdien: hjoernerne ligger
+    paa r = R * v / maks i retningen -90 + i*360/n, saa den foerste akse
+    peger lige op. Etiketternes anker foelger cosinus til vinklen, saa
+    teksten til venstre for spindet er hoejrestillet og omvendt - ellers
+    skriver de ind over figuren.
+    """
+    n = len(akser)
+    assert n >= 3, 'et spind skal have mindst tre akser'
+    for navn, vals, _ in serier:
+        assert len(vals) == n, f'{navn} har {len(vals)} værdier, ikke {n}'
+        assert all(0 <= v <= maks for v in vals), f'{navn} ligger uden for 0–{maks}'
+
+    vink = [math.radians(-90 + i * 360 / n) for i in range(n)]
+
+    def _linjer(navn):
+        return len(navn) if isinstance(navn, (tuple, list)) else 1
+    # Pladsen over og under spindet beregnes af de etiketter, der faktisk
+    # staar der. En toppetiket paa to linjer blev klippet af, og
+    # bundetiketten skrev ind over signaturen, dengang de var faste tal.
+    _op = max([_linjer(a) for i, a in enumerate(akser)
+               if abs(math.cos(vink[i])) < 0.25 and math.sin(vink[i]) < 0] or [0])
+    _ned = max([_linjer(a) for i, a in enumerate(akser)
+                if abs(math.cos(vink[i])) < 0.25 and math.sin(vink[i]) > 0] or [0])
+    # Toppetiketten rejser sig 11 px pr. linje over sit anker, bundens
+    # falder 11 px pr. linje under sit - derfor 12 pr. linje plus luft.
+    TOP = 18 + 12 * _op
+    ETIKETBUND = 26 + 12 * _ned
+    BUND = ETIKETBUND + 22 * ((len(serier) + 2) // 3)
+    cx, cy = W / 2, TOP + R
+    H = TOP + 2 * R + BUND
+
+    def pkt(i, v):
+        r = R * v / maks
+        return cx + r * math.cos(vink[i]), cy + r * math.sin(vink[i])
+
+    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px" '
+         f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edderkoppespind '
+         f'med {n} akser og {len(serier)} ideologier." {FONT}>']
+
+    # ringene - polygoner, ikke cirkler, saa de foelger akserne
+    for k in range(1, ringe + 1):
+        p = ' '.join(f'{cx + R * k / ringe * math.cos(a):.1f},'
+                     f'{cy + R * k / ringe * math.sin(a):.1f}' for a in vink)
+        s.append(f'<polygon points="{p}" fill="none" stroke="{LIN}" '
+                 f'stroke-width="1"/>')
+    for a in vink:                                            # egerne
+        s.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" '
+                 f'x2="{cx + R * math.cos(a):.1f}" y2="{cy + R * math.sin(a):.1f}" '
+                 f'stroke="{LIN}" stroke-width="1"/>')
+    for k in range(1, ringe + 1):                             # talskala opad
+        s.append(f'<text x="{cx + 4:.1f}" y="{cy - R * k / ringe + 10:.1f}" '
+                 f'fill="{MUT}" font-size="8.5">{maks * k // ringe}</text>')
+
+    for navn, vals, farve in serier:
+        p = ' '.join(f'{x:.1f},{y:.1f}' for x, y in
+                     (pkt(i, v) for i, v in enumerate(vals)))
+        s.append(f'<polygon points="{p}" fill="{farve}" fill-opacity="{opacitet}" '
+                 f'stroke="{farve}" stroke-width="2.4" stroke-linejoin="round"/>')
+        for i, v in enumerate(vals):
+            x, y = pkt(i, v)
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{farve}" '
+                     f'stroke="#fff" stroke-width="1.2"/>')
+
+    for i, navn in enumerate(akser):
+        c, sn = math.cos(vink[i]), math.sin(vink[i])
+        x, y = cx + (R + 15) * c, cy + (R + 15) * sn
+        anker = 'middle' if abs(c) < 0.25 else ('start' if c > 0 else 'end')
+        linjer = navn if isinstance(navn, (tuple, list)) else (navn,)
+        # lodret: etiketten under spindet skal skubbes ned, den over op
+        dy = 11 if abs(c) < 0.25 and sn > 0 else (-3 - 11 * (len(linjer) - 1)
+                                                  if abs(c) < 0.25 else
+                                                  4 - 5.5 * (len(linjer) - 1))
+        for j, l in enumerate(linjer):
+            s.append(f'<text x="{x:.1f}" y="{y + dy + j * 11:.1f}" '
+                     f'text-anchor="{anker}" fill="{INK}" font-size="10" '
+                     f'font-weight="700">{l}</text>')
+
+    lx, ly = 10, cy + R + ETIKETBUND + 6
+    for k, (navn, _, farve) in enumerate(serier):
+        if k and k % 3 == 0:
+            lx, ly = 10, ly + 22
+        s.append(f'<rect x="{lx}" y="{ly - 10}" width="12" height="12" rx="3" '
+                 f'fill="{farve}" fill-opacity="{opacitet}" stroke="{farve}" '
+                 f'stroke-width="2"/>')
+        s.append(f'<text x="{lx + 18}" y="{ly}" fill="{INK}" font-size="11" '
+                 f'font-weight="700">{navn}</text>')
+        lx += 36 + len(navn) * 6.6
+    s.append('</svg>')
+    return ''.join(s)
