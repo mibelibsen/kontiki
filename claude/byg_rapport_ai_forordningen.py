@@ -270,6 +270,8 @@ def main():
     # intet facit og ingen kode maa kunne slippe med ud
     for forbudt in ('betaenkning-', 'udregning-'):
         assert forbudt not in DOK, forbudt
+    _hale = re.search(r'\d+,\d{3,}', BROEDTEKST)
+    assert not _hale, f'uafrundet tal i teksten: {_hale.group(0)}'
     n = anslag(BROEDTEKST)
     maal = NORMALSIDE * SIDER
     assert abs(n - maal) / maal <= 0.03, (

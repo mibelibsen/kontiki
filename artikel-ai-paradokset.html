@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Er Danmark verdensmester i kunstig intelligens? · 9. klasse</title><style>
+:root{--bg:#fff;--panel:#fff;--panel2:#f4f6fb;--ink:#1a2233;--muted:#586074;--line:#d3dae7;--accent:#1f6fd6;--accent-soft:#eaf2fd;--good:#1a8f5e;--warn:#b5710a;--shadow:0 1px 3px rgba(20,30,60,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a,nav.tabs span{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid transparent;text-decoration:none;color:var(--muted)}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+nav.tabs a.active{background:var(--accent);color:#fff}
+nav.tabs span.soon{color:#9aa6ba;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 90px}
+.hero{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0;color:var(--muted);max-width:70ch}
+.pill{display:inline-block;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:12px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card.soon{opacity:.6}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:12px}
+.tag.klar{background:#eaf7f0;color:var(--good);border:1px solid #bfe6d2}
+.tag.kommer{background:#f4f6fb;color:var(--muted);border:1px solid var(--line)}
+h2.sec{font-size:1.5rem;margin:28px 0 6px;display:flex;align-items:center;gap:12px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--accent);color:#fff;flex:0 0 auto}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:16px 0}
+.btnlink{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;margin:6px 0}
+.btnlink.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnlink.ghost:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:.85rem;text-align:center}
+.plan{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+.plan th,.plan td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.plan th{background:var(--panel2);font-weight:700;position:sticky;top:60px}
+.plan tr.block td{background:var(--accent);color:#fff;font-weight:800;font-size:1rem}
+.plan tr.break td{background:#fff7e9;color:var(--warn);font-weight:600;font-style:italic}
+.plan td.uge{white-space:nowrap;font-weight:700;color:var(--accent);width:52px}
+.plan td.per{white-space:nowrap;color:var(--muted);width:110px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:2px 0}
+.mat{color:var(--muted);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.mini th,.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left}.mini th{background:var(--panel2)}
+@media print{header.top,nav.tabs,.btnlink{display:none!important}.hero,.card,.note{box-shadow:none}.plan th{position:static}.plan tr.block td{background:#fff!important;color:#000;border:1px solid #000}body{color:#000}}
+
+/* Telefon: en bred tabel ruller selv i stedet for at skubbe hele
+   siden sidelaens, og en figur i en graphwrap kan krympe. */
+@media(max-width:600px){table{display:block;overflow-x:auto}
+.graphwrap svg{flex:1 1 auto;max-width:100%;height:auto}}
+
+/* Knapper. Tre ting, maalt paa 360-1280 px:
+   1. En raekke knapper stod 6-7 px forskudt. De er inline-flex med hver sin
+      polstring og staar derfor paa hver sin tekstlinje. vertical-align
+      stiller dem paa samme linje, og samme margen giver samme mellemrum.
+   2. En finger skal kunne ramme. 44 px er det maal, baade Apple og Google
+      bruger; flere knapper var 37.
+   3. Menuen i toppen braekkede over to linjer paa en telefon, og den faste
+      header aad 150 px af skaermen hele tiden. Den ruller nu vandret paa
+      én linje i stedet. */
+@media(min-width:601px){
+/* Samme kasse til alle tre, saa de staar paa linje: .btn var 46 px, den med
+   ramme 48, og printbtn 44 - derfor stod de forskudt. */
+.hero .btn,.hero .btnlink,.hero .printbtn{vertical-align:top;height:48px;
+padding:0 20px;box-sizing:border-box;display:inline-flex;align-items:center;
+justify-content:center;margin:12px 8px 0 0}}
+.btn,.btnlink,.printbtn,.vaelg a{min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:600px){
+.top-inner{gap:10px;padding:10px 16px}
+header.top .jump{width:100%;margin-left:0;gap:4px}
+header.top .jump a{padding:5px 9px;font-size:.8rem;min-height:40px}}
+
+.sec{margin:34px 0 10px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+main p,main li{max-width:74ch}
+.opg{background:var(--panel);border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;
+margin:14px 0}
+blockquote{margin:14px 0;padding:12px 18px;background:var(--panel2);
+border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+color:var(--muted)}
+blockquote p{margin:0}
+blockquote b{color:var(--ink)}
+table.k{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+table.k th,table.k td{border:1px solid var(--line);padding:9px 13px;
+text-align:left;vertical-align:top}
+table.k th{background:var(--panel2);font-size:.9rem}
+table.k td:first-child{width:30%}
+.figur{background:var(--panel2);border:1px solid var(--line);
+border-radius:12px;padding:14px;margin:14px 0;text-align:center}
+.figur svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figtekst{font-size:.88rem;color:var(--muted);font-style:italic;
+margin:8px 0 0}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;
+color:var(--ink);font-family:inherit;margin:6px 8px 0 0}
+.printbtn:hover{border-color:var(--accent);color:var(--accent)}
+/* eksempelrapporten */
+.rap{max-width:74ch}
+.rap h1{font-size:1.5rem;margin:0 0 4px}
+.rap .und{font-style:italic;color:var(--muted);margin:0 0 18px}
+.rap h2{font-size:1.12rem;margin:24px 0 7px}
+.rap p{margin:0 0 10px}
+.rap sup{font-size:.7em;font-weight:700;color:var(--accent)}
+ol.kilder{font-size:.92rem;color:var(--muted);margin:10px 0 0;
+padding-left:20px}
+ol.kilder li{margin:0 0 5px}
+ol.kilder .url{font-style:italic}
+@media print{header.top,.printbtn,.btnlink{display:none!important}
+main{padding:0}body{font-size:11pt}@page{size:A4;margin:16mm}
+.opg,blockquote,table.k{break-inside:avoid}}
+</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html">321flyv · <span>9. klasse</span></a><nav class="tabs"><a class="" href="matematik.html">Matematik</a><a class="active" href="samfundsfag.html">Samfundsfag</a><a class="" href="tysk.html">Tysk</a><a class="" href="fysik.html">Fysik</a></div></header><main><section class="hero"><span class="pill">Samfundsfag · artikel</span><h1>AI-paradokset, læst efter i sømmene</h1><p>Et opslag fra december 2026 siger, at danske virksomheder bruger AI tre gange så meget som amerikanske. Noget af det er dokumenteret, noget af det kan slet ikke måles på den måde. En øvelse i at læse tal, der ser sikre ud.</p><button class="printbtn" onclick="window.print()">Print siden</button><a class="btnlink ghost" href="rapport-ai-forordningen.html">Læs rapporten om AI-lovene</a><a class="btnlink ghost" href="samfundsfag.html">Tilbage til samfundsfag</a></section><div class="rap">
+<h1>Er Danmark verdensmester i kunstig intelligens?</h1>
+<p class="und">Et opslag, fire grafer — og en øvelse i at læse tal</p>
+
+<h2>Påstanden</h2>
+<p>Et opslag fra december 2026 siger tre ting: at danske virksomheder er
+blandt verdens flittigste AI-brugere, at danskerne er blandt de mest
+positive, og at Kina er ved at vinde AI-kapløbet, mens USA sakker bagud.
+Konklusionen er en opfordring: Danmark har «en potentiel national
+konkurrencefordel, som danskere bør udnytte frem for at tale sig selv fra
+det».<sup>3</sup></p>
+
+<p>Er det rigtigt? Noget af det. Og <i>måden</i>, resten ikke er rigtig på,
+er mere lærerig end tallene.</p>
+
+<h2>Det, der holder</h2>
+<p>Eurostat offentliggjorde den 15. december 2026 sin årlige opgørelse. Den
+siger ordret, at 32,5 % af EU's virksomheder med mindst ti ansatte brugte
+AI i 2026, mod 20,0 % i 2025 og 13,5 % i 2024.<sup>1</sup> Danmark og
+Nederlandene deler førstepladsen med 58,8 % hver, efterfulgt af Finland og
+Belgien. Lavest ligger Rumænien med 12,0 %.<sup>1</sup></p>
+
+<div class="figur"><svg viewBox="0 0 600 290" width="100%" style="max-width:600px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Søjlediagram med 7 søjler." font-family="Consolas, monospace" font-size="11"><rect x="0" y="0" width="600" height="290" fill="#fff" stroke="#c9d2e0"/><text x="300.0" y="20" text-anchor="middle" fill="#1a2233" font-size="13" font-weight="bold">Virksomheder der bruger AI, 2026</text><line x1="44" y1="250.0" x2="586" y2="250.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="254.0" text-anchor="end" fill="#586074">0</text><line x1="44" y1="214.3" x2="586" y2="214.3" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="218.3" text-anchor="end" fill="#586074">10</text><line x1="44" y1="178.7" x2="586" y2="178.7" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="182.7" text-anchor="end" fill="#586074">20</text><line x1="44" y1="143.0" x2="586" y2="143.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="147.0" text-anchor="end" fill="#586074">30</text><line x1="44" y1="107.3" x2="586" y2="107.3" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="111.3" text-anchor="end" fill="#586074">40</text><line x1="44" y1="71.7" x2="586" y2="71.7" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="75.7" text-anchor="end" fill="#586074">50</text><line x1="44" y1="36.0" x2="586" y2="36.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="40.0" text-anchor="end" fill="#586074">60</text><rect x="58.7" y="40.3" width="48.0" height="209.7" rx="2" fill="#1f6fd6"/><text x="82.7" y="35.3" text-anchor="middle" fill="#1a2233" font-weight="700">58,8</text><text x="82.7" y="266" text-anchor="middle" fill="#586074">Danmark</text><rect x="136.1" y="40.3" width="48.0" height="209.7" rx="2" fill="#1f6fd6"/><text x="160.1" y="35.3" text-anchor="middle" fill="#1a2233" font-weight="700">58,8</text><text x="160.1" y="266" text-anchor="middle" fill="#586074">Nederl.</text><rect x="213.6" y="53.5" width="48.0" height="196.5" rx="2" fill="#1f6fd6"/><text x="237.6" y="48.5" text-anchor="middle" fill="#1a2233" font-weight="700">55,1</text><text x="237.6" y="266" text-anchor="middle" fill="#586074">Finland</text><rect x="291.0" y="70.6" width="48.0" height="179.4" rx="2" fill="#1f6fd6"/><text x="315.0" y="65.6" text-anchor="middle" fill="#1a2233" font-weight="700">50,3</text><text x="315.0" y="266" text-anchor="middle" fill="#586074">Belgien</text><rect x="368.4" y="134.1" width="48.0" height="115.9" rx="2" fill="#586074"/><text x="392.4" y="129.1" text-anchor="middle" fill="#1a2233" font-weight="700">32,5</text><text x="392.4" y="266" text-anchor="middle" fill="#586074">EU</text><rect x="445.9" y="187.6" width="48.0" height="62.4" rx="2" fill="#1f6fd6"/><text x="469.9" y="182.6" text-anchor="middle" fill="#1a2233" font-weight="700">17,5</text><text x="469.9" y="266" text-anchor="middle" fill="#586074">Polen</text><rect x="523.3" y="207.2" width="48.0" height="42.8" rx="2" fill="#1f6fd6"/><text x="547.3" y="202.2" text-anchor="middle" fill="#1a2233" font-weight="700">12</text><text x="547.3" y="266" text-anchor="middle" fill="#586074">Rumænien</text><line x1="44" y1="250" x2="586" y2="250" stroke="#1a2233"/><line x1="44" y1="36" x2="44" y2="250" stroke="#1a2233"/><text x="12" y="143.0" text-anchor="middle" fill="#586074" transform="rotate(-90 12 143.0)">pct. af virksomheder med 10+ ansatte</text></svg>
+<p class="figtekst">Den grå søjle er gennemsnittet, ikke et land. Kilde: 1.</p>
+</div>
+
+<p>Det er en stærk kilde. Samme spørgeskema, samme definition af en
+virksomhed, samme år, 27 lande. Når man sammenligner Danmark med Rumænien
+her, sammenligner man faktisk det samme. Danmark er desuden sprunget
+16,8 procentpoint frem på ét år.</p>
+
+<div class="figur"><svg viewBox="0 0 420 250" width="100%" style="max-width:420px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Søjlediagram med 3 søjler." font-family="Consolas, monospace" font-size="11"><rect x="0" y="0" width="420" height="250" fill="#fff" stroke="#c9d2e0"/><text x="210.0" y="20" text-anchor="middle" fill="#1a2233" font-size="13" font-weight="bold">EU-gennemsnittet er mere end fordoblet på to år</text><line x1="44" y1="210.0" x2="406" y2="210.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="214.0" text-anchor="end" fill="#586074">0</text><line x1="44" y1="185.1" x2="406" y2="185.1" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="189.1" text-anchor="end" fill="#586074">5</text><line x1="44" y1="160.3" x2="406" y2="160.3" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="164.3" text-anchor="end" fill="#586074">10</text><line x1="44" y1="135.4" x2="406" y2="135.4" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="139.4" text-anchor="end" fill="#586074">15</text><line x1="44" y1="110.6" x2="406" y2="110.6" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="114.6" text-anchor="end" fill="#586074">20</text><line x1="44" y1="85.7" x2="406" y2="85.7" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="89.7" text-anchor="end" fill="#586074">25</text><line x1="44" y1="60.9" x2="406" y2="60.9" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="64.9" text-anchor="end" fill="#586074">30</text><line x1="44" y1="36.0" x2="406" y2="36.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="40.0" text-anchor="end" fill="#586074">35</text><rect x="66.9" y="142.9" width="74.8" height="67.1" rx="2" fill="#1a8f5e"/><text x="104.3" y="137.9" text-anchor="middle" fill="#1a2233" font-weight="700">13,5</text><text x="104.3" y="226" text-anchor="middle" fill="#586074">2024</text><rect x="187.6" y="110.6" width="74.8" height="99.4" rx="2" fill="#1a8f5e"/><text x="225.0" y="105.6" text-anchor="middle" fill="#1a2233" font-weight="700">20</text><text x="225.0" y="226" text-anchor="middle" fill="#586074">2025</text><rect x="308.3" y="48.4" width="74.8" height="161.6" rx="2" fill="#1a8f5e"/><text x="345.7" y="43.4" text-anchor="middle" fill="#1a2233" font-weight="700">32,5</text><text x="345.7" y="226" text-anchor="middle" fill="#586074">2026</text><line x1="44" y1="210" x2="406" y2="210" stroke="#1a2233"/><line x1="44" y1="36" x2="44" y2="210" stroke="#1a2233"/><text x="12" y="123.0" text-anchor="middle" fill="#586074" transform="rotate(-90 12 123.0)">pct. af virksomheder</text></svg>
+<p class="figtekst">Kilde: 1.</p></div>
+
+<p>Holdningstallet holder også. Special Eurobarometer 554 har Danmark
+øverst med 86 % positive over for AI og robotter på
+arbejdspladsen, mod et EU-gennemsnit på 62 %.<sup>2</sup></p>
+
+<h2>Det, der ikke kan sammenlignes</h2>
+<p>Problemet opstår, når Kina, USA, Sydkorea, Schweiz og Singapore stilles
+op i den samme tabel. De fem tal kommer fra fem forskellige undersøgelser
+— Accenture, OECD, AXA, et singaporeansk regeringsnotat og
+Ipsos.<sup>4</sup> Forskellige spørgsmål, forskellige stikprøver,
+forskellige år. Eurostat tæller alle virksomheder med mindst ti ansatte —
+også den lille tømrermester. Tæller en anden undersøgelse kun store
+virksomheder, kommer den næsten altid højere op, fordi det er de store,
+der har råd til at indføre AI først. Forskellen i tallene kan altså lige
+så godt skyldes, hvem man har spurgt, som hvad der foregår i landet.</p>
+
+<p>Opslaget skriver det selv i sin metodenote: de internationale
+sammenligninger «er derfor indikative».<sup>3</sup> Men hovedpåstanden —
+at AI-brugen er «mere end tre gange så stor i Danmark som i USA» — hviler
+netop på den sammenligning, noten tager forbehold for. Et tal bliver ikke
+sikrere af at stå i en tabel ved siden af et tal, der er sikkert.</p>
+
+<h2>To spørgsmål, én søjle</h2>
+<p>Det samme gælder holdningerne. Opslagets egen fodnote oplyser, at de
+86 % for Danmark og 80 % for Finland måler holdningen til AI <i>på
+arbejdspladsen</i>, mens de øvrige lande måler, om fordelene ved AI
+opvejer ulemperne.<sup>3</sup> Det er to forskellige spørgsmål. At stille
+Danmarks 86 % op mod USA's 38 % er som at måle én klasses højde i
+centimeter og en andens i tommer og så kåre en vinder.</p>
+
+<h2>Når grafen siger noget andet end teksten</h2>
+<p>Læg mærke til en detalje. Teksten bruger de nye tal fra 15. december,
+men de vedhæftede grafer viser de gamle: Danmark 42 %
+og et EU-gennemsnit på 20 %.<sup>3</sup> I den gamle tabel ligger Kina
+øverst med 53 %, over Danmark. Med denne uges tal ligger Danmark over
+Kina.</p>
+
+<div class="figur"><svg viewBox="0 0 460 250" width="100%" style="max-width:460px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Søjlediagram med 3 søjler." font-family="Consolas, monospace" font-size="11"><rect x="0" y="0" width="460" height="250" fill="#fff" stroke="#c9d2e0"/><text x="230.0" y="20" text-anchor="middle" fill="#1a2233" font-size="13" font-weight="bold">Samme tabel, to forskellige målestokke</text><line x1="44" y1="210.0" x2="446" y2="210.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="214.0" text-anchor="end" fill="#586074">0</text><line x1="44" y1="181.0" x2="446" y2="181.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="185.0" text-anchor="end" fill="#586074">10</text><line x1="44" y1="152.0" x2="446" y2="152.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="156.0" text-anchor="end" fill="#586074">20</text><line x1="44" y1="123.0" x2="446" y2="123.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="127.0" text-anchor="end" fill="#586074">30</text><line x1="44" y1="94.0" x2="446" y2="94.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="98.0" text-anchor="end" fill="#586074">40</text><line x1="44" y1="65.0" x2="446" y2="65.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="69.0" text-anchor="end" fill="#586074">50</text><line x1="44" y1="36.0" x2="446" y2="36.0" stroke="#c9d2e0" stroke-dasharray="2 3"/><text x="38" y="40.0" text-anchor="end" fill="#586074">60</text><rect x="69.5" y="88.2" width="83.1" height="121.8" rx="2" fill="#1f6fd6"/><text x="111.0" y="83.2" text-anchor="middle" fill="#1a2233" font-weight="700">42</text><text x="111.0" y="226" text-anchor="middle" fill="#586074">Danmark 2025</text><rect x="203.5" y="56.3" width="83.1" height="153.7" rx="2" fill="#b5710a"/><text x="245.0" y="51.3" text-anchor="middle" fill="#1a2233" font-weight="700">53</text><text x="245.0" y="226" text-anchor="middle" fill="#586074">Kina 2025</text><rect x="337.5" y="39.5" width="83.1" height="170.5" rx="2" fill="#1f6fd6"/><text x="379.0" y="34.5" text-anchor="middle" fill="#1a2233" font-weight="700">58,8</text><text x="379.0" y="226" text-anchor="middle" fill="#586074">Danmark 2026</text><line x1="44" y1="210" x2="446" y2="210" stroke="#1a2233"/><line x1="44" y1="36" x2="44" y2="210" stroke="#1a2233"/><text x="12" y="123.0" text-anchor="middle" fill="#586074" transform="rotate(-90 12 123.0)">pct. af virksomheder</text></svg>
+<p class="figtekst">De blå søjler er Eurostat, den orange er Accenture.
+Rangordenen vendte, uden at nogen målte noget nyt i Kina. Kilder: 1, 3
+og 4.</p></div>
+
+<h2>Og så ministeren</h2>
+<p>Opslaget bruger tallene til et politisk slag: kulturministerens
+«AI-skepsis» er ikke repræsentativ for danskerne. Men den minister fremsatte
+i oktober 2026 et lovforslag om deepfakes — om at man ikke må dele en
+virkelighedsnær digital efterligning af et menneskes ansigt eller stemme
+uden samtykke.<sup>5</sup> At ville regulere deepfakes er ikke det samme
+som at være imod AI på arbejdspladsen, og det er arbejdspladsen, de 86 %
+handler om.</p>
+
+<h2>Hvad man kan sige</h2>
+<p>At danske virksomheder bruger AI mest i EU: ja, dokumenteret. At
+danskerne er de mest positive i EU: ja. At Danmark bruger AI tre gange så
+meget som USA: måske — men det er ikke målt med samme målestok. At Kina er
+ved at vinde kapløbet: det er en vurdering, ikke et tal. Skulle man afgøre
+det sidste, skulle man stille det samme spørgsmål til den samme slags
+virksomheder i begge lande i det samme år — og det har ingen gjort.</p>
+
+<p>Det er ikke en indvending mod at have en holdning. Det er en
+påmindelse om, at en tabel ser lige så sikker ud, uanset hvor tallene i
+den kommer fra.</p>
+<h2>Kilder</h2><ol class="kilder"><li>Eurostat: «1 in 3 EU businesses used AI in 2026». Nyhed af 15. december 2026, datasæt isoc_e_aits. Alle EU-tal i artiklen er herfra. <span class="url">ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2</span></li><li>Europa-Kommissionen: Special Eurobarometer 554, «Artificial Intelligence and the future of work» (2025). Danmark 86 %, Finland 80 %, EU-gennemsnit 62 %. <span class="url">europa.eu/eurobarometer</span></li><li>Opslaget «AI-PARADOKSET» med fire grafikker, december 2026. Artiklens genstand. Tallene for Kina, USA, Sydkorea, Schweiz og Singapore er gengivet herfra og er ikke efterprøvet. <span class="url">—</span></li><li>Opslagets egen kildeliste: Accenture China Digital Transformation Index 2025, OECD Digital Economy and Society Outlook 2026, AXA KMU-Arbeitsmarktstudie 2026, Singapore Digital Economy Report 2026, Ipsos AI Monitor 2025 og 2026, Stanford AI Index 2025. <span class="url">—</span></li><li>Lovforslag L 49 (2026-27) om beskyttelse af personlige kendetegn, fremsat 8. oktober 2026 af kulturministeren. Vedtaget 3. december 2026, i kraft 1. januar 2027. <span class="url">retsinformation.dk/eli/ft/202612L00049/pdf</span></li></ol><p style="color:var(--muted);font-size:.9rem;margin-top:14px"><i>Eurostat og Eurobarometer er hentet og læst den 17. december 2026. Tallene for Kina, USA, Sydkorea, Schweiz og Singapore er gengivet fra opslagets kildeliste og er ikke efterprøvet — det er netop artiklens emne. Brødteksten er 4.044 anslag inkl. mellemrum. Kildelisten tæller ikke med.</i></p></div><button class="printbtn" onclick="window.print()">Print siden</button></main><footer>Undervisningsmateriale · 9. klasse.</footer></body></html>
