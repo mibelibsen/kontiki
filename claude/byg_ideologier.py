@@ -47,8 +47,13 @@ AKSER = [
   'Hvor stor en del af økonomien skal gå gennem fællesskabet?',
   'Man betaler selv', 'Fællesskabet betaler', 2, 5, 9),
  (('Statens', 'styring'),
-  'Hvor meget skal staten styre markedet og produktionen?',
-  'Markedet styrer selv', 'Staten styrer', 2, 4, 9),
+  'Hvor meget skal staten <i>regulere</i> det private marked med love, '
+  'krav og kontrol?',
+  'Markedet styrer selv', 'Staten sætter rammerne', 2, 4, 9),
+ (('Staten', 'som ejer'),
+  'Hvor meget skal staten selv <i>eje og drive</i> — jernbane, sygehuse, '
+  'energi, sygesikring?',
+  'Alt bør drives privat', 'Fællesskabet skal eje det', 1, 4, 10),
  (('Lighed i', 'udfald'),
   'Skal resultatet være lige, eller kun chancen for at nå det?',
   'Kun lige chancer', 'Lige vilkår for alle', 2, 3, 9),
@@ -81,6 +86,15 @@ assert VAERDIER['lib'][_i['Personlig']] == max(v[_i['Personlig']]
                                                for v in VAERDIER.values())
 assert VAERDIER['kons'][_i['Hurtig']] == min(v[_i['Hurtig']]
                                              for v in VAERDIER.values())
+assert VAERDIER['soc'][_i['Staten']] == max(v[_i['Staten']]
+                                            for v in VAERDIER.values())
+assert VAERDIER['lib'][_i['Staten']] == min(v[_i['Staten']]
+                                            for v in VAERDIER.values())
+# regulering og ejerskab er to forskellige akser og maa ikke staa ens for
+# alle tre - saa var den ene overfloedig
+assert ([v[_i['Statens']] for v in VAERDIER.values()]
+        != [v[_i['Staten']] for v in VAERDIER.values()]), \
+    'regulering og ejerskab siger det samme'
 
 SPIND = FG.edderkoppespind(
     [a[0] for a in AKSER],
@@ -366,15 +380,17 @@ til alle tre.</p>
 {tabel}
 
 <h2 class="sec">Edderkoppespindet</h2>
-<p>Seks akser, hver med en skala fra 0 til {MAKS}. Jo længere ud mod kanten,
+<p>{len(AKSER)} akser, hver med en skala fra 0 til {MAKS}. Jo længere ud mod kanten,
 jo mere vægt lægger ideologien på det. Det er <b>formen</b>, der er
 pointen — ikke det enkelte tal.</p>
 
 <div class="figur">{SPIND}
-<p class="figtekst">De tre ideologier på de seks akser. Læg mærke til, at
-socialismen og liberalismen er næsten modsatte, mens konservatismen har
-sin egen form med et udslag på tradition og næsten intet på
-forandring.</p></div>
+<p class="figtekst">De tre ideologier på de {len(AKSER)} akser.
+Socialismen og liberalismen er næsten modsatte, mens konservatismen har
+sin egen form: et udslag på tradition og næsten intet på forandring. Læg
+mærke til, at <b>styring</b> og <b>ejerskab</b> er to akser. Man kan godt
+mene, at staten skal stille skrappe krav til et marked, den ikke selv
+ejer — og omvendt.</p></div>
 
 <h3>Sådan læser du akserne</h3>
 {akse_tabel}
@@ -481,6 +497,10 @@ def main():
     assert not re.search(r'(href|src)="/', doc), 'siden henter fra roden'
     assert doc.count('<h1>') == 1, 'kun én h1 på siden'
     assert '<svg' in doc and 'model, ikke en måling' in doc
+    # antallet af akser staar to steder i teksten og skal foelge listen
+    assert f'de {len(AKSER)} akser' in doc, 'figurteksten tæller forkert'
+    assert f'{len(AKSER)} akser, hver med en skala' in doc, \
+        'brødteksten tæller forkert'
     assert doc.count('<script>') == 1 and '</script></body>' in doc
     assert 'id="oev"' in doc, 'øveafsnittet mangler'
     # JavaScript maa ikke afgoere noget selv - facit kommer faerdigt
