@@ -47,29 +47,28 @@ DEL_A = [
  ('Hvor stor en del af de voksne danskere har svær overvægt?',
   ['8,5 %', '18,5 %', '28,5 %', '38,5 %'], 1, TEKST, '', 'tekst'),
  ('Hvordan hænger uddannelse og svær overvægt sammen?',
-  ['Der er ingen sammenhæng',
-   'Ca. 29 % med grundskole mod 11-18 % med en videregående uddannelse',
-   'Omvendt — flest blandt de højtuddannede',
-   'Lige mange i alle uddannelsesgrupper'], 1, TEKST, '', 'tekst'),
+  ['Ca. 18,5 % i alle grupper — gennemsnittet gælder uanset uddannelse',
+   'Ca. 29 % med grundskole mod 11-18 % med videregående',
+   'Ca. 11 % med grundskole mod 29 % med en videregående uddannelse',
+   'Ca. 19 % med grundskole mod 17 % med en videregående uddannelse'], 1, TEKST, '', 'tekst'),
  ('Teksten skriver, at «kroppen bliver en markør for klasse». '
   'Hvad betyder det?',
-  ['At overvægt skyldes manglende viljestyrke',
-   'At overvægt er en social markør for lav socioøkonomisk status — '
-   'klasse kan aflæses på kroppen',
-   'At overvægt rammer tilfældigt på tværs af uddannelse og indkomst',
-   'At læger bruger BMI til at måle, hvor rig en patient er'], 1,
+  ['At overvægt alene skyldes den enkeltes manglende viljestyrke',
+   'At klasse kan aflæses på kroppen',
+   'At overvægt fordeler sig tilfældigt på tværs af klasserne',
+   'At læger kan aflæse en patients indkomst direkte af BMI-tallet'], 1,
   TEKST, '', 'tekst'),
  ('Hvad koster en årsbehandling med Wegovy uden tilskud?',
   ['2.993 kr.', '9.937 kr.', '29.937 kr.', '82.020 kr.'], 2, TEKST, '',
   'tekst'),
  ('Hvad var Lægemiddelstyrelsens begrundelse for afslaget i juli 2025?',
-  ['Medicinen virker ikke',
-   'Den har for mange bivirkninger',
-   'Prisen står ikke i rimeligt forhold til den behandlingsmæssige værdi',
-   'Ansøgningen var ikke udfyldt rigtigt'], 2, TEKST, '', 'tekst'),
+  ['Virkningen er ikke dokumenteret godt nok til et generelt tilskud',
+   'Bivirkningerne er for alvorlige til, at midlet kan anbefales til raske',
+   'Prisen står ikke mål med den behandlingsmæssige værdi',
+   'Ansøgningen fra producenten var mangelfuldt udfyldt og blev afvist'], 2, TEKST, '', 'tekst'),
  ('Hvad vurderer ministeriet, at tilskud til alle ville koste om året?',
-  ['2,4-2,8 mia. kr.', '8-12 mia. kr.', '23,9-27,9 mia. kr.',
-   '95 mia. kr.'], 2, TEKST, '', 'tekst'),
+  ['2,39-2,79 mia. kr.', '8,30-12,4 mia. kr.', '23,9-27,9 mia. kr.',
+   '95,0-99,0 mia. kr.'], 2, TEKST, '', 'tekst'),
  ('Hvilket ord bruger regeringen i sit grundlag — ikke «tilskud», men …?',
   ['Tilskudsordning', 'Pilotordning', 'Forsøgsmedicin',
    'Behandlingsgaranti'], 1, TEKST, '', 'tekst'),
@@ -77,11 +76,10 @@ DEL_A = [
   ['Eksport', 'Arbejdsudbud', 'Ligestilling', 'Befolkningstal'], 1,
   TEKST, '', 'tekst'),
  ('Hvad består statens «dobbeltrolle» i?',
-  ['Den er både læge og patient',
-   'Den er både kunde, der presser prisen ned, og værtsland for den '
-   'virksomhed, der tjener på medicinen',
-   'Den både køber og producerer medicinen',
-   'Den er både EU-medlem og selvstændigt land'], 1, TEKST, '', 'tekst'),
+  ['Den er både lovgiver på medicinområdet og storaktionær i Novo Nordisk',
+   'Den er både kunde, der presser prisen ned, og værtsland for producenten',
+   'Den er både køber af medicinen og producent af den på statens fabrikker',
+   'Den er både medlem af EU og selvstændigt land med egen sundhedspolitik'], 1, TEKST, '', 'tekst'),
 ]
 
 DEL_B = [
@@ -89,32 +87,31 @@ DEL_B = [
   ['Staten skal fylde mindst muligt',
    'Staten skal omfordele via skatten og sikre lige adgang',
    'Staten skal kun tage sig af forsvar og politi',
-   'Staten skal privatisere velfærden'], 1, 'Samfundsfaglig fagviden',
+   'Staten skal privatisere velfærden og sænke skatten mest muligt'], 1, 'Samfundsfaglig fagviden',
   '', 'fagviden'),
  ('Hvordan vil en liberal typisk argumentere <i>imod</i> tilskud?',
-  ['Medicinen virker ikke',
-   'Den enkelte har selv ansvar for sin livsstil, og skatten skal '
-   'holdes lav',
-   'De rige skal betale mere',
-   'Staten bør producere medicinen selv'], 1, 'Samfundsfaglig fagviden',
+  ['Fællesskabet skal eje producenten, så prisen kan sættes ned',
+   'Den enkelte har selv ansvar, og skatten skal ned',
+   'De rigeste bør betale en særskat, der dækker medicinen',
+   'Staten bør overtage produktionen og dele medicinen gratis ud til alle'], 1, 'Samfundsfaglig fagviden',
   '', 'fagviden'),
  ('Hvordan vil en socialist typisk argumentere <i>for</i> tilskud?',
-  ['Det styrker eksporten',
-   'Uden tilskud har kun de rige råd, og det rammer dem med mindst',
-   'Det giver lavere skat',
-   'Det giver mere frit valg'], 1, 'Samfundsfaglig fagviden', '',
+  ['Tilskud styrker eksporten af dansk medicin og skaber arbejdspladser',
+   'Uden tilskud har kun de rige råd',
+   'Tilskud gør det muligt at sænke skatten på arbejde bagefter',
+   'Tilskud giver den enkelte mere frit valg mellem private klinikker'], 1, 'Samfundsfaglig fagviden', '',
   'fagviden'),
  ('Hvad betyder brugerbetaling?',
-  ['At staten betaler det hele',
+  ['At staten betaler hele regningen for samtlige sundhedsydelser i landet',
    'At borgeren selv betaler hele eller en del af en sundhedsydelse',
-   'At man betaler gennem skatten',
-   'At arbejdsgiveren betaler'], 1, 'Samfundsfaglig fagviden', '',
+   'At ydelsen betales gennem skatten og derfor er gratis ved skranken',
+   'At arbejdsgiveren betaler for de ansattes behandling'], 1, 'Samfundsfaglig fagviden', '',
   'fagviden'),
  ('Hvad betyder blokpolitik?',
-  ['At Folketinget deler sig efter landsdele',
-   'At partierne samler sig i en rød og en blå blok om statsministerposten',
-   'At der kun må være to partier',
-   'At EU bestemmer blokkene'], 1, 'Samfundsfaglig fagviden', '',
+  ['At Folketinget deler sig efter landsdele i stedet for efter partifarve',
+   'At partierne samler sig i en rød og en blå blok om statsministeren',
+   'At der højst må sidde to partier i Folketinget samtidig',
+   'At EU bestemmer, hvilke partier der kan samarbejde'], 1, 'Samfundsfaglig fagviden', '',
   'fagviden'),
 ]
 
@@ -132,95 +129,93 @@ DEL_C = [
   'investeringer i forebyggelse med dokumenteret effekt»', RG_URL, 'pdf'),
  ('Regeringsgrundlaget har som mål, at tandpleje på sigt bliver gratis '
   'for hele befolkningen. Hvem får det først, og fra hvornår?',
-  ['Alle under 25 fra 2026',
+  ['Alle unge mellem 18 og 25 år fra og med januar 2026',
    'Førtidspensionister og udsatte grupper fra 2027',
-   'Folkepensionister fra 2028',
-   'Hele befolkningen fra 2030'], 1,
+   'Alle folkepensionister over 67 år fra 2028',
+   'Hele den voksne befolkning fra og med 2030'], 1,
   RG + ', s. 33: «Indfasningen påbegyndes fra 2027, hvor '
   'førtidspensionister og udsatte grupper … omfattes»', RG_URL, 'pdf'),
  ('I december 2023 behandlede Folketinget et forslag fra Dansk '
   'Folkeparti om tilskud til fedmemedicin. Hvad endte det med?',
-  ['Indførte tilskud med det samme',
-   'Vedtog V 23 om at afvente Lægemiddelstyrelsens vurdering',
-   'Forbød Wegovy',
-   'Udskød sagen til 2030'], 1,
+  ['Indførte generelt tilskud til Wegovy med virkning med det samme',
+   'Vedtog V 23 om at afvente Lægemiddelstyrelsen',
+   'Forbød Wegovy til andre end diabetespatienter',
+   'Udskød hele sagen til efter folketingsvalget'], 1,
   'Folketinget: «V 23 Om tilskud til fedmemedicin» (vedtaget 1. december '
   '2023)', 'https://www.ft.dk/samling/20231/vedtagelse/v23/index.htm',
   'tjek'),
  ('Hvad mener Dansk Folkeparti om godkendt fedmemedicin?',
-  ['Den bør forbydes',
-   'Den skal bruges som supplement til livsstilsændringer, når fagfolk '
-   'anbefaler det',
-   'Kun børn skal kunne få den',
-   'Kun hvis patienten betaler det hele selv'], 1,
+  ['Den bør forbydes helt, når der ikke er tale om diabetes',
+   'Den skal supplere livsstilsændringer, når fagfolk anbefaler det',
+   'Kun børn og unge under 18 år bør kunne få den udskrevet',
+   'Kun hvis patienten selv betaler hele regningen uden noget tilskud'], 1,
   'Dansk Folkeparti: «Velfærd og sundhed» (tilgået 9. december 2026): '
   '«Vi skal anvende godkendte fedmemediciner som supplement til '
   'livsstilsændringer, når det er relevant og anbefalet af '
   'sundhedsfagligt personale.»',
   'https://danskfolkeparti.dk/maerkesager/velfaerd-sundhed/', 'ok'),
  ('Hvad foreslår Dansk Folkeparti om små lokale sygehuse?',
-  ['At lukke dem og samle specialerne',
+  ['At lukke dem og samle specialerne på færre sygehuse',
    'Et centraliseringsstop mod lukning af sygehuse',
-   'At sælge dem til private',
-   'At lave dem om til plejehjem'], 1,
+   'At sælge dem til private sundhedsudbydere',
+   'At lave dem om til plejehjem og sundhedshuse'], 1,
   'Dansk Folkeparti: «Mere nærhed – mindre papir» (august 2025): '
   '«Dansk Folkeparti foreslår derfor et centraliseringsstop mod lukning '
   'af sygehuse.»',
   'https://danskfolkeparti.dk/vores-udspil/mere-naerhed-mindre-papir/',
   'ok'),
  ('Hvad er Enhedslistens holdning til receptpligtig medicin?',
-  ['Brugerbetalingen skal sættes op',
+  ['Brugerbetalingen skal sættes op for at dæmpe unødigt forbrug',
    'Den skal være vederlagsfri — brugerbetaling øger uligheden',
-   'Kun kronikere skal fritages',
-   'Prisen skal følge indkomsten'], 1,
+   'Kun kronikere og pensionister skal fritages for brugerbetaling',
+   'Prisen skal følge patientens indkomst og formue'], 1,
   'Enhedslisten: «Sundhedspolitisk delprogram» (tilgået 9. december '
   '2026): «Brugerbetaling øger den sociale ulighed i sundhed.»',
   'https://vores.enhedslisten.dk/delprogram/sundhedspolitisk-delprogram/',
   'tjek'),
  ('Hvad mener Enhedslisten om, at private tjener penge på sygdom?',
-  ['Det skaber sund konkurrence',
-   'Der skal ikke kunne skabes økonomisk gevinst på menneskers sygdom',
-   'Det er i orden med et loft over profitten',
-   'Kun udenlandske firmaer er et problem'], 1,
+  ['Det skaber sund konkurrence og presser ventetiderne ned',
+   'Der skal ikke kunne skabes gevinst på menneskers sygdom',
+   'Det er i orden, så længe der er et loft over profitten',
+   'Kun udenlandsk ejede klinikker er et problem i den sammenhæng'], 1,
   'Enhedslisten: «Sundhedspolitisk delprogram» (tilgået 9. december '
   '2026): «Enhedslisten mener, at der ikke skal kunne skabes økonomisk '
   'gevinst på menneskers sygdom og sundhed.»',
   'https://vores.enhedslisten.dk/delprogram/sundhedspolitisk-delprogram/',
   'tjek'),
  ('Hvad mener Liberal Alliance om tandlæge for voksne?',
-  ['Det skal være gratis for alle',
-   'Udgangspunktet er brugerbetaling, men ulykker og kroniske lidelser '
-   'betales over skatten',
-   'Kun unge under 25 skal betale selv',
-   'Kommunerne skal bestemme'], 1,
+  ['Det skal være helt gratis for alle voksne over 18 år',
+   'Brugerbetaling, men ulykker og kronikere dækkes af skatten',
+   'Kun unge under 25 år skal selv betale for deres besøg hos tandlægen',
+   'Kommunerne skal selv bestemme, hvad der skal være gratis'], 1,
   'Liberal Alliance: «Sundhed» (tilgået 9. december 2026): '
   '«Udgangspunktet er, at der skal være brugerbetaling for tandlæge til '
   'voksne. … Men behandling ved ulykker og kroniske lidelser skal være '
   'skattefinansieret.»', 'https://www.liberalalliance.dk/politik/sundhed/',
   'ok'),
  ('Hvad er Liberal Alliances «FriHospitaler»?',
-  ['Hospitaler helt uden ventetid',
+  ['Hospitaler, der garanterer behandling helt uden ventetid',
    'Sygehuse drevet lokalt med en professionel bestyrelse',
-   'Gratis privathospitaler',
-   'Hospitaler uden brugerbetaling'], 1,
+   'Privathospitaler, der er gratis at bruge for alle',
+   'Offentlige hospitaler helt uden nogen form for brugerbetaling'], 1,
   'Liberal Alliance: «Et sundhedsvæsen med patienten i centrum» (tilgået '
   '9. december 2026): «Alle sygehusene skal i højere grad drives lokalt '
   'med en professionel bestyrelse … Vi kalder det FriHospitaler.»',
   'https://www.liberalalliance.dk/alle-skal-med-paa-a-holdet/'
   'et-sundhedsvaesen-med-patienten-i-centrum/', 'ok'),
  ('Hvad lægger Venstre vægt på i sundhedspolitikken?',
-  ['At afskaffe privathospitalerne',
+  ['At afskaffe privathospitalerne og samle alt i det offentlige',
    'Klare patientrettigheder som behandlingsgarantien',
-   'Højere brugerbetaling',
-   'Flere regioner'], 1,
+   'Højere brugerbetaling på en række sundhedsydelser',
+   'Flere regioner med hvert sit eget sundhedsbudget'], 1,
   'Venstre: «Sundhedspolitik» (tilgået 9. december 2026): «Patienterne '
   'skal have klare rettigheder – såsom behandlingsgarantien …»',
   'https://www.venstre.dk/politik/politik-a-aa/sundhedspolitik', 'ok'),
  ('Med sundhedsreformen indføres «kronikerpakker». Hvad er det?',
-  ['Et tilskud til medicin',
-   'Faste pakkeforløb for kroniske sygdomme, inspireret af kræftpakkerne',
-   'En sundhedsforsikring',
-   'En pakke med hjælpemidler'], 1,
+  ['Et fast månedligt tilskud til medicin for kronikere',
+   'Faste pakkeforløb for kroniske sygdomme, som kræftpakkerne',
+   'En offentligt betalt sundhedsforsikring til alle med en kronisk sygdom',
+   'En pakke med hjælpemidler, der udleveres gratis på sygehuset'], 1,
   'Venstre: «Historisk sundhedsreform …» (15. november 2024): «Med '
   'inspiration fra kræftpakkerne indfører vi bl.a. nye pakkeforløb for '
   'borgere med kroniske sygdomme som fx KOL, hjertesygdomme og diabetes»',
@@ -228,29 +223,28 @@ DEL_C = [
   'historisk-sundhedsreform-skal-sikre-et-trygt-sundhedsvaesen-taettere-pa-dig',
   'ok'),
  ('Hvad mener SF om brugerbetaling i sundhedsvæsenet?',
-  ['Den bør udvides',
-   'Den skaber social ulighed i sundhed og bør nedbringes',
-   'Den bør kun gælde tandlæge',
-   'Den har ingen betydning'], 1,
+  ['Den bør udvides, så flere ydelser koster noget',
+   'Den skaber social ulighed og bør nedbringes',
+   'Den bør kun gælde for tandlæge og fysioterapi',
+   'Den har ingen betydning for uligheden i sundhed i Danmark'], 1,
   'SF: «Sundhed» (tilgået 9. december 2026): «Alle mennesker har ret til '
   'et sundhedsvæsen af høj kvalitet – uanset indkomst, uddannelse eller '
   'postnummer.»', 'https://sf.dk/det-vil-vi/sundhed/', 'ok'),
  ('Hvad vil Radikale Venstre sætte mere fokus på i sundhedspolitikken?',
-  ['Flere sengepladser',
-   'Forebyggelse — bl.a. gratis, sund skolemad til alle børn',
-   'Flere privathospitaler',
-   'Lavere medicinpriser'], 1,
+  ['Flere sengepladser på sygehusene og især i børnepsykiatrien',
+   'Forebyggelse — gratis skolemad til alle børn',
+   'Flere privathospitaler, så ventetiden falder',
+   'Lavere medicinpriser gennem forhandling med EU'], 1,
   'Radikale Venstre: «Sundhed og forebyggelse» (tilgået 9. december '
   '2026): «Vi arbejder for gratis, sund skolemad til alle børn og mere '
   'bevægelse i skolen.»',
   'https://www.radikale.dk/politik/vi-mener/sundhed-og-forebyggelse/',
   'ok'),
  ('Hvad foreslår Danmarksdemokraterne mod lægemangel i landdistrikter?',
-  ['Tvungen udstationering af nyuddannede læger',
-   'At eftergive uddannelseslægers SU-gæld med 30.000 kr. for hvert år i '
-   'et område med lægemangel',
-   'Højere løn til alle læger',
-   'Flere studiepladser i København'], 1,
+  ['Tvungen udstationering af alle nyuddannede læger i mindst to hele år',
+   'At eftergive 30.000 kr. SU-gæld pr. år i et område med lægemangel',
+   'Højere løn til alle læger uanset hvor de arbejder',
+   'Flere studiepladser på medicinstudiet i København'], 1,
   'Danmarksdemokraterne: «Sundhed» (tilgået 9. december 2026): «… ved at '
   'eftergive uddannelseslægers SU-gæld med 30.000 kr. for hvert år, de er '
   'ansat i en almen praksis i et område med lægemangel.»',
@@ -307,6 +301,63 @@ _pladser = [r for _, _, r, _, _, _ in ALLE]
 _antal = {i: _pladser.count(i) for i in range(4)}
 assert min(_antal.values()) >= 4, f'facit ligger for ensartet: {_antal}'
 assert max(_antal.values()) <= 12, f'facit ligger for ensartet: {_antal}'
+
+# ---------------------------------------------------- laengden maa ikke roebe
+# Brugeren fangede 9.12., at ungerne regnede ud, at det laengste svar var
+# det rigtige. Det var det i 21 af 30 spoergsmaal. Et rigtigt svar bliver
+# laengere af sig selv, fordi det skal vaere praecist - derfor skal
+# distraktorerne skrives lige saa konkrete, ikke bare lige saa lange.
+
+
+def _roeber_laengden(valg, rigtig):
+    """Kan svaret ses paa laengden alene? Kun hvis det rigtige er
+    MAERKBART laengere end den laengste distraktor - at 214.411 er ét tegn
+    laengere end 24.411 kan ingen bruge til noget."""
+    r = len(valg[rigtig])
+    d = max(len(v) for i, v in enumerate(valg) if i != rigtig)
+    return r > d + 8 and r > d * 1.25
+
+
+_laek = [(b, i, s) for b, _, _, liste in DELE
+         for i, (s, valg, rigtig, *_r) in enumerate(liste, 1)
+         if _roeber_laengden(valg, rigtig)]
+assert not _laek, (
+    f'{len(_laek)} spørgsmål kan gættes på længden alene: '
+    + '; '.join(f'del {b} nr {i}' for b, i, _s in _laek))
+
+# Det er ikke nok, at intet ENKELT spoergsmaal roeber sig. Er facit det
+# laengste svar i 77 % af spoergsmaalene, er «tag den laengste» stadig en
+# strategi, der giver 23 af 30. Over hele proeven skal placeringen efter
+# laengde ligne tilfaeldet: 25 % ville vaere rent tilfaeldigt.
+# Det maales som det, en unge faktisk ville goere: ranger de fire svar
+# efter laengde og kryds altid nr. k af. Ingen af de fire strategier maa
+# virke bedre end at gaette. 25 % er rent gaet; 40 % af 30 er 12.
+_LAENGDESTRATEGI = {}
+for _k in range(4):
+    _traef = 0
+    for _, _, _, liste in DELE:
+        for s, valg, rigtig, *_r in liste:
+            # nr. _k naar man stiller dem op fra laengst til kortest;
+            # lige lange staar i den raekkefoelge, de allerede har
+            _ordnet = sorted(range(4), key=lambda i: (-len(valg[i]), i))
+            if _ordnet[_k] == rigtig:
+                _traef += 1
+    _LAENGDESTRATEGI[_k + 1] = _traef
+_i_alt = sum(len(l) for _, _, _, l in DELE)
+for _k, _traef in _LAENGDESTRATEGI.items():
+    _navn = {1: 'den længste', 2: 'den næstlængste',
+             3: 'den tredjelængste', 4: 'den korteste'}[_k]
+    assert _traef <= _i_alt * 0.40, (
+        f'«tag altid {_navn}» giver {_traef} af {_i_alt} rigtige '
+        f'({_traef / _i_alt * 100:.0f} %) — det må ikke kunne betale sig')
+
+# og det omvendte maa heller ikke gaelde: er facit altid KORTEST, er det
+# lige saa let at gaette
+_kortest = sum(1 for _, _, _, liste in DELE for s, valg, rigtig, *_r in liste
+               if len(valg[rigtig]) == min(len(v) for v in valg))
+_i_alt = sum(len(liste) for _, _, _, liste in DELE)
+assert _kortest <= _i_alt * 0.45, (
+    f'facit er det korteste svar i {_kortest} af {_i_alt}')
 
 BOGSTAV = 'ABCD'
 STATUS_TEKST = {
