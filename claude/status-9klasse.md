@@ -107,6 +107,44 @@ Skal de bruges igen, printes de forfra med
    kort på forsiden. Hører det til dansksiden, skal den side have et sted til
    litteratur — den er i dag ren skriftlig fremstilling.
 
+## Lavet 17. december 2026 · længden røbede facit i to prøver
+
+Brugeren: «sidste gang du lavede en multiple choice test, der regnede de
+selv ud, at det var det længste svar der var rigtigt hver gang». Det
+holdt stik, og værre end ventet.
+
+| Prøve | «tag den længste» før | efter | rent gæt |
+|---|---|---|---|
+| Quiz til 8. klasse (30 spm) | 90 % | 7,5 % | 25 % |
+| Samfundsfagstesten (60 spm) | 70 % | 20,3 % | 33 % |
+| Boksplot (20 spm) | ren | ren | 33 % |
+| Kahoot, statistik (30 spm) | ren | ren | 25 % |
+
+Årsagen er indbygget i opgavetypen: et rigtigt svar skal være præcist og
+samler derfor forbehold og præciseringer, mens en forkert mulighed kan
+skrives af på fire ord. Rettelsen er **ikke** at fylde distraktorerne op
+med luft, men at skrive dem lige så konkrete — påstande med tal og
+indhold i stedet for stikord. Omkring 110 svarmuligheder er skrevet om.
+
+**Facit skal ligge spredt, ikke bare ikke-længst.** Første rettelse
+flyttede facit fra «længst» til «næstlængst» i 27 af 30 — en ny
+strategi. Tredje runde fordelte dem over alle pladser.
+
+**Måleren tog selv fejl to gange, og det er den vigtigste lære.**
+Første udgave brød uafgjorte efter listens rækkefølge, og da facit stod
+først i listen, «vandt» det hver gang: boksplotsiden blev målt til 70 %,
+hvor det rigtige tal er 33 %. Jeg var ved at skrive 20 gode spørgsmål
+om på grundlag af en måling, jeg selv havde lavet forkert. Lige lange
+svar deles nu: er to svar lige lange, kan strategien ikke pege på netop
+facit.
+
+Begge byggescripts har nu et værn, der måler de tre-fire strategier og
+afviser prøven, hvis bare én af dem betaler sig.
+
+Til næste gang: `claude/byg_quiz.py` har ingen `if __name__ ==
+'__main__'`, så den skriver filer bare man importerer den. Det kostede
+en utilsigtet ændring af Kahoot-regnearket undervejs.
+
 ## Lavet 17. december 2026 · siden om de tre ideologier
 
 `ideologier.html` — liberalisme, konservatisme og socialisme på

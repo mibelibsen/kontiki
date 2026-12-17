@@ -332,23 +332,28 @@ assert not _laek, (
 # Det maales som det, en unge faktisk ville goere: ranger de fire svar
 # efter laengde og kryds altid nr. k af. Ingen af de fire strategier maa
 # virke bedre end at gaette. 25 % er rent gaet; 40 % af 30 er 12.
+# Lige lange svar skal deles. Foerste udgave af den her maaling broed
+# uafgjorte efter listens raekkefoelge - og da facit stod foerst i
+# listen, «vandt» det hver gang. Boksplotsiden blev paa den maade maalt
+# til 70 %, hvor det rigtige tal er 33 %.
 _LAENGDESTRATEGI = {}
 for _k in range(4):
-    _traef = 0
+    _traef = 0.0
     for _, _, _, liste in DELE:
         for s, valg, rigtig, *_r in liste:
-            # nr. _k naar man stiller dem op fra laengst til kortest;
-            # lige lange staar i den raekkefoelge, de allerede har
-            _ordnet = sorted(range(4), key=lambda i: (-len(valg[i]), i))
-            if _ordnet[_k] == rigtig:
-                _traef += 1
+            _L = [len(v) for v in valg]
+            _r = _L[rigtig]
+            _over = sum(1 for x in _L if x > _r)
+            _lige = sum(1 for x in _L if x == _r)
+            if _over <= _k < _over + _lige:
+                _traef += 1 / _lige      # strategien kan ikke pege ud
     _LAENGDESTRATEGI[_k + 1] = _traef
 _i_alt = sum(len(l) for _, _, _, l in DELE)
 for _k, _traef in _LAENGDESTRATEGI.items():
     _navn = {1: 'den længste', 2: 'den næstlængste',
              3: 'den tredjelængste', 4: 'den korteste'}[_k]
     assert _traef <= _i_alt * 0.40, (
-        f'«tag altid {_navn}» giver {_traef} af {_i_alt} rigtige '
+        f'«tag altid {_navn}» giver {_traef:.1f} af {_i_alt} rigtige '
         f'({_traef / _i_alt * 100:.0f} %) — det må ikke kunne betale sig')
 
 # og det omvendte maa heller ikke gaelde: er facit altid KORTEST, er det

@@ -202,19 +202,19 @@ SPM_TEKST = [
   'to dage — det står i Folketingets forretningsorden.'),
  (F_LOV_KORT, 'Hvad er et høringssvar?', 'Lovprocessen',
   'Det, en organisation eller kommune svarer, når den har læst udkastet',
-  ('Ministerens svar på et spørgsmål fra et udvalg',
+  ('Ministerens skriftlige svar på et spørgsmål stillet af et folketingsudvalg',
    'Den endelige afstemning om lovforslaget'),
   'Høringssvarene er offentlige. Det er dér, man kan se, hvem der prøver '
   'at påvirke loven, og hvad de vil have ændret.'),
  (F_LOV_KORT, 'Hvad sker der ved 1. behandling?', 'Lovprocessen',
   'Der debatteres om forslagets hovedidé, og så sendes det i udvalg',
-  ('Der stemmes om hver enkelt paragraf',
+  ('Der stemmes om hver enkelt paragraf i lovforslaget, én paragraf ad gangen',
    'Loven skrives under af monarken'),
   'Ved 1. behandling stemmes der ikke om indholdet. Det er idéen, der '
   'diskuteres — detaljerne kommer ved 2. behandling.'),
  (F_LOV_KORT, 'Hvor i lovprocessen sker det meste af arbejdet?', 'Lovprocessen',
   'I udvalgsbehandlingen mellem 1. og 2. behandling',
-  ('I folketingssalen ved 3. behandling', 'Ved den kongelige stadfæstelse'),
+  ('I folketingssalen under den afsluttende 3. behandling', 'Ved den kongelige stadfæstelse, efter at loven er vedtaget'),
   'Udvalget stiller skriftlige spørgsmål til ministeren, kan kalde '
   'eksperter ind, og partierne stiller ændringsforslag. Til sidst skriver '
   'udvalget en betænkning.'),
@@ -236,13 +236,13 @@ SPM_TEKST = [
   'skal til efter § 20, når Danmark afgiver suverænitet.'),
  (F_RINGE, 'Hvad betyder navnene primær, sekundær og tertiær socialisering?',
   'Socialisering', 'Rækkefølgen — hvad der kom først i ens liv',
-  ('Hvor vigtig arenaen er', 'Hvor mange timer man bruger der'),
+  ('Hvor vigtig den enkelte arena er for socialiseringen', 'Hvor mange timer man tilbringer i hver af arenaerne'),
   'Den primære arena var der, før du kunne vælge noget som helst. '
   'Navnene siger intet om, hvad der betyder mest i dag.'),
  ('', 'Hvad er en social sanktion?', 'Socialisering',
   'Den reaktion, der kommer, når nogen bryder en norm',
-  ('En skreven regel, der hænger på væggen',
-   'En straf, der gives af en myndighed'),
+  ('En skreven regel, der hænger på væggen i klasselokalet',
+   'En straf, der gives af en myndighed som politiet eller en domstol'),
   'Sanktioner er sjældent straf. Det er et blik, en pause, et grin — '
   'eller ros og et like, som er en positiv sanktion.'),
 ]
@@ -259,7 +259,7 @@ SPM_DIGITAL = [
   '15–19-åriges 27 %. De unge er ikke dem, der sidder længst.'),
  (F_SKAERM, 'Hvorfor har den grå søjle sin egen farve?', 'Forstå',
   'Fordi den ikke er en aldersgruppe, men alle danskere lagt sammen',
-  ('Fordi tallet er fra et andet år', 'Fordi tallet er usikkert'),
+  ('Fordi tallet stammer fra et andet år end de øvrige søjler i figuren', 'Fordi tallet er usikkert'),
   'Hele befolkningen fra 15 til 89 år er ét samlet tal. Sættes den som '
   'en tredje søjle i samme farve, læses den som en tredje aldersgruppe.'),
  ('', 'Hvor mange timer om dagen bruger danske 15-årige digitale '
@@ -278,12 +278,12 @@ SPM_DIGITAL = [
  ('', 'Hvad betyder det i undersøgelsen, at brugen er problematisk?',
   'Forstå', 'At den unge har mistet kontrollen over den',
   ('At den unge bruger mere end 6 timer om dagen',
-   'At forældrene synes, det er for meget'),
+   'At forældrene synes, det er alt for meget tid foran skærmen'),
   'Kan ikke lade være, forsømmer andet, får det dårligt uden. Lang tid '
   'er ikke i sig selv problematisk brug.'),
  ('', 'Hvad viser tallene for piger og drenge?', 'Forstå',
   'Piger ligger højest på sociale medier, drenge højest på gaming',
-  ('Piger ligger højest på begge dele', 'Drenge ligger højest på begge dele'),
+  ('Piger ligger højest på begge dele, både sociale medier og gaming', 'Drenge ligger højest på begge dele'),
   'Sociale medier: 13 % mod 9 %. Gaming: 16 % mod 7 %. Et samlet tal for '
   'unge skjuler to forskellige mønstre.'),
  ('', 'Hvilken aldersgruppe synes selv, at flest af dem bruger for '
@@ -294,8 +294,8 @@ SPM_DIGITAL = [
  ('', 'Australien forbød sociale medier for børn under 16 i '
   'december 2025. Hvad viste målingen tre måneder efter?', 'Forstå',
   'At 8 ud af 10 australske teenagere under 16 stadig brugte dem',
-  ('At næsten ingen brugte dem længere',
-   'At brugen var steget efter forbuddet'),
+  ('At næsten ingen australske teenagere under 16 brugte dem længere',
+   'At brugen af sociale medier var steget efter forbuddet blev indført'),
   'Andelen med egen konto faldt fra 52 % til 42 %. Et fald, men ikke et '
   'stop. En lov er ikke det samme som en virkning.'),
 ]
@@ -308,53 +308,53 @@ SPM_AI = [
   'mest sandsynligt som det næste — og skriver det, ét token ad gangen.'),
  (F_LLM_KORT, 'Hvad er et token?', 'AI-ordbog',
   'Et kort ord eller en orddel — det stykke tekst, modellen regner i',
-  ('En adgangskode til en AI-tjeneste', 'Et helt afsnit tekst'),
+  ('En adgangskode, man skal bruge for at logge på en AI-tjeneste online', 'Et helt afsnit tekst'),
   'Priser på AI opgøres i tokens, ikke i ord. Ordet Fyrtøjet kan blive '
   'til to-tre tokens.'),
  (F_LLM_KORT, 'Hvad er en hallucination?', 'AI-ordbog',
   'Når modellen finder på noget, der lyder rigtigt, men ikke er det',
-  ('Når modellen nægter at svare', 'Når modellen laver et billede'),
+  ('Når modellen nægter at svare på et spørgsmål, den godt kunne besvare', 'Når modellen laver et billede'),
   'Det vigtigste ord på listen. Modellen gætter det næste ord; den slår '
   'ikke op. Tjek altid et tal, et navn og en kilde.'),
  (F_LLM_KORT, 'Hvad er et kontekstvindue?', 'AI-ordbog',
   'Hvor meget modellen kan have for øje på én gang',
-  ('Det vindue, chatten vises i', 'Hvor mange brugere der kan være på'),
+  ('Det vindue på skærmen, som selve chatten vises i', 'Hvor mange brugere der kan være på tjenesten samtidig'),
   'Er vinduet fyldt, falder det ældste ud. Det er derfor en lang samtale '
   'kan glemme noget, du skrev i starten.'),
  (F_AGENT_KORT, 'Hvad er forskellen på en chatbot og en agent?', 'AI-ordbog',
   'Agenten får lov at handle — søge, skrive filer, sende noget',
-  ('Agenten er hurtigere end en chatbot',
-   'Agenten bruger ikke en sprogmodel'),
+  ('Agenten er hurtigere end en chatbot og svarer altid med det samme',
+   'Agenten bruger slet ikke en sprogmodel, men kun faste regler'),
   'Det er modellen plus nogle værktøjer plus lov til at bruge dem. '
   'Den bliver ved i en løkke, til opgaven er løst.'),
  (F_AGENT_KORT, 'Hvad betyder menneske i løkken?', 'AI-ordbog',
   'At et menneske skal godkende, før agenten gør noget, der ikke kan fortrydes',
-  ('At en person skriver svarene i stedet for modellen',
+  ('At en person skriver svarene i stedet for modellen og retter dem til bagefter',
    'At modellen er trænet af mennesker'),
   'Sende, slette, betale. Den vigtigste sikring der findes — spørg altid, '
   'hvem der godkender.'),
  ('', 'Hvad er edge AI?', 'AI-ordbog',
   'AI, der kører på selve enheden i stedet for i et datacenter',
-  ('AI, der kun bruges af virksomheder', 'Den nyeste version af en model'),
+  ('AI, der kun må bruges af virksomheder og altså ikke af private', 'Den nyeste version af en model'),
   'Edge betyder kanten af nettet — altså ude hos dig. Det er hurtigere, '
   'virker uden net, og dine data forlader ikke dimsen.'),
  ('', 'ChatGPTs og Geminis brugertal kan ikke sammenlignes direkte. '
   'Hvorfor ikke?', 'Kildekritik',
   'Fordi OpenAI opgør sine brugere pr. uge og Google pr. måned',
   ('Fordi ChatGPT har for få brugere',
-   'Fordi OpenAI ikke oplyser nogen tal'),
+   'Fordi OpenAI slet ikke oplyser, hvor mange brugere tjenesten har'),
   'En uge og en måned er ikke samme vindue. To tal med forskellig enhed '
   'kan ikke sammenlignes, selv om begge hedder brugere.'),
  (F_EJERE, 'Hvem har kontrollen over OpenAI?', 'AI-ordbog',
   'OpenAI Foundation, fordi fonden udpeger bestyrelsen',
-  ('Microsoft, fordi de ejer den største andel',
-   'De ansatte, fordi de tilsammen ejer mest'),
+  ('Microsoft, fordi selskabet ejer den største andel af aktierne',
+   'De ansatte, fordi de tilsammen ejer den største andel'),
   'Fonden ejer kun ca. 26 % og Microsoft ca. 27 %. Den, der ejer mest, '
   'er altså ikke den, der bestemmer.'),
  (F_CHIP, 'Hvorfor regnes Nvidia med blandt de største aktører inden for AI?',
   'AI-ordbog', 'Fordi alle de andre køber de chips, deres AI kører på',
-  ('Fordi Nvidia har den mest brugte chatbot',
-   'Fordi Nvidia ejer en del af OpenAI'),
+  ('Fordi Nvidia står bag den mest brugte chatbot på markedet',
+   'Fordi Nvidia ejer en stor del af både OpenAI og Google DeepMind'),
   'Nvidia sælger ikke AI; de sælger det, AI kører på. Derfor tjener de '
   'penge, uanset hvem der vinder kampen om brugerne.'),
 ]
@@ -363,24 +363,24 @@ SPM_IDEOLOGI = [
  (F_AKSE, 'Hvad er en ideologi?', 'Ideologi',
   'Et sammenhængende sæt idéer om, hvordan samfundet bør indrettes',
   ('En plan for næste års statsbudget',
-   'En aftale mellem to partier om en enkelt lov'),
+   'En skriftlig aftale mellem to partier om at stemme ens i en enkelt sag'),
   'En ideologi indeholder et menneskesyn, et samfundssyn og et mål. '
   'Den rækker længere end det enkelte forslag.'),
  (F_AKSE, 'Hvad er kernen i liberalismen?', 'Ideologi',
   'Den enkeltes frihed og ansvar, og en stat der blander sig mindst muligt',
-  ('At staten ejer de vigtigste virksomheder',
+  ('At staten ejer de vigtigste virksomheder og fordeler goderne mellem alle',
    'At traditioner skal bevares uændret'),
   'Deraf ønsket om lavere skat, mindre offentlig sektor og mere frit '
   'valg. Liberale partier i Danmark er bl.a. Venstre og Liberal Alliance.'),
  (F_AKSE, 'Hvad er kernen i socialismen?', 'Ideologi',
   'Større økonomisk lighed, blandt andet gennem omfordeling',
-  ('At markedet skal bestemme så meget som muligt',
-   'At nationens historie er vigtigere end den enkelte'),
+  ('At markedet skal bestemme så meget som overhovedet muligt',
+   'At nationens historie og traditioner går forud for den enkelte'),
   'Midlerne er skat efter evne og velfærd efter behov. Socialdemokratiet, '
   'SF og Enhedslisten hører til denne tradition, men vil forskelligt langt.'),
  (F_AKSE, 'Hvad er kernen i konservatismen?', 'Ideologi',
   'At forandring skal ske langsomt, og at det, der virker, skal bevares',
-  ('At alle afgørelser skal træffes ved folkeafstemning',
+  ('At alle vigtige afgørelser skal træffes ved en folkeafstemning blandt alle',
    'At staten skal eje jorden'),
   'Konservatismen lægger vægt på traditioner, familien, ejendomsretten og '
   'orden — og er skeptisk over for store, hurtige reformer.'),
@@ -391,8 +391,8 @@ SPM_IDEOLOGI = [
  (F_AKSE, 'Partiet Venstre ligger på højrefløjen. Hvorfor hedder det så '
   'Venstre?', 'Forstå',
   'Fordi navnet er historisk: partiet sad til venstre i salen i 1870erne',
-  ('Fordi partiet stemmer med venstrefløjen i økonomiske spørgsmål',
-   'Fordi partiet blev stiftet af en mand ved navn Venstre'),
+  ('Fordi partiet som regel stemmer med venstrefløjen i økonomiske spørgsmål',
+   'Fordi partiet i sin tid blev stiftet af en mand, der hed Venstre til efternavn'),
   'Dengang stod Venstre over for Højre, som var godsejernes parti. '
   'Et partinavn fortæller ikke altid, hvor partiet står i dag.'),
  (F_AKSE, 'Hvad menes der med rød og blå blok?', 'Ideologi',
@@ -409,8 +409,8 @@ SPM_IDEOLOGI = [
  (F_SAL, 'Hvad kendetegner den universelle velfærdsmodel, som Danmark '
   'bruger?', 'Ideologi',
   'Ydelser betales af skatten og gælder alle, uanset indkomst',
-  ('Man får kun hjælp, hvis man har en forsikring',
-   'Kun de fattigste får hjælp fra det offentlige'),
+  ('Man får kun hjælp, hvis man selv har tegnet en forsikring først',
+   'Kun de allerfattigste får hjælp fra det offentlige og kun kortvarigt'),
   'Den kaldes også den skandinaviske model. Den bygger på høj skat og '
   'høj beskæftigelse — begge dele skal holde for at den hænger sammen.'),
  (F_SAL, 'Hvad er forskellen på en ideologi og et partiprogram?', 'Forstå',
@@ -440,8 +440,8 @@ SPM_REGERING = [
   'fjerde år, men statsministeren kan udskrive det før tid.'),
  (F_REGERING, 'Hvilke partier sidder i regeringen?', 'Paratviden',
   'Socialdemokratiet, SF, Moderaterne og Radikale Venstre',
-  ('Socialdemokratiet, Venstre og Moderaterne',
-   'Venstre, Konservative og Liberal Alliance'),
+  ('Socialdemokratiet, Venstre, Moderaterne og Konservative',
+   'Venstre, Konservative, Liberal Alliance og Danmarksdemokraterne'),
   'Regeringen Mette Frederiksen III tiltrådte 3. juni 2026 — altså '
   'mere end to måneder efter valget. Regeringsdannelse tager tid.'),
  (F_REGERING, 'Hvem er statsminister?', 'Paratviden', 'Mette Frederiksen',
@@ -469,14 +469,14 @@ SPM_REGERING = [
  ('', 'Hvad hedder de tre magter i magtens tredeling?', 'Paratviden',
   'Den lovgivende, den udøvende og den dømmende',
   ('Den politiske, den juridiske og den økonomiske',
-   'Folketinget, regeringen og kongehuset'),
+   'Folketinget, regeringen og kongehuset i fællesskab'),
   'Folketinget har den lovgivende magt, regeringen den udøvende og '
   'domstolene den dømmende. Kongehuset har ingen af delene — dronningen '
   'skriver under på lovene, men bestemmer ikke indholdet.'),
  ('', 'Hvorfor er den dømmende magt skilt fra de to andre?', 'Forstå',
   'For at domstolene kan dømme uafhængigt af, hvem der sidder i regeringen',
-  ('For at Folketinget kan omgøre de domme, det er uenigt i',
-   'For at regeringen kan udpege dommerne i de vigtigste sager'),
+  ('For at Folketinget bagefter kan omgøre de domme, som flertallet er uenigt i',
+   'For at regeringen selv kan udpege dommerne i de sager, den finder vigtigst'),
   'En dommer skal kunne dømme staten selv, hvis staten har begået en '
   'fejl. Det kan hen kun, hvis regeringen ikke kan fyre hen bagefter. '
   'I Danmark er tredelingen dog ikke skarp: ministrene sidder som regel '
@@ -486,8 +486,8 @@ SPM_REGERING = [
 SPM_OEKONOMI = [
  ('', 'Hvad er BNP?', 'Økonomi',
   'Værdien af alt det, der produceres i et land på et år',
-  ('Summen af alle danskeres løn efter skat',
-   'Statens samlede udgifter på finansloven'),
+  ('Summen af alt det, danskerne tilsammen tjener i løn efter skat',
+   'Statens samlede udgifter på finansloven i løbet af et år'),
   'BNP står for bruttonationalprodukt. Det måler produktionen — ikke '
   'hvor pengene ender, og ikke hvordan de er fordelt.'),
  ('', 'Hvor stort er Danmarks BNP cirka?', 'Økonomi',
@@ -498,13 +498,13 @@ SPM_OEKONOMI = [
   'tæller her — ikke decimalerne.'),
  ('', 'Hvorfor er BNP ikke et mål for, hvor godt folk har det?',
   'Forstå', 'Fordi det kun måler produktionen og intet siger om fordelingen',
-  ('Fordi det kun opgøres hvert tiende år',
-   'Fordi det ikke medregner virksomheder'),
+  ('Fordi det kun opgøres hvert tiende år og derfor altid er forældet',
+   'Fordi det slet ikke medregner det, virksomhederne producerer og sælger'),
   'To lande kan have samme BNP og helt forskellig ulighed. Derfor '
   'bruges BNP sammen med andre tal, ikke alene.'),
  ('', 'Hvad er inflation?', 'Økonomi',
   'At priserne generelt stiger, så pengene kan købe mindre',
-  ('At lønningerne stiger', 'At der bliver trykt flere pengesedler'),
+  ('At lønningerne stiger', 'At der bliver trykt flere pengesedler, end der er dækning for'),
   'Inflationen måles med forbrugerprisindekset, som følger prisen på '
   'en fast kurv af varer og tjenester.'),
  ('', 'Hvor meget steg priserne i Danmark fra oktober 2025 til '
@@ -513,12 +513,12 @@ SPM_OEKONOMI = [
   'Fra september til oktober alene steg indekset 0,5 %.'),
  ('', 'Hvad er kerneinflation?', 'Økonomi',
   'Inflationen uden energi og uforarbejdede fødevarer',
-  ('Inflationen kun på fødevarer', 'Inflationen målt over ti år'),
+  ('Inflationen målt alene på fødevarer og andre dagligvarer', 'Inflationen målt som et gennemsnit over de seneste ti år'),
   'Energi- og fødevarepriser svinger meget fra måned til måned. '
   'Kerneinflationen viser den mere stabile udvikling — 1,7 % i oktober.'),
  ('', 'Hvad måler betalingsbalancen?', 'Økonomi',
   'Forskellen mellem det, Danmark tjener i udlandet, og det vi betaler dertil',
-  ('Forskellen mellem statens indtægter og udgifter',
+  ('Forskellen mellem statens samlede indtægter og dens samlede udgifter på et år',
    'Hvor mange penge danskerne har i banken'),
   'Det er landet over for udlandet. Statens indtægter og udgifter er '
   'noget andet — det er finansloven og det offentlige budget.'),
@@ -546,6 +546,34 @@ assert all(6 <= len(x) <= 12 for x in ALLE)
 # naar antallet ikke gaar op i tre
 for _b in range(3):
     assert ORDEN[:ANTAL].count(_b) >= ANTAL // 3 - 1, 'svarene er skæve'
+
+# ------------------------------------------------- laengden maa ikke roebe
+# Brugeren fangede 17.12., at ungerne regnede ud, at det laengste svar
+# var det rigtige. Det var det i 42 af de 60 spoergsmaal her — 70 % mod
+# 33 %, som er rent gaet. Et rigtigt svar bliver laengere af sig selv,
+# fordi det skal vaere praecist; distraktorerne skal derfor skrives lige
+# saa konkrete, ikke bare lige saa lange.
+#
+# Lige lange svar deles: er to svar lige lange, kan strategien ikke pege
+# paa netop facit. Uden den detalje maaler man forkert — boksplotsiden
+# blev foerst maalt til 70 %, hvor det rigtige tal er 33 %.
+_LAENGDE = {}
+for _k in range(3):
+    _t = 0.0
+    for _liste in ALLE:
+        for _fig, _spm, _emne, _rigtigt, _forkerte, _forkl in _liste:
+            _L = [len(x) for x in (_rigtigt,) + tuple(_forkerte)]
+            _r = _L[0]
+            _over = sum(1 for x in _L if x > _r)
+            _lige = sum(1 for x in _L if x == _r)
+            if _over <= _k < _over + _lige:
+                _t += 1 / _lige
+    _LAENGDE[_k + 1] = _t
+for _k, _t in _LAENGDE.items():
+    _navn = {1: 'den længste', 2: 'den mellemste', 3: 'den korteste'}[_k]
+    assert _t <= ANTAL * 0.45, (
+        f'«tag altid {_navn}» giver {_t:.1f} af {ANTAL} rigtige '
+        f'({_t / ANTAL * 100:.0f} %) — rent gæt er 33 %')
 
 
 # ------------------------------------------------- figurer til rettearket
